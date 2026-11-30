@@ -7,7 +7,7 @@ const CFG = (() => {
     const seg = location.pathname.split('/').filter(Boolean)[0];
     if (seg) repo = seg;
   }
-  return { owner, repo, branch: 'main', tz: 'America/New_York', bankroll: 20, start: '2026-11-12', end: '2026-11-25' };
+  return { owner, repo, branch: 'main', tz: 'America/New_York', bankroll: 20, start: '2026-11-12', end: '2026-12-07' };
 })();
 const MODELS = ['claude', 'codex', 'cursor']; // all known panelists (historical + optional Codex)
 const DEFAULT_PANEL = ['claude', 'cursor']; // default daily panel from 2026-11-19
@@ -19,9 +19,9 @@ const AG = {
   panel: { name: 'Panel runner', role: 'Sneed_PC scheduler', s: 'PN', c: '--panelc' },
   system: { name: 'System', role: 'setup', s: 'SY', c: '--system' },
 };
-const SCHEDULE = [ // ET, daily
+const SCHEDULE = [ // ET, daily (week 3: morning slips + 6pm CLV; no pregame slips)
   [10, 15, 'Parlay Locks drafts morning candidates'], [10, 30, 'Panel votes (morning)'], [11, 0, 'Morning slips finalized'],
-  [17, 15, 'Parlay Locks drafts pregame candidates'], [17, 30, 'Panel votes (pregame)'], [18, 0, 'Pregame slips finalized'],
+  [18, 0, 'Closing-line snapshot (pl clv)'],
 ];
 const S = { files: [], feed: [], runs: {}, date: null, tab: 'slips', feedAgent: 'all', feedScope: 'date', loadedAt: null, errors: [] };
 
@@ -41,6 +41,67 @@ const ghBlob = (p) => `https://github.com/${CFG.owner}/${CFG.repo}/blob/${CFG.br
 const agentSpan = (a) => `<span class="agent a-${esc(a)}">${esc((AG[a] || { name: a }).name)}</span>`;
 const empty = (title, body) => `<div class="empty"><b>${title}</b>${body || ''}</div>`;
 const legLabel = (l) => l ? `${esc(l.player)} ${esc(l.market)} <span class="pick">${esc(l.pick)} ${esc(l.line)}</span>` : '';
+const MK_NORM = {'shots on goal':'SOG','sog':'SOG','shots':'SOG','assists':'Assists','ast':'Assists','asts':'Assists','rebounds':'Rebounds','reb':'Rebounds','rebs':'Rebounds','3-pt made':'3PM','3-pointers made':'3PM','3pm':'3PM','threes':'3PM','three pointers':'3PM','three-pointers':'3PM','3-pointers':'3PM','3 pointers made':'3PM','points':'Points','pts':'Points','pts+rebs+asts':'PRA','pra':'PRA','points + rebounds + assists':'PRA','pts+rebs':'PR','pr':'PR','fg made':'FG Made','field goals':'FG Made','fg attempted':'FG Attempted','turnovers':'Turnovers','receptions':'Receptions','rec':'Receptions','receiving yards':'Receiving Yards','rush attempts':'Rush Attempts','rushing yards':'Rushing Yards','pass tds':'Pass TDs','passing tds':'Pass TDs','pass yards':'Pass Yards','pass attempts':'Pass Attempts','pass completions':'Pass Completions'};
+const normMarket = (m) => { const k = String(m || '').trim().toLowerCase().replace(/_/g, ' '); return MK_NORM[k] || MK_NORM[k.replace(/ \+ /g, '+')] || String(m || '?').trim(); };
+const normDir = (p) => (/^(under|less)$/i.test(String(p || '')) ? 'Under' : 'Over');
+const clvTag = (pp) => (pp == null || isNaN(+pp) ? '' : ` <span class="small ${+pp > 0 ? 'pos' : +pp < 0 ? 'neg' : 'mute'}">CLV ${+pp > 0 ? '+' : ''}${Number(pp).toFixed(1)}pp</span>`);
+function flatOf(r, slip) {
+  if (r.flat_pnl != null && r.flat_stake != null) return { stake: +r.flat_stake, payout: +(r.flat_payout || 0), pnl: +r.flat_pnl };
+  const flat = (slip && slip.flat_stake != null) ? +slip.flat_stake : 1;
+  const stake = +r.stake || 0;
+  if (stake > 0) return { stake: flat, payout: (+r.payout || 0) * (flat / stake), pnl: (+r.pnl || 0) * (flat / stake) };
+  return { stake: flat, payout: 0, pnl: 0 };
+}
+function allClvValues() {
+  const vals = [];
+  for (const run of Object.values(S.runs)) {
+    const cp = run.slips && run.slips.close_prices;
+    if (!cp) continue;
+    for (const v of Object.values(cp)) if (v && v.clv_pp != null && !isNaN(+v.clv_pp)) vals.push(+v.clv_pp);
+  }
+  return vals;
+}
+function marketBreakdown() {
+  const buckets = new Map();
+  const keyOf = (r) => `${r.sport}|${r.market}|${r.dir}`;
+  for (const run of Object.values(S.runs)) {
+    if (!run.results) continue;
+    const byId = Object.fromEntries(((run.cand && run.cand.legs) || []).map((l) => [l.id, l]));
+    const close = (run.slips && run.slips.close_prices) || {};
+    const onSlip = new Set();
+    for (const s of ((run.slips && run.slips.slips) || [])) for (const id of (s.legs || [])) onSlip.add(id);
+    for (const rs of (run.results.legs || [])) {
+      if (rs.outcome !== 'hit' && rs.outcome !== 'miss') continue;
+      const l = byId[rs.leg_id] || {};
+      const row = {
+        sport: String(l.sport || 'UNK').toUpperCase(),
+        market: normMarket(l.market || (close[rs.leg_id] && close[rs.leg_id].market) || '?'),
+        dir: normDir(l.pick),
+        hit: rs.outcome === 'hit',
+        est: (l.est_prob != null && !isNaN(+l.est_prob)) ? +l.est_prob : null,
+        clv: (close[rs.leg_id] && close[rs.leg_id].clv_pp != null) ? +close[rs.leg_id].clv_pp : null,
+        onSlip: onSlip.has(rs.leg_id),
+      };
+      const k = keyOf(row);
+      if (!buckets.has(k)) buckets.set(k, { sport: row.sport, market: row.market, dir: row.dir, hits: 0, n: 0, estSum: 0, estN: 0, clvSum: 0, clvN: 0 });
+      const b = buckets.get(k);
+      b.n += 1; if (row.hit) b.hits += 1;
+      if (row.est != null) { b.estSum += row.est; b.estN += 1; }
+      if (row.clv != null && !isNaN(row.clv)) { b.clvSum += row.clv; b.clvN += 1; }
+    }
+  }
+  const out = [...buckets.values()].map((b) => {
+    const hit = b.n ? b.hits / b.n : null;
+    const est = b.estN ? b.estSum / b.estN : null;
+    const cal = (hit != null && est != null) ? hit - est : null;
+    const weak = b.n >= 8 && hit != null && hit < 0.50;
+    const caution = !weak && b.n >= 12 && cal != null && cal <= -0.08;
+    const hot = b.n >= 8 && hit != null && hit >= 0.58;
+    return { ...b, hit, est, cal, clv: b.clvN ? b.clvSum / b.clvN : null, flag: weak ? 'weak' : caution ? 'caution' : hot ? 'hot' : '' };
+  });
+  out.sort((a, b) => b.n - a.n || a.sport.localeCompare(b.sport) || a.market.localeCompare(b.market));
+  return out;
+}
 
 /* ---------- loading ---------- */
 async function fetchText(path) {
@@ -165,24 +226,44 @@ function renderSlips() {
     h += `<h2>${snap === 'morning' ? '☀️ Morning snapshot' : '🌙 Pregame snapshot'} <span class="mute small">${fmtDate(S.date)}</span></h2>`;
     h += pipeline(run, snap);
     if (!run || !run.slips) {
-      h += empty('No slips yet for this snapshot', S.date < CFG.start ? 'The paper dry run starts Thu Nov 12, 2026.' : `Slips are finalized around ${snap === 'morning' ? '11:00 AM' : '6:00 PM'} ET after the panel votes.`);
+      h += empty('No slips yet for this snapshot', S.date < CFG.start ? 'The paper dry run starts Thu Nov 12, 2026.' : (snap === 'morning' ? 'Slips are finalized around 11:00 AM ET after the panel votes.' : 'Week 3 is morning-only; no pregame slips. A 6:00 PM ET close snapshot may still be stamped on the morning file.'));
       continue;
     }
+    const isPass = run.slips.pass === true || ((run.slips.slips || []).length === 0 && run.slips.pass_reason);
+    if (isPass) {
+      h += `<div class="card"><div class="row"><div><b>PASS</b> <span class="outcome o-pass">$0 risked</span></div></div>
+        <div class="small mute" style="margin-top:8px">${esc(run.slips.pass_reason || run.slips.notes || 'Thin slate — no slip today.')}</div></div>`;
+    } else if (!(run.slips.slips || []).length) {
+      h += empty('No slips for this snapshot', run.slips.notes || 'No slip was posted for this run.');
+    } else {
     const resSlips = run.results ? run.results.slips || [] : [];
+    const close = run.slips.close_prices || {};
+    const flags = Object.fromEntries((run.slips.overrides || []).map((o) => [o.leg_id, o]));
     h += '<div class="grid">';
     for (const s of [...run.slips.slips].sort((a, b) => a.size - b.size)) {
       const rs = resSlips.find((x) => x.id === s.id);
-      h += `<div class="card"><div class="row"><div><b>${s.size}-leg</b> <span class="mute">${esc(s.platform)} ${esc(s.play_type || '')}</span></div>
-        <div>${rs ? outcomeTag(rs.outcome) + ` <b class="${sgn(rs.pnl)}">${money(rs.pnl)}</b>` : `<span class="mute small">$${esc(s.stake)} → ${esc(s.payout_multiplier)}x</span>`}</div></div>`;
+      const stakeBit = (s.flat_stake != null && +s.stake !== +s.flat_stake)
+        ? `$${esc(s.stake)} <span class="mute">(flat $${esc(s.flat_stake)})</span> → ${esc(s.payout_multiplier)}x`
+        : `$${esc(s.stake)} → ${esc(s.payout_multiplier)}x`;
+      const tier = s.size_tier ? ` · ${esc(s.size_tier)}` : '';
+      h += `<div class="card"><div class="row"><div><b>${s.size}-leg</b> <span class="mute">${esc(s.platform)} ${esc(s.play_type || '')}${tier}</span></div>
+        <div>${rs ? outcomeTag(rs.outcome) + ` <b class="${sgn(rs.pnl)}">${money(rs.pnl)}</b>` : `<span class="mute small">${stakeBit}</span>`}</div></div>`;
       for (const id of s.legs) {
         const l = legById(run, id); const lr = legResult(run, id);
-        h += `<div class="leg"><div class="row"><div class="legtitle">${l ? legLabel(l) : esc(id)}</div>${lr ? outcomeTag(lr.outcome) : ''}</div>
+        const cl = close[id];
+        const fl = flags[id];
+        h += `<div class="leg"><div class="row"><div class="legtitle">${l ? legLabel(l) : esc(id)}${clvTag(cl && cl.clv_pp)}${fl ? ` <span class="outcome o-partial">${esc(fl.flag)}</span>` : ''}</div>${lr ? outcomeTag(lr.outcome) : ''}</div>
           <div class="small mute">${l ? esc(l.sport) + ' · ' + esc(l.event) + (l.start_time ? ' · ' + fmtTime(l.start_time) : '') : ''}${lr && lr.actual != null ? ' · actual ' + esc(lr.actual) : ''} ${voteDots(run, id)}</div></div>`;
       }
       if (s.rationale) h += `<div class="small mute" style="margin-top:8px">${esc(s.rationale)}</div>`;
       h += '</div>';
     }
     h += '</div>';
+    }
+    const backups = run.slips.backups || [];
+    if (backups.length) {
+      h += `<div class="card small"><b>Backups</b> (unused, ready to swap): ${backups.map((id) => { const l = legById(run, id); return l ? `${esc(id)} ${legLabel(l)}` : esc(id); }).join(' · ')}</div>`;
+    }
     if (run.slips.notes) h += `<div class="card small"><span class="agent a-parlay-locks">Parlay Locks:</span> ${esc(run.slips.notes)}</div>`;
   }
   el.innerHTML = h;
@@ -327,38 +408,60 @@ function renderPL() {
   const el = $('#tab-pl'); const rows = [];
   for (const run of Object.values(S.runs).sort((a, b) => a.id.localeCompare(b.id))) {
     if (!run.results) continue;
-    for (const s of run.results.slips || []) if (s.outcome !== 'pending') rows.push({ run: run.id, snap: run.snapshot, date: run.date, ...s });
+    const slipBy = Object.fromEntries(((run.slips && run.slips.slips) || []).map((s) => [s.id, s]));
+    for (const s of run.results.slips || []) if (s.outcome !== 'pending') {
+      const fl = flatOf(s, slipBy[s.id]);
+      rows.push({ run: run.id, snap: run.snapshot, date: run.date, ...s, flat_stake: fl.stake, flat_payout: fl.payout, flat_pnl: fl.pnl });
+    }
   }
   let h = '<h2>Paper P/L</h2>';
   const pending = Object.values(S.runs).filter((r) => r.slips && !r.results).length;
+  const clvs = allClvValues();
+  const avgClv = clvs.length ? clvs.reduce((a, b) => a + b, 0) / clvs.length : null;
   if (!rows.length) {
-    el.innerHTML = h + `<div class="kpis"><div class="kpi"><div class="n">$${CFG.bankroll.toFixed(2)}</div><div class="l">Paper bankroll (start)</div></div><div class="kpi"><div class="n">$1</div><div class="l">Stake per slip</div></div><div class="kpi"><div class="n">6/day</div><div class="l">Slips (2·3·5 × 2 snapshots)</div></div></div>` +
+    el.innerHTML = h + `<div class="kpis"><div class="kpi"><div class="n">$${CFG.bankroll.toFixed(2)}</div><div class="l">Paper bankroll (start)</div></div><div class="kpi"><div class="n">sized</div><div class="l">Week 3 stake is $0.50 / $1 / $2 by edge</div></div><div class="kpi"><div class="n">${clvs.length ? ((avgClv > 0 ? '+' : '') + avgClv.toFixed(1) + 'pp') : '—'}</div><div class="l">Avg CLV</div></div></div>` +
       empty('No graded slips yet', pending ? `${pending} slip set(s) waiting to be graded.` : 'P/L by slip size and snapshot, plus a running bankroll chart, appear after the first slips are graded.');
     return;
   }
-  const tot = rows.reduce((a, r) => a + (+r.pnl || 0), 0), staked = rows.reduce((a, r) => a + (+r.stake || 0), 0), wins = rows.filter((r) => r.outcome === 'win').length;
-  h += `<div class="kpis"><div class="kpi"><div class="n ${sgn(tot)}">${money(CFG.bankroll + tot)}</div><div class="l">Paper bankroll (from $${CFG.bankroll})</div></div>
-    <div class="kpi"><div class="n ${sgn(tot)}">${money(tot)}</div><div class="l">Total P/L</div></div>
-    <div class="kpi"><div class="n">${staked ? pct(tot / staked) : '—'}</div><div class="l">ROI on $${staked} staked</div></div>
-    <div class="kpi"><div class="n">${wins}/${rows.length}</div><div class="l">Slips cashed</div></div></div>`;
-  // breakdown
-  h += '<div class="card" style="overflow-x:auto"><table><thead><tr><th>Slip</th><th>Morning</th><th>Pregame</th><th>Total</th></tr></thead><tbody>';
-  const cell = (f) => { const rr = rows.filter(f); if (!rr.length) return '<span class="dim">—</span>'; const p = rr.reduce((a, r) => a + (+r.pnl || 0), 0); const w = rr.filter((r) => r.outcome === 'win').length; return `<b class="${sgn(p)}">${money(p)}</b><div class="small mute">${w}/${rr.length} cashed</div>`; };
-  for (const size of [2, 3, 5]) h += `<tr><td><b>${size}-leg</b></td><td>${cell((r) => r.size === size && r.snap === 'morning')}</td><td>${cell((r) => r.size === size && r.snap === 'pregame')}</td><td>${cell((r) => r.size === size)}</td></tr>`;
-  h += `<tr><td><b>All</b></td><td>${cell((r) => r.snap === 'morning')}</td><td>${cell((r) => r.snap === 'pregame')}</td><td>${cell(() => true)}</td></tr></tbody></table></div>`;
-  // chart
-  const series = { all: { c: '#e6ebf5', f: () => true }, 2: { c: '#3ddc97', f: (r) => r.size === 2 }, 3: { c: '#ffc857', f: (r) => r.size === 3 }, 5: { c: '#ff6b6b', f: (r) => r.size === 5 } };
+  const tot = rows.reduce((a, r) => a + (+r.pnl || 0), 0), staked = rows.reduce((a, r) => a + (+r.stake || 0), 0);
+  const wins = rows.filter((r) => r.outcome === 'win' || r.outcome === 'partial').length;
+  const flatTot = rows.reduce((a, r) => a + (+r.flat_pnl || 0), 0), flatStaked = rows.reduce((a, r) => a + (+r.flat_stake || 0), 0);
+  h += `<div class="kpis"><div class="kpi"><div class="n ${sgn(tot)}">${money(CFG.bankroll + tot)}</div><div class="l">Paper bankroll (scaled, from $${CFG.bankroll})</div></div>
+    <div class="kpi"><div class="n ${sgn(tot)}">${money(tot)}</div><div class="l">Scaled P/L</div></div>
+    <div class="kpi"><div class="n ${sgn(flatTot)}">${money(flatTot)}</div><div class="l">Flat $1 P/L (side-by-side)</div></div>
+    <div class="kpi"><div class="n">${staked ? pct(tot / staked) : '—'}</div><div class="l">ROI on $${staked.toFixed(2)} scaled</div></div>
+    <div class="kpi"><div class="n">${wins}/${rows.length}</div><div class="l">Slips cashed (wins + Flex partials)</div></div>
+    <div class="kpi"><div class="n ${avgClv == null ? '' : sgn(avgClv)}">${avgClv == null ? '—' : ((avgClv > 0 ? '+' : '') + avgClv.toFixed(1) + 'pp')}</div><div class="l">Avg CLV${clvs.length ? ` (n=${clvs.length})` : ' (no closes yet)'}</div></div></div>`;
+  // breakdown (scaled)
+  h += '<div class="card" style="overflow-x:auto"><table><thead><tr><th>Slip (scaled)</th><th>Morning</th><th>Pregame</th><th>Total</th></tr></thead><tbody>';
+  const cell = (f, key) => { const rr = rows.filter(f); if (!rr.length) return '<span class="dim">—</span>'; const p = rr.reduce((a, r) => a + (+r[key] || 0), 0); const w = rr.filter((r) => r.outcome === 'win' || r.outcome === 'partial').length; return `<b class="${sgn(p)}">${money(p)}</b><div class="small mute">${w}/${rr.length} cashed</div>`; };
+  for (const size of [2, 3, 5]) h += `<tr><td><b>${size}-leg</b></td><td>${cell((r) => r.size === size && r.snap === 'morning', 'pnl')}</td><td>${cell((r) => r.size === size && r.snap === 'pregame', 'pnl')}</td><td>${cell((r) => r.size === size, 'pnl')}</td></tr>`;
+  h += `<tr><td><b>All scaled</b></td><td>${cell((r) => r.snap === 'morning', 'pnl')}</td><td>${cell((r) => r.snap === 'pregame', 'pnl')}</td><td>${cell(() => true, 'pnl')}</td></tr>`;
+  h += `<tr><td><b>All flat $1</b></td><td>${cell((r) => r.snap === 'morning', 'flat_pnl')}</td><td>${cell((r) => r.snap === 'pregame', 'flat_pnl')}</td><td>${cell(() => true, 'flat_pnl')}</td></tr></tbody></table></div>`;
+  // chart: scaled all + flat all + by size (scaled)
+  const series = { all: { c: '#e6ebf5', f: () => true, key: 'pnl', label: 'Scaled (actual)' }, flat: { c: '#5aa9ff', f: () => true, key: 'flat_pnl', label: 'Flat $1' }, 2: { c: '#3ddc97', f: (r) => r.size === 2, key: 'pnl', label: '2-leg' }, 3: { c: '#ffc857', f: (r) => r.size === 3, key: 'pnl', label: '3-leg' }, 5: { c: '#ff6b6b', f: (r) => r.size === 5, key: 'pnl', label: '5-leg' } };
   const runIds = [...new Set(rows.map((r) => r.run))];
   const pts = {}; let mn = 0, mx = 0;
-  for (const [k, s] of Object.entries(series)) { let acc = 0; pts[k] = [0, ...runIds.map((id) => { acc += rows.filter((r) => r.run === id && s.f(r)).reduce((a, r) => a + (+r.pnl || 0), 0); mn = Math.min(mn, acc); mx = Math.max(mx, acc); return acc; })]; }
+  for (const [k, s] of Object.entries(series)) { let acc = 0; pts[k] = [0, ...runIds.map((id) => { acc += rows.filter((r) => r.run === id && s.f(r)).reduce((a, r) => a + (+r[s.key] || 0), 0); mn = Math.min(mn, acc); mx = Math.max(mx, acc); return acc; })]; }
   const W = 700, H = 220, P = 30; const xs = (i) => P + (i * (W - 2 * P)) / Math.max(1, runIds.length); const ys = (v) => H - P - ((v - mn) * (H - 2 * P)) / Math.max(0.01, mx - mn);
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="max-height:260px"><line x1="${P}" x2="${W - P}" y1="${ys(0)}" y2="${ys(0)}" stroke="#243049"/><text x="2" y="${ys(mx) + 4}">${money(mx)}</text><text x="2" y="${ys(mn) + 4}">${money(mn)}</text>`;
   for (const [k, s] of Object.entries(series)) svg += `<polyline fill="none" stroke="${s.c}" stroke-width="${k === 'all' ? 3 : 1.6}" points="${pts[k].map((v, i) => `${xs(i)},${ys(v)}`).join(' ')}"/>`;
   svg += '</svg>';
-  h += `<div class="card"><h3>Cumulative P/L by graded snapshot</h3>${svg}<div class="legend">${Object.entries(series).map(([k, s]) => `<span><i style="background:${s.c}"></i>${k === 'all' ? 'All slips' : k + '-leg'}</span>`).join('')}</div></div>`;
+  h += `<div class="card"><h3>Cumulative P/L by graded snapshot</h3>${svg}<div class="legend">${Object.entries(series).map(([k, s]) => `<span><i style="background:${s.c}"></i>${s.label}</span>`).join('')}</div></div>`;
+  // markets
+  const mk = marketBreakdown();
+  if (mk.length) {
+    h += '<h2>Markets (graded candidate legs)</h2><div class="card" style="overflow-x:auto"><table><thead><tr><th>Sport</th><th>Market</th><th>Dir</th><th>W–L</th><th>Hit</th><th>Est</th><th>Cal</th><th>CLV</th><th></th></tr></thead><tbody>';
+    for (const r of mk) {
+      const cal = r.cal == null ? '—' : ((r.cal > 0 ? '+' : '') + (r.cal * 100).toFixed(1) + 'pp');
+      const clv = r.clv == null ? '—' : ((r.clv > 0 ? '+' : '') + r.clv.toFixed(1) + 'pp');
+      h += `<tr><td>${esc(r.sport)}</td><td>${esc(r.market)}</td><td>${esc(r.dir)}</td><td>${r.hits}–${r.n - r.hits}</td><td>${pct(r.hit)}</td><td>${pct(r.est)}</td><td class="${r.cal == null ? '' : sgn(r.cal)}">${cal}</td><td class="${r.clv == null ? '' : sgn(r.clv)}">${clv}</td><td class="flag-${esc(r.flag)}">${esc(r.flag)}</td></tr>`;
+    }
+    h += '</tbody></table><div class="small dim" style="margin-top:6px">Weak = hit rate under 50% on at least 8 legs (downweight / skip unless the day's edge is exceptional). Caution = calibrated 8+ pp worse than estimated on 12+ legs. Hot = 58%+ on 8+ legs. CLV appears after a close is stamped with <span class="mute">pl clv</span>.</div></div>';
+  }
   // list
-  h += '<div class="card" style="overflow-x:auto"><table><thead><tr><th>Snapshot</th><th>Slip</th><th>Result</th><th>Payout</th><th>P/L</th></tr></thead><tbody>';
-  for (const r of [...rows].reverse()) h += `<tr><td>${fmtDate(r.date)} ${esc(r.snap)}</td><td>${esc(r.size)}-leg</td><td>${outcomeTag(r.outcome)}</td><td>${money(+r.payout)}</td><td class="${sgn(r.pnl)}">${money(+r.pnl)}</td></tr>`;
+  h += '<div class="card" style="overflow-x:auto"><table><thead><tr><th>Snapshot</th><th>Slip</th><th>Result</th><th>Stake</th><th>Payout</th><th>Scaled P/L</th><th>Flat $1 P/L</th></tr></thead><tbody>';
+  for (const r of [...rows].reverse()) h += `<tr><td>${fmtDate(r.date)} ${esc(r.snap)}</td><td>${esc(r.size)}-leg</td><td>${outcomeTag(r.outcome)}</td><td>${money(+r.stake)}</td><td>${money(+r.payout)}</td><td class="${sgn(r.pnl)}">${money(+r.pnl)}</td><td class="${sgn(r.flat_pnl)}">${money(+r.flat_pnl)}</td></tr>`;
   el.innerHTML = h + '</tbody></table></div>';
 }
 
@@ -366,11 +469,11 @@ function renderPL() {
 function renderAbout() {
   $('#tab-about').innerHTML = `<h2>How the panel works</h2>
   <div class="card"><ol>
-    <li><b class="a-parlay-locks">Parlay Locks</b> (Grok Bot) researches the slate and drafts candidate legs with reasoning and sources — ~10:15 AM and ~5:15 PM ET.</li>
-    <li>The <b class="a-panel">panel runner</b> on Sneed_PC hands the same legs to <b class="a-claude">Claude</b>, <b class="a-codex">Codex</b> and <b class="a-cursor">Cursor</b> at 10:30 AM / 5:30 PM ET. Each votes keep/cut independently with a confidence and a reasoning paragraph (one short prompt per model to keep usage low; optional round 2 lets them read each other's votes and revise).</li>
-    <li>Parlay Locks reads the consensus and finalizes 2-, 3- and 5-leg paper slips at 11:00 AM / 6:00 PM ET.</li>
-    <li>After games, every candidate leg and slip is graded so each agent's track record and calibration build up.</li>
-  </ol><div class="small mute">Paper only: $20 starting bankroll, flat $1 per slip, week 1 Nov 12–18 and week 2 Nov 19–25, 2026. Nothing here is a real wager.</div></div>
+    <li><b class="a-parlay-locks">Parlay Locks</b> (Grok Bot) researches the slate and drafts candidate legs with reasoning and sources — ~10:15 AM ET (week 3 is morning only).</li>
+    <li>The <b class="a-panel">panel runner</b> on Sneed_PC hands the same legs to <b class="a-claude">Claude</b> and <b class="a-cursor">Cursor</b> at 10:30 AM ET (Codex is optional). Each votes keep/cut independently. A named-error cut vetoes the leg.</li>
+    <li>Parlay Locks finalizes one morning slip at 11:00 AM ET: a PrizePicks 5-pick Flex when 5+ solid legs average at least 55%, otherwise an Underdog 3-pick Flex, or a PASS if the slate is thin. Stake is $0.50 / $1 / $2 (1/4 Kelly, 5% bankroll cap) from the shaded average, tracked next to a flat $1 comparison.</li>
+    <li>Around 6:00 PM ET a close snapshot (<span class="mute">pl clv</span>) records closing-line value. After games, every candidate leg and slip is graded.</li>
+  </ol><div class="small mute">Paper only: $20 starting bankroll, week 1 Nov 12–18, week 2 Nov 19–25, week 3 Dec 1–7, 2026. Nothing here is a real wager.</div></div>
   <div class="card small">Data lives in <a href="https://github.com/${CFG.owner}/${CFG.repo}/tree/${CFG.branch}/data" target="_blank" rel="noopener">github.com/${CFG.owner}/${CFG.repo}/data</a> · schemas in <a href="https://github.com/${CFG.owner}/${CFG.repo}/tree/${CFG.branch}/schemas" target="_blank" rel="noopener">/schemas</a>.<br>
   Add to iPad home screen: Safari → Share → Add to Home Screen. The page refreshes itself every 90 seconds.
   ${S.errors.length ? `<div class="amb" style="margin-top:8px">Load warnings: ${esc(S.errors.slice(0, 5).join(' · '))}</div>` : ''}</div>`;

@@ -8,8 +8,15 @@
   pl.py events --sport NBA                                    # list upcoming Odds API events (free)
   pl.py price --sport NBA --event "GSW @ MEM" --market Assists [--player NAME] [--line 1.5] [--pick over]
   pl.py lock data/slips/2026-11-19-pregame.json               # stamp lock-time prices from the candidates file (no API)
+  pl.py clv data/slips/2026-12-01-morning.json [--dry-run]    # stamp closing prices + CLV (typically 1–5 credits)
   pl.py budget                                                # Odds API credits used today vs daily cap
   pl.py applines data/candidates/2026-11-19-pregame.json      # match legs to public PrizePicks/Underdog boards
+  pl.py size --probs 0.58,0.57,0.56,0.55,0.55                 # tiered / 1/4-Kelly stake
+  pl.py size --build data/candidates/2026-12-01-morning.json  # 5-Flex, 3-Flex, or PASS + stake
+  pl.py stats                                                 # scaled vs flat P/L, hit rate, average CLV
+  pl.py markets                                               # hit rate / calibration by sport, market, direction
+  pl.py verify data/slips/2026-12-01-morning.json             # app-line checklist + backups
+  pl.py override RUN L2 --flag line_moved --swap L7           # flag Goblin/Demon/moved line and swap a backup
 Env: PL_REPO (default /home/box/parlay-locks/repo), ODDS_API_KEY, PL_ODDS_DAILY_BUDGET (default 45)
 """
 import argparse, json, os, re, subprocess, sys, time
@@ -80,9 +87,25 @@ def cmd_validate(a):
         check(0 < len(d.get("legs", [])) <= 15, "1-15 legs", errs)
     elif "/slips/" in "/" + rel:
         check(d.get("schema") == "slips/v1", "schema must be slips/v1", errs)
+        if d.get("pass") is not None:
+            check(isinstance(d["pass"], bool), "pass must be a boolean", errs)
+            if d.get("pass") is True:
+                check(not d.get("slips"), "pass days must have an empty slips array", errs)
         for s in d.get("slips", []):
             for k in ("id", "size", "platform", "stake", "payout_multiplier", "legs"): check(k in s, f"slip missing {k}", errs)
             check(s.get("size") in (2, 3, 5) and len(s.get("legs", [])) == s.get("size"), f"slip {s.get('id')} size/legs mismatch", errs)
+            if s.get("flat_stake") is not None:
+                check(isinstance(s["flat_stake"], (int, float)) and s["flat_stake"] >= 0, f"slip {s.get('id')} flat_stake", errs)
+            if s.get("size_tier") is not None:
+                check(s["size_tier"] in ("skip", "low", "solid", "high"), f"slip {s.get('id')} size_tier", errs)
+            if s.get("avg_leg_prob") is not None:
+                check(isinstance(s["avg_leg_prob"], (int, float)) and 0 <= s["avg_leg_prob"] <= 1, f"slip {s.get('id')} avg_leg_prob 0..1", errs)
+            if s.get("stake") is not None:
+                check(isinstance(s["stake"], (int, float)) and s["stake"] >= 0, f"slip {s.get('id')} stake", errs)
+        if d.get("backups") is not None:
+            check(isinstance(d["backups"], list) and all(isinstance(x, str) for x in d["backups"]), "backups must be a list of leg ids", errs)
+        if d.get("overrides") is not None:
+            check(isinstance(d["overrides"], list), "overrides must be a list", errs)
         # Optional lock-time prices (added 2026-11-19) for closing-line value later. Older files still validate.
         if d.get("lock_ts") is not None:
             ok = isinstance(d["lock_ts"], str)
@@ -90,6 +113,12 @@ def cmd_validate(a):
                 try: datetime.fromisoformat(d["lock_ts"])
                 except ValueError: ok = False
             check(ok, "lock_ts must be an ISO 8601 timestamp", errs)
+        if d.get("close_ts") is not None:
+            ok = isinstance(d["close_ts"], str)
+            if ok:
+                try: datetime.fromisoformat(d["close_ts"])
+                except ValueError: ok = False
+            check(ok, "close_ts must be an ISO 8601 timestamp", errs)
         if d.get("lock_prices") is not None:
             check(isinstance(d["lock_prices"], dict), "lock_prices must be an object keyed by leg id", errs)
             if isinstance(d.get("lock_prices"), dict):
@@ -99,6 +128,17 @@ def cmd_validate(a):
                         check(isinstance(lp["est_prob"], (int, float)) and 0 <= lp["est_prob"] <= 1, f"lock_prices.{lid} est_prob 0..1", errs)
                     if isinstance(lp, dict) and lp.get("n_books") is not None:
                         check(isinstance(lp["n_books"], int) and not isinstance(lp["n_books"], bool) and lp["n_books"] >= 0, f"lock_prices.{lid} n_books", errs)
+        if d.get("close_prices") is not None:
+            check(isinstance(d["close_prices"], dict), "close_prices must be an object keyed by leg id", errs)
+            if isinstance(d.get("close_prices"), dict):
+                for lid, cp in d["close_prices"].items():
+                    check(isinstance(lid, str) and isinstance(cp, dict), f"close_prices.{lid} must be an object", errs)
+                    if isinstance(cp, dict) and cp.get("close_prob") is not None:
+                        check(isinstance(cp["close_prob"], (int, float)) and 0 <= cp["close_prob"] <= 1, f"close_prices.{lid} close_prob 0..1", errs)
+                    if isinstance(cp, dict) and cp.get("lock_prob") is not None:
+                        check(isinstance(cp["lock_prob"], (int, float)) and 0 <= cp["lock_prob"] <= 1, f"close_prices.{lid} lock_prob 0..1", errs)
+                    if isinstance(cp, dict) and cp.get("clv_pp") is not None:
+                        check(isinstance(cp["clv_pp"], (int, float)), f"close_prices.{lid} clv_pp must be a number", errs)
     elif rel.endswith("/_panel.json") or "/votes/" in "/" + rel and os.path.basename(rel) == "_panel.json":
         # 1+ models is valid (default panel is 2 from 2026-11-19). Older 3-model files still validate.
         check(d.get("schema") == "panel/v1", "schema must be panel/v1", errs)
@@ -129,6 +169,10 @@ def cmd_validate(a):
         for l in d.get("legs", []): check(l.get("outcome") in ("hit", "miss", "push", "void", "pending"), f"leg {l.get('leg_id')} outcome", errs)
         for s in d.get("slips", []):
             for k in ("id", "size", "stake", "outcome", "payout", "pnl"): check(k in s, f"slip {s.get('id')} missing {k}", errs)
+            if s.get("flat_stake") is not None:
+                check(isinstance(s["flat_stake"], (int, float)) and s["flat_stake"] >= 0, f"slip {s.get('id')} flat_stake", errs)
+            if s.get("flat_pnl") is not None:
+                check(isinstance(s["flat_pnl"], (int, float)), f"slip {s.get('id')} flat_pnl", errs)
     print("OK" if not errs else "INVALID:\n- " + "\n- ".join(errs)); sys.exit(1 if errs else 0)
 
 def cmd_status(a):
@@ -205,6 +249,34 @@ def cmd_applines(a):
         print(json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False), file=sys.stderr); sys.exit(1)
     sys.exit(rc)
 
+def cmd_clv(a):
+    odds = _odds()
+    try:
+        rc = odds.cmd_clv(a)
+    except odds.OddsError as e:
+        print(json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False), file=sys.stderr); sys.exit(1)
+    sys.exit(rc)
+
+def _analytics():
+    sys.path.insert(0, _tools_dir())
+    import analytics
+    return analytics
+
+def cmd_size(a):
+    sys.exit(_analytics().cmd_size(a))
+
+def cmd_stats(a):
+    sys.exit(_analytics().cmd_stats(a))
+
+def cmd_markets(a):
+    sys.exit(_analytics().cmd_markets(a))
+
+def cmd_verify(a):
+    sys.exit(_analytics().cmd_verify(a))
+
+def cmd_override(a):
+    sys.exit(_analytics().cmd_override(a))
+
 ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
 f = sp.add_parser("feed"); f.add_argument("--agent", default="parlay-locks"); f.add_argument("--action", required=True); f.add_argument("--text", required=True)
 f.add_argument("--to"); f.add_argument("--run"); f.add_argument("--ref"); f.set_defaults(fn=cmd_feed)
@@ -237,4 +309,31 @@ aplines = sp.add_parser("applines", help="match legs to public PrizePicks/Underd
 aplines.add_argument("path", nargs="?", help="candidates JSON")
 aplines.add_argument("--player"); aplines.add_argument("--market"); aplines.add_argument("--line", type=float); aplines.add_argument("--pick")
 aplines.set_defaults(fn=cmd_applines)
+clv = sp.add_parser("clv", help="stamp closing prices + CLV onto a slips file (typically 1–5 credits)")
+clv.add_argument("path", help="slips path, run id, or YYYY-MM-DD")
+clv.add_argument("--dry-run", action="store_true")
+clv.add_argument("--no-cache", action="store_true")
+clv.set_defaults(fn=cmd_clv)
+sz = sp.add_parser("size", help="tiered / 1/4-Kelly stake, or --build a week-3 slip")
+sz.add_argument("path", nargs="?", help="slips or candidates path, run id, or date")
+sz.add_argument("--probs", help="comma-separated shaded probabilities")
+sz.add_argument("--platform"); sz.add_argument("--play-type", dest="play_type")
+sz.add_argument("--slip-id"); sz.add_argument("--bankroll", type=float)
+sz.add_argument("--build", action="store_true")
+sz.add_argument("--panel")
+sz.set_defaults(fn=cmd_size)
+st = sp.add_parser("stats", help="scaled vs flat P/L, hit rate, average CLV")
+st.set_defaults(fn=cmd_stats)
+mk = sp.add_parser("markets", help="hit rate and calibration by sport / market / direction")
+mk.set_defaults(fn=cmd_markets)
+vf = sp.add_parser("verify", help="printable app-line checklist plus backups")
+vf.add_argument("path", help="slips path, run id, or date")
+vf.add_argument("--json", action="store_true")
+vf.set_defaults(fn=cmd_verify)
+ov = sp.add_parser("override", help="flag a Goblin/Demon/moved line and optionally swap a backup")
+ov.add_argument("path"); ov.add_argument("leg_id")
+ov.add_argument("--flag", required=True, choices=["goblin", "demon", "line_moved", "mismatch"])
+ov.add_argument("--swap"); ov.add_argument("--note"); ov.add_argument("--bankroll", type=float)
+ov.add_argument("--dry-run", action="store_true")
+ov.set_defaults(fn=cmd_override)
 a = ap.parse_args(); a.fn(a)

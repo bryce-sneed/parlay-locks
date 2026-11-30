@@ -18,11 +18,12 @@ Env:
   PL_ODDS_BUDGET_FILE   default /home/box/parlay-locks/var/odds-budget.json
   PL_ODDS_CACHE_DIR     default /home/box/parlay-locks/var/odds-cache
 
-CLI (also exposed as `pl price` / `pl lock` / `pl budget`):
+CLI (also exposed as `pl price` / `pl lock` / `pl clv` / `pl budget`):
   odds.py events --sport NBA
   odds.py price --sport NBA --event "GSW @ MEM" --market Assists [--player NAME] [--line 1.5] [--pick over]
   odds.py price --sport NFL --event-id ID --markets receptions,rush_attempts
   odds.py lock data/slips/RUN.json
+  odds.py clv data/slips/RUN.json [--dry-run]
   odds.py budget
 """
 from __future__ import annotations
@@ -1018,6 +1019,397 @@ def lock_prices_from_candidates(slips_path: str, *, candidates_path: str | None 
     return out
 
 
+
+
+# --------------- closing-line value ---------------
+
+def _side(pick) -> str | None:
+    p = (pick or "").strip().lower()
+    if p in ("under", "less"):
+        return "under"
+    if p in ("over", "more"):
+        return "over"
+    return None
+
+
+def _lock_raw_prob(lock_entry: dict | None, cand: dict | None) -> float | None:
+    """Unshaded market probability of our side at lock (for CLV)."""
+    src = lock_entry or {}
+    for blob in (src, cand or {}):
+        if blob.get("est_prob_raw") is not None:
+            try:
+                return float(blob["est_prob_raw"])
+            except (TypeError, ValueError):
+                pass
+    pick = src.get("pick") or (cand or {}).get("pick") or ""
+    est = src.get("est_prob")
+    if est is None and cand:
+        est = cand.get("est_prob")
+    if est is None:
+        return None
+    try:
+        est = float(est)
+    except (TypeError, ValueError):
+        return None
+    if _side(pick) == "under":
+        return min(1.0, est + UNDER_SHADE)
+    return est
+
+
+def _resolve_slips_paths(path: str) -> list[str]:
+    """Accept a slips path, run id, or YYYY-MM-DD (morning, then pregame if present)."""
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", path):
+        out = []
+        for snap in ("morning", "pregame"):
+            p = os.path.join(REPO, "data", "slips", f"{path}-{snap}.json")
+            if os.path.exists(p):
+                out.append(p)
+        if not out:
+            raise OddsError(f"no slips file for {path}")
+        return out
+    if re.match(r"^\d{4}-\d{2}-\d{2}-(morning|pregame)$", path):
+        p = os.path.join(REPO, "data", "slips", f"{path}.json")
+        if not os.path.exists(p):
+            raise OddsError(f"missing {p}")
+        return [p]
+    p = path if os.path.isabs(path) else os.path.join(REPO, path)
+    if not os.path.exists(p):
+        raise OddsError(f"missing {p}")
+    return [p]
+
+
+def _candidates_for_slips(slips: dict) -> dict:
+    run = slips.get("run")
+    hinted = slips.get("lock_candidates")
+    for cand in (hinted, f"data/candidates/{run}.json" if run else None):
+        if not cand:
+            continue
+        cp = cand if os.path.isabs(cand) else os.path.join(REPO, cand)
+        if os.path.exists(cp):
+            return json.loads(Path(cp).read_text(encoding="utf-8"))
+    return {"legs": []}
+
+
+def plan_clv(slips: dict, cands: dict | None = None) -> dict:
+    """Group locked slip legs by (sport, event, markets) and estimate API credits.
+
+    Free: event lists. Charged: 1 credit per market per event, unless a fresh cache hit.
+    """
+    cands = cands or _candidates_for_slips(slips)
+    by_id = {lg.get("id"): lg for lg in (cands.get("legs") or [])}
+    lock = slips.get("lock_prices") or {}
+    used = []
+    for s in slips.get("slips") or []:
+        used.extend(s.get("legs") or [])
+    seen, ids = set(), []
+    for i in used:
+        if i not in seen:
+            ids.append(i)
+            seen.add(i)
+    legs = []
+    for lid in ids:
+        lg = by_id.get(lid) or {}
+        lk = lock.get(lid) or {}
+        sport = lg.get("sport") or lk.get("sport")
+        event = lg.get("event")
+        player = lg.get("player") or lk.get("player")
+        market = lg.get("market") or lk.get("market")
+        line = lg.get("line") if lg.get("line") is not None else lk.get("line")
+        pick = lg.get("pick") or lk.get("pick")
+        if not (sport and event and player and market and line is not None and pick):
+            legs.append({
+                "id": lid,
+                "ok": False,
+                "error": "missing sport/event/player/market/line/pick on the leg or lock snapshot",
+                "player": player,
+                "market": market,
+            })
+            continue
+        try:
+            mk = resolve_market(market)
+            sk = resolve_sport(sport)
+        except OddsError as e:
+            legs.append({"id": lid, "ok": False, "error": str(e), "player": player, "market": market})
+            continue
+        legs.append({
+            "id": lid,
+            "ok": True,
+            "sport": sport,
+            "sport_key": sk,
+            "event": event,
+            "event_id": lg.get("event_id"),
+            "player": player,
+            "market": market,
+            "market_key": mk,
+            "line": float(line),
+            "pick": pick,
+            "lock_prob": _lock_raw_prob(lk, lg),
+            "lock_prob_shaded": lk.get("est_prob") if lk.get("est_prob") is not None else lg.get("est_prob"),
+        })
+
+    # Group resolvable legs by sport then event+markets for credit planning.
+    by_sport: dict[str, list] = {}
+    for lg in legs:
+        if lg.get("ok"):
+            by_sport.setdefault(lg["sport_key"], []).append(lg)
+
+    groups = []
+    estimated_credits = 0
+    cached_credits = 0
+    for sk, rows in by_sport.items():
+        # Event list is free; we don't fetch it in the plan (dry-run stays offline).
+        # Group by event string (or event_id when present).
+        ev_map: dict[tuple, list] = {}
+        for lg in rows:
+            key = (lg.get("event_id") or "", lg["event"])
+            ev_map.setdefault(key, []).append(lg)
+        for (event_id, event), ev_legs in ev_map.items():
+            markets = []
+            for lg in ev_legs:
+                if lg["market_key"] not in markets:
+                    markets.append(lg["market_key"])
+            cached = False
+            if event_id:
+                cpath = _cache_key(event_id, markets, "us")
+                cached = cpath.exists() and time.time() - cpath.stat().st_mtime < CACHE_TTL_S
+            cost = 0 if cached else len(markets)
+            if cached:
+                cached_credits += len(markets)
+            else:
+                estimated_credits += cost
+            groups.append({
+                "sport": ev_legs[0]["sport"],
+                "sport_key": sk,
+                "event": event,
+                "event_id": event_id or None,
+                "markets": markets,
+                "legs": [lg["id"] for lg in ev_legs],
+                "cached": cached,
+                "estimated_credits": cost,
+            })
+    return {
+        "n_legs": len(ids),
+        "legs": legs,
+        "groups": groups,
+        "estimated_credits": estimated_credits,
+        "cached_market_credits": cached_credits,
+        "budget": budget_status(),
+    }
+
+
+def stamp_clv(slips_path: str, *, dry_run: bool = False, use_cache: bool = True) -> dict:
+    """Pull current Odds API prices for locked slip legs and record close_prob / clv_pp.
+
+    --dry-run plans the (event, market) groups and estimated credits without
+    calling charged endpoints or writing the file. Event lists are also skipped
+    in dry-run so a test never spends credits.
+    """
+    slips, sp = _load_json(slips_path)
+    cands = _candidates_for_slips(slips)
+    plan = plan_clv(slips, cands)
+    if dry_run:
+        return {
+            "ok": True,
+            "dry_run": True,
+            "path": sp,
+            "run": slips.get("run"),
+            "estimated_credits": plan["estimated_credits"],
+            "cached_market_credits": plan["cached_market_credits"],
+            "groups": plan["groups"],
+            "legs": [
+                {
+                    "id": lg["id"],
+                    "player": lg.get("player"),
+                    "market": lg.get("market"),
+                    "line": lg.get("line"),
+                    "pick": lg.get("pick"),
+                    "lock_prob": lg.get("lock_prob"),
+                    "ok": lg.get("ok"),
+                    "error": lg.get("error"),
+                }
+                for lg in plan["legs"]
+            ],
+            "budget": plan["budget"],
+            "wrote": None,
+            "note": "dry-run: no Odds API calls, no file write. Run without --dry-run around 6:00 PM ET (before first tip) to stamp closes.",
+        }
+
+    if not plan["legs"]:
+        return {"ok": True, "run": slips.get("run"), "close_prices": {}, "estimated_credits": 0, "cost": 0, "wrote": None, "note": "no slip legs to close"}
+
+    if plan["estimated_credits"]:
+        assert_budget(plan["estimated_credits"])
+
+    # Resolve events (free) once per sport, then fetch odds per event (charged).
+    events_by_sport: dict[str, list] = {}
+    close = {}
+    errors = []
+    cost_total = 0
+    ts = now_et_iso()
+
+    def resolve_one(lg):
+        sk = lg["sport_key"]
+        if sk not in events_by_sport:
+            events_by_sport[sk], _ = fetch_events(sk)
+        events = events_by_sport[sk]
+        if lg.get("event_id"):
+            for ev in events:
+                if ev.get("id") == lg["event_id"]:
+                    return ev
+            return {"id": lg["event_id"], "sport_key": sk}
+        hits = [ev for ev in events if event_matches(ev, lg["event"])]
+        if len(hits) == 1:
+            return hits[0]
+        if not hits:
+            raise OddsError(
+                f"event {lg['event']!r} is not in the upcoming {lg['sport']} list "
+                f"(game may have started or already finished)"
+            )
+        raise OddsError(f"event {lg['event']!r} is ambiguous ({len(hits)} matches)")
+
+    # Fill event ids
+    for lg in plan["legs"]:
+        if not lg.get("ok"):
+            continue
+        try:
+            ev = resolve_one(lg)
+            lg["event_id"] = ev.get("id")
+            lg["sport_key"] = ev.get("sport_key") or lg["sport_key"]
+        except OddsError as e:
+            lg["ok"] = False
+            lg["error"] = str(e)
+
+    # Re-group by resolved event id
+    ev_groups: dict[tuple, list] = {}
+    for lg in plan["legs"]:
+        if not lg.get("ok") or not lg.get("event_id"):
+            continue
+        ev_groups.setdefault((lg["sport_key"], lg["event_id"]), []).append(lg)
+
+    usage_notes = []
+    for (sk, eid), ev_legs in ev_groups.items():
+        markets = []
+        for lg in ev_legs:
+            if lg["market_key"] not in markets:
+                markets.append(lg["market_key"])
+        try:
+            odds, usage = fetch_event_odds(sk, eid, markets, use_cache=use_cache)
+        except OddsError as e:
+            for lg in ev_legs:
+                lg["ok"] = False
+                lg["error"] = str(e)
+            errors.append(str(e))
+            continue
+        cost_total += int(usage.get("cost") or 0)
+        usage_notes.append({"event_id": eid, "markets": markets, "usage": usage})
+        for lg in ev_legs:
+            priced = price_from_odds(
+                odds,
+                market=lg["market_key"],
+                player=lg["player"],
+                line=lg["line"],
+                pick=lg["pick"],
+                price_ts=ts,
+            )
+            rec = next((r for r in priced if r.get("ok")), None)
+            if rec is None:
+                err = (priced[0].get("error") if priced else "no two-way close price")
+                lg["ok"] = False
+                lg["error"] = err
+                close[lg["id"]] = {
+                    "player": lg["player"],
+                    "market": lg["market"],
+                    "line": lg["line"],
+                    "pick": lg["pick"],
+                    "ok": False,
+                    "error": err,
+                    "close_ts": ts,
+                    "lock_prob": lg.get("lock_prob"),
+                }
+                continue
+            close_raw = rec.get("est_prob_raw")
+            close_shaded = rec.get("est_prob")
+            lock_prob = lg.get("lock_prob")
+            clv = None
+            if close_raw is not None and lock_prob is not None:
+                clv = round((float(close_raw) - float(lock_prob)) * 100, 2)
+            close[lg["id"]] = {
+                "player": lg["player"],
+                "market": lg["market"],
+                "line": lg["line"],
+                "pick": lg["pick"],
+                "ok": True,
+                "lock_prob": None if lock_prob is None else round(float(lock_prob), 6),
+                "close_prob": None if close_raw is None else round(float(close_raw), 6),
+                "close_prob_shaded": None if close_shaded is None else round(float(close_shaded), 6),
+                "clv_pp": clv,
+                "n_books": rec.get("n_books"),
+                "price_books": rec.get("price_books"),
+                "price_method": rec.get("price_method") or "per_book_median",
+                "price_ts": rec.get("price_ts") or ts,
+                "close_ts": ts,
+                "event_id": eid,
+            }
+
+    # Legs that never resolved
+    for lg in plan["legs"]:
+        if lg["id"] not in close:
+            close[lg["id"]] = {
+                "player": lg.get("player"),
+                "market": lg.get("market"),
+                "line": lg.get("line"),
+                "pick": lg.get("pick"),
+                "ok": False,
+                "error": lg.get("error") or "not priced",
+                "close_ts": ts,
+                "lock_prob": lg.get("lock_prob"),
+            }
+
+    clvs = [v["clv_pp"] for v in close.values() if v.get("ok") and v.get("clv_pp") is not None]
+    out = {
+        "ok": True,
+        "dry_run": False,
+        "run": slips.get("run"),
+        "close_ts": ts,
+        "close_source": "odds_api",
+        "close_prices": close,
+        "n_ok": sum(1 for v in close.values() if v.get("ok")),
+        "n_fail": sum(1 for v in close.values() if not v.get("ok")),
+        "avg_clv_pp": round(sum(clvs) / len(clvs), 2) if clvs else None,
+        "n_clv": len(clvs),
+        "cost": cost_total,
+        "budget": budget_status(),
+        "errors": errors,
+    }
+    slips["close_ts"] = ts
+    slips["close_source"] = "odds_api"
+    slips["close_prices"] = close
+    Path(sp).write_text(json.dumps(slips, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out["wrote"] = sp
+    return out
+
+
+def cmd_clv(a) -> int:
+    paths = _resolve_slips_paths(a.path)
+    results = []
+    rc = 0
+    for path in paths:
+        try:
+            out = stamp_clv(path, dry_run=a.dry_run, use_cache=not a.no_cache)
+        except OddsError as e:
+            results.append({"ok": False, "path": path, "error": str(e)})
+            rc = 1
+            continue
+        results.append(out)
+        if not out.get("ok"):
+            rc = 1
+    if len(results) == 1:
+        _dump(results[0])
+    else:
+        _dump({"runs": results})
+    return rc
+
+
 # --------------- CLI ---------------
 
 def _dump(obj) -> None:
@@ -1092,6 +1484,12 @@ def build_parser() -> argparse.ArgumentParser:
     l.add_argument("--candidates")
     l.add_argument("--dry-run", action="store_true")
     l.set_defaults(fn=cmd_lock)
+
+    c = sp.add_parser("clv", help="stamp closing prices + CLV onto a slips file (Odds API, typically 1–5 credits)")
+    c.add_argument("path", help="slips path, run id, or YYYY-MM-DD")
+    c.add_argument("--dry-run", action="store_true", help="plan credits only; no API calls, no write")
+    c.add_argument("--no-cache", action="store_true")
+    c.set_defaults(fn=cmd_clv)
 
     b = sp.add_parser("budget", help="show daily Odds API credit budget")
     b.set_defaults(fn=cmd_budget)

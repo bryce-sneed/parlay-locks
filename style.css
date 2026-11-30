@@ -79,3 +79,8 @@ svg text{fill:var(--mute);font-size:11px}
 .step.done{border-color:#1f6b4c;color:var(--green)}.step.wait{color:var(--dim)}
 .foot{text-align:center;color:var(--dim);font-size:11px;padding:20px 10px 30px}
 @media (min-width:820px){.tabs{justify-content:flex-start}.tabs button{flex:0 0 auto}}
+
+.o-pass{background:#1e2a44;color:var(--mute)}
+.flag-weak{color:var(--red);font-weight:700}
+.flag-hot{color:var(--green);font-weight:700}
+.flag-caution{color:var(--amber);font-weight:700}

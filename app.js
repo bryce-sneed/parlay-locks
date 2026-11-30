@@ -457,7 +457,7 @@ function renderPL() {
       const clv = r.clv == null ? '—' : ((r.clv > 0 ? '+' : '') + r.clv.toFixed(1) + 'pp');
       h += `<tr><td>${esc(r.sport)}</td><td>${esc(r.market)}</td><td>${esc(r.dir)}</td><td>${r.hits}–${r.n - r.hits}</td><td>${pct(r.hit)}</td><td>${pct(r.est)}</td><td class="${r.cal == null ? '' : sgn(r.cal)}">${cal}</td><td class="${r.clv == null ? '' : sgn(r.clv)}">${clv}</td><td class="flag-${esc(r.flag)}">${esc(r.flag)}</td></tr>`;
     }
-    h += '</tbody></table><div class="small dim" style="margin-top:6px">Weak = hit rate under 50% on at least 8 legs (downweight / skip unless the day's edge is exceptional). Caution = calibrated 8+ pp worse than estimated on 12+ legs. Hot = 58%+ on 8+ legs. CLV appears after a close is stamped with <span class="mute">pl clv</span>.</div></div>';
+    h += '</tbody></table><div class="small dim" style="margin-top:6px">Weak = hit rate under 50% on at least 8 legs (downweight / skip unless the day\'s edge is exceptional). Caution = calibrated 8+ pp worse than estimated on 12+ legs. Hot = 58%+ on 8+ legs. CLV appears after a close is stamped with <span class="mute">pl clv</span>.</div></div>';
   }
   // list
   h += '<div class="card" style="overflow-x:auto"><table><thead><tr><th>Snapshot</th><th>Slip</th><th>Result</th><th>Stake</th><th>Payout</th><th>Scaled P/L</th><th>Flat $1 P/L</th></tr></thead><tbody>';

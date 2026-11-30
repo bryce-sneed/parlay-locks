@@ -110,15 +110,23 @@ MARKET_ALIASES = {
     # NFL
     "receptions": "player_receptions", "rec": "player_receptions",
     "player_receptions": "player_receptions",
-    "receiving yards": "player_reception_yds", "rec yds": "player_reception_yds",
-    "rec yards": "player_reception_yds", "receiving yds": "player_reception_yds",
+    "receiving yards": "player_reception_yds", "receiving_yards": "player_reception_yds",
+    "rec yds": "player_reception_yds", "rec_yds": "player_reception_yds",
+    "rec yards": "player_reception_yds", "rec_yards": "player_reception_yds",
+    "receiving yds": "player_reception_yds", "receiving_yds": "player_reception_yds",
     "player_reception_yds": "player_reception_yds",
     "rush attempts": "player_rush_attempts", "carries": "player_rush_attempts",
-    "rush att": "player_rush_attempts", "player_rush_attempts": "player_rush_attempts",
-    "rush yards": "player_rush_yds", "rush yds": "player_rush_yds",
+    "rush att": "player_rush_attempts", "rush_attempts": "player_rush_attempts",
+    "rush_att": "player_rush_attempts", "player_rush_attempts": "player_rush_attempts",
+    "rush yards": "player_rush_yds", "rush_yards": "player_rush_yds",
+    "rush yds": "player_rush_yds", "rush_yds": "player_rush_yds",
+    "rushing yards": "player_rush_yds", "rushing_yards": "player_rush_yds",
     "player_rush_yds": "player_rush_yds",
-    "pass yards": "player_pass_yds", "pass yds": "player_pass_yds",
-    "passing yards": "player_pass_yds", "player_pass_yds": "player_pass_yds",
+    "pass yards": "player_pass_yds", "pass_yards": "player_pass_yds",
+    "pass yds": "player_pass_yds", "pass_yds": "player_pass_yds",
+    "passing yards": "player_pass_yds", "passing_yards": "player_pass_yds",
+    "passing yds": "player_pass_yds", "passing_yds": "player_pass_yds",
+    "player_pass_yds": "player_pass_yds",
     "pass attempts": "player_pass_attempts", "player_pass_attempts": "player_pass_attempts",
     "pass completions": "player_pass_completions", "completions": "player_pass_completions",
     "player_pass_completions": "player_pass_completions",
@@ -363,16 +371,37 @@ def resolve_sport(sport: str) -> str:
     return key
 
 
+# Official-looking keys that The Odds API rejects (422). Map them to the real key
+# so a caller that already prefixed "player_" still works. No API credits used.
+MARKET_KEY_FIXES = {
+    "player_receiving_yards": "player_reception_yds",
+    "player_receiving_yds": "player_reception_yds",
+    "player_rec_yards": "player_reception_yds",
+    "player_rec_yds": "player_reception_yds",
+    "player_rush_yards": "player_rush_yds",
+    "player_rushing_yards": "player_rush_yds",
+    "player_rushing_yds": "player_rush_yds",
+    "player_pass_yards": "player_pass_yds",
+    "player_passing_yards": "player_pass_yds",
+    "player_passing_yds": "player_pass_yds",
+}
+
+
 def resolve_market(market: str) -> str:
     if not market:
         raise OddsError("market is required")
     raw = _norm(market)
-    if raw.startswith("player_") or raw.startswith("batter_") or raw.startswith("pitcher_"):
-        return raw.replace(" ", "_")
-    if raw in MARKET_ALIASES:
-        return MARKET_ALIASES[raw]
-    # bare words like "Shots On Goal"
-    return MARKET_ALIASES.get(raw, f"player_{raw.replace(' ', '_').replace('+', '').replace('__', '_')}")
+    raw_spaces = raw.replace("_", " ")
+    raw_unders = raw.replace(" ", "_")
+    # Underscore forms like "receiving_yards" must not fall through to
+    # player_receiving_yards (API 422); official key is player_reception_yds.
+    for cand in (raw, raw_spaces, raw_unders):
+        if cand in MARKET_ALIASES:
+            return MARKET_ALIASES[cand]
+    key = raw_unders.replace("+", "").replace("__", "_")
+    if key.startswith("player_") or key.startswith("batter_") or key.startswith("pitcher_"):
+        return MARKET_KEY_FIXES.get(key, key)
+    return MARKET_KEY_FIXES.get(f"player_{key}", f"player_{key}")
 
 
 def resolve_markets(markets) -> list[str]:

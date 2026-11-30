@@ -1,0 +1,17 @@
+{
+ "schema": "results/v1",
+ "run": "2026-11-25-pregame",
+ "graded_at": "2026-11-30T11:20:00-05:00",
+ "author": "parlay-locks",
+ "notes": "FINAL: 0 hit / 1 miss of 1. Miss: L1 Boeser O1.5 SOG (0). No slips (check-and-swap only), $0.00. Panel: Claude keep 1/1 -> 0 hit; Cursor keep 1/1 -> 0 hit; no cuts. Week 2 complete: 24 slips, 5 cashed, P/L -$11.57, candidate legs 47/86 (54.7%). Overall +$14.11, bankroll $34.11.",
+ "legs": [
+  {
+   "leg_id": "L1",
+   "actual": 0,
+   "outcome": "miss",
+   "note": "Brock Boeser 0 SOG in 17:54 TOI. Final, Detroit Red Wings 5-1 Vancouver Canucks.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892789"
+  }
+ ],
+ "slips": []
+}

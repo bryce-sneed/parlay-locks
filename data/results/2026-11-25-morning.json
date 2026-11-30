@@ -1,0 +1,128 @@
+{
+ "schema": "results/v1",
+ "run": "2026-11-25-morning",
+ "graded_at": "2026-11-30T11:20:00-05:00",
+ "author": "parlay-locks",
+ "notes": "FINAL: 9 hit / 3 miss of 12. Hits: L1 Turner O1.5 ast (2), L2 Diabate O1.5 ast (2), L3 Amen Thompson O2.5 ast (4), L4 Hunter O1.5 ast (3), L5 Hartenstein O3.5 ast (6, unused), L6 D. Jones Jr. U1.5 ast (1), L8 Lehkonen O1.5 SOG (2), L10 J.T. Miller O1.5 SOG (4), L11 Harley U2.5 SOG (1). Misses: L7 Bratt O1.5 SOG (1), L9 Vilardi O1.5 SOG (1), L12 Gridin O1.5 SOG (1, unused). 5-leg PP Power lost 3/5 (Bratt, Vilardi; Flex would have paid 0.4x). 3-leg UD Flex cashed 3/3 (+$2.25). 2-leg UD Standard cashed 2/2 (+$2.50). Snapshot +$3.75. Panel: Claude keep 12/12 -> 9 hit; Cursor keep 12/12 -> 9 hit; no cuts. NBA assists went 6/6; NHL SOG went 3/6.",
+ "legs": [
+  {
+   "leg_id": "L1",
+   "actual": 2,
+   "outcome": "hit",
+   "note": "Myles Turner 2 ast, 3 pts (1-2 FG) in 26 min. Final, Brooklyn Nets 104-97 Milwaukee Bucks.",
+   "source": "https://www.espn.com/nba/boxscore/_/gameId/401909322"
+  },
+  {
+   "leg_id": "L2",
+   "actual": 2,
+   "outcome": "hit",
+   "note": "Moussa Diabate 2 ast, 14 pts, 14 reb (5-9 FG) in 38 min. Final, Chicago Bulls 107-105 Charlotte Hornets.",
+   "source": "https://www.espn.com/nba/boxscore/_/gameId/401909318"
+  },
+  {
+   "leg_id": "L3",
+   "actual": 4,
+   "outcome": "hit",
+   "note": "Amen Thompson 4 ast, 18 pts, 10 reb (7-14 FG) in 36 min. Final, Houston Rockets 116-104 Phoenix Suns.",
+   "source": "https://www.espn.com/nba/boxscore/_/gameId/401909323"
+  },
+  {
+   "leg_id": "L4",
+   "actual": 3,
+   "outcome": "hit",
+   "note": "De'Andre Hunter 3 ast, 15 pts, 7 reb (5-10 FG) in 39 min. Final, Golden State Warriors 129-110 Sacramento Kings.",
+   "source": "https://www.espn.com/nba/boxscore/_/gameId/401909324"
+  },
+  {
+   "leg_id": "L5",
+   "actual": 6,
+   "outcome": "hit",
+   "note": "Isaiah Hartenstein 6 ast, 8 pts, 16 reb (4-7 FG) in 31 min. Final, Minnesota Timberwolves 113-106 Oklahoma City Thunder.",
+   "source": "https://www.espn.com/nba/boxscore/_/gameId/401909320"
+  },
+  {
+   "leg_id": "L6",
+   "actual": 1,
+   "outcome": "hit",
+   "note": "Derrick Jones Jr. 1 ast, 4 pts (2-6 FG) in 23 min; under 1.5 hit. Final, Memphis Grizzlies 115-97 LA Clippers.",
+   "source": "https://www.espn.com/nba/boxscore/_/gameId/401909321"
+  },
+  {
+   "leg_id": "L7",
+   "actual": 1,
+   "outcome": "miss",
+   "note": "Jesper Bratt 1 SOG, 1 assist in 16:56 TOI. Final, New Jersey Devils 3-2 Columbus Blue Jackets.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892788"
+  },
+  {
+   "leg_id": "L8",
+   "actual": 2,
+   "outcome": "hit",
+   "note": "Artturi Lehkonen 2 SOG, 1 goal in 19:50 TOI. Final, Colorado Avalanche 6-0 Montreal Canadiens.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892792"
+  },
+  {
+   "leg_id": "L9",
+   "actual": 1,
+   "outcome": "miss",
+   "note": "Gabriel Vilardi 1 SOG in 19:23 TOI. Final, Winnipeg Jets 4-2 Boston Bruins.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892781"
+  },
+  {
+   "leg_id": "L10",
+   "actual": 4,
+   "outcome": "hit",
+   "note": "J.T. Miller 4 SOG in 20:20 TOI. Final, Buffalo Sabres 5-1 New York Rangers.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892782"
+  },
+  {
+   "leg_id": "L11",
+   "actual": 1,
+   "outcome": "hit",
+   "note": "Thomas Harley 1 SOG in 24:12 TOI; under 2.5 hit. Final, Nashville Predators 3-1 Dallas Stars.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892790"
+  },
+  {
+   "leg_id": "L12",
+   "actual": 1,
+   "outcome": "miss",
+   "note": "Matvei Gridin 1 SOG in 12:15 TOI. Final, Calgary Flames 6-3 Pittsburgh Penguins.",
+   "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892786"
+  }
+ ],
+ "slips": [
+  {
+   "id": "2026-11-25-morning-5",
+   "size": 5,
+   "stake": 1,
+   "outcome": "loss",
+   "payout": 0,
+   "pnl": -1,
+   "platform": "PrizePicks",
+   "play_type": "power",
+   "note": "3/5: Lehkonen, Turner, and D. Jones Jr. hit; Bratt 1 SOG and Vilardi 1 SOG missed. Power pays only 5/5; Flex would have paid 0.4x."
+  },
+  {
+   "id": "2026-11-25-morning-3",
+   "size": 3,
+   "stake": 1,
+   "outcome": "win",
+   "payout": 3.25,
+   "pnl": 2.25,
+   "platform": "Underdog",
+   "play_type": "flex",
+   "note": "3/3: Hunter 3 ast, Diabate 2 ast, Harley 1 SOG. UD 3-Flex pays 3.25x."
+  },
+  {
+   "id": "2026-11-25-morning-2",
+   "size": 2,
+   "stake": 1,
+   "outcome": "win",
+   "payout": 3.5,
+   "pnl": 2.5,
+   "platform": "Underdog",
+   "play_type": "standard",
+   "note": "Amen Thompson 4 ast and J.T. Miller 4 SOG both hit. 3.5x."
+  }
+ ]
+}

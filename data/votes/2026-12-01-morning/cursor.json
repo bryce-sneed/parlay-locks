@@ -1,0 +1,105 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-01-morning",
+    "model":  "cursor",
+    "model_name":  "auto",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-01T10:30:04-05:00",
+    "finished_at":  "2026-12-01T10:31:51-05:00",
+    "duration_s":  67.7,
+    "usage":  {
+                  "inputTokens":  31599,
+                  "outputTokens":  3401,
+                  "cacheReadTokens":  22592,
+                  "cacheWriteTokens":  0
+              },
+    "overall_notes":  "Morning snapshot with solid pricing hygiene (per-book devig, median, 4–6 books) across the board; no leg shows a clear line-mismatch, single-book pricing, or unaddressed under-role expansion. The two unders (L6, L7) include explicit volume justification beyond -180. Default veto stance: keep all eight unless a tagged factual error applies; L8 remains the softest keep on recent rebound form but the drafter already flags it.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Spencer’s assist volume (8/10 over 4.5, 6.4 average) aligns with extended absences of Memphis’ other creators, and five books on the exact 4.5 line support the median. Main risk is a competitive-but-low-assist game if Philadelphia’s shortened roster plays heavy drop coverage. I would cut only if pricing were shown to be off the pick’em line or if post-morning injury news materially changed Memphis’ initiation hierarchy without a repriced market.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "minutes",
+                                         "blowout"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  68,
+                      "reasoning":  "Low 1.5 assist line with 7/10 clears and six-book consensus is appropriate for a 27–30 minute wing while Mobley remains listed out. The clearest risk is a late Mobley activation shrinking Watson’s runway, which is acknowledged rather than ignored. I would cut on STALE-PRICE only if Mobley were confirmed in after the 9:44 snapshot with unchanged lines and no updated fair value.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "minutes",
+                                         "line-moved"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  70,
+                      "reasoning":  "Smith’s 2.6 assist average and 8/10 over 1.5 on ~28–30 minutes fit a passing big role, and Powell’s absence plausibly keeps him involved out of the high post. The single 0-assist game was minutes-suppressed, which the drafter separated from the core sample. I would reconsider only with evidence the cited book median was not devigged to the exact 1.5 pick’em rule.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "minutes"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  71,
+                      "reasoning":  "Edwards and Ball absences stretch Dosunmu to 30+ minutes with 6/10 over 3.5 and a 3.7 average, and four books price the exact 3.5 rebound line. Portland’s shorthanded frontcourt adds a plausible glass path without relying on blowout benching. Main risk is regression at a line near his mean if Minnesota’s rebounding is concentrated elsewhere.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "minutes",
+                                         "small-sample"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  69,
+                      "reasoning":  "Dunn’s 3.9 rebound average and 7/10 over 2.5 on stable 18–26 minutes match a low 2.5 line in a matchup with Phoenix missing Mark Williams. Four-book median on the precise line meets the panel’s pricing bar. Risk is a low-total game with fewer long rebound opportunities than expected.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "minutes"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  78,
+                      "reasoning":  "Jones at 1.0 assists over L10 with only 2/10 at 2+ is strong under volume support, and the write-up explicitly rules blowout benching and recent rotation shrinkage from new absences. Four-book devigged median plus the -3 shading still leaves a fair under. I would cut only under UNDER-ROLE-EXPANSION if a new absence materially increased his on-ball reps without repricing.",
+                      "risk_flags":  [
+                                         "blowout",
+                                         "small-sample"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  74,
+                      "reasoning":  "Bratt’s 1.9 SOG L10 average with only 2/10 at 3+ and reduced 15–17 minute TOI justifies the under at 2.5 with books in the -190s and documented volume rationale. The Nov 25 miss was a different direction and outside the three-day window. San Jose’s weak defense is the named risk but does not constitute a pricing or role-expansion error.",
+                      "risk_flags":  [
+                                         "opponent-shot-volume",
+                                         "toi"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  58,
+                      "reasoning":  "Heavy minutes and 7/10 over 2.5 with a 3.2 average support a six-book 56.5% median, and questionable wing absences are upside for guard boards rather than an under-role trap. The last two games at one rebound each are the main concern but are already flagged as a caution, not ignored. I would cut on THIN/RISK only if those two games reflected a sustained role change the narrative did not address.",
+                      "risk_flags":  [
+                                         "recent-form",
+                                         "injury",
+                                         "minutes"
+                                     ]
+                  }
+              ]
+}

@@ -1,0 +1,94 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-01-morning",
+    "model":  "claude",
+    "model_name":  "haiku",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-01T10:30:04-05:00",
+    "finished_at":  "2026-12-01T10:31:51-05:00",
+    "duration_s":  104.3,
+    "usage":  {
+                  "cost_usd":  0.118253,
+                  "cache_read":  0,
+                  "output_tokens":  12150,
+                  "input_tokens":  9
+              },
+    "overall_notes":  "Solid 8-leg slate with mostly overs (6) and two priced unders (L6, L7). All legs have multi-book pricing (4–6 books) and volume justification. L8 is notably weak at 56.5%, barely above break-even, and correctly flagged as backup. L5 and L6 share a game (LAC@PHX) but no prop correlation.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  77,
+                      "reasoning":  "Cam Spencer\u0027s creation load is locked in by multiple Memphis absences (Pippen Jr. since Nov 24, Edey out tonight, Grant and Boozer out). He averages 6.4 AST on 21–34 minutes with 8/10 overs, and Philadelphia is depleted (Brown, Wade out). 5-book median 57.2% is well-supported and priced fresh this morning.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  75,
+                      "reasoning":  "Peyton Watson plays steady 27–30 starter minutes for Cleveland with Mobley (toe) currently out. 2.1 AST L10 average on 1.5 line is reasonable for a wing, backed by 6 books at 59.1%. Mobley\u0027s return date is uncertain but he is out for today\u0027s game.",
+                      "risk_flags":  [
+                                         "injury-timeline"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  73,
+                      "reasoning":  "Jalen Smith averages 2.6 AST on 28–30 minutes; his one miss was a 7-minute outlier, so he hits 2+ in 8 of 9 full games. Norman Powell\u0027s hamstring absence keeps Smith involved as a high-post outlet. 5-book median 57.5% is solid.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Ayo Dosunmu plays 35-minute average with Anthony Edwards and LaMelo Ball both out for Minnesota. 3.7 REB L10 average sits right at 3.5 line; Portland is shorthanded (Lillard, Hansen out). 4-book median 58.5% is acceptable.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Kris Dunn averages 3.9 rebounds on steady 18–26 minutes. The 2.5 line is reachable; mark-Williams absence for Phoenix and Clippers center questions create guard rebound opportunities. 4-book median 57.7% is sound.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  70,
+                      "reasoning":  "Derrick Jones is a low-volume off-ball wing averaging 1.0 AST L10 on 23–29 minutes; priced at –190 to –240, the under 1.5 is justified by volume. Drafter explicitly rules out role expansion (no new Clippers absences in 3 games). Same game as L5 but uncorrelated.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  68,
+                      "reasoning":  "Jesper Bratt averages 1.9 SOG on reduced 15–17 minute TOI, with only 2 games of 3+ shots in L10. The under 2.5 at –190 to –196 is fairly priced for his volume. Recent miss on Nov 25 is outside the 3-day window and differs in direction.",
+                      "risk_flags":  [
+                                         "low-toi"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  59,
+                      "reasoning":  "Davion Mitchell plays 32–40 minutes with 3.2 REB L10 average and hits 7/10 overs. Edge at 56.5% is weak—barely above Underdog break-even (53.5%)—and drafter flags a recent performance dip (1 rebound in last two games). Correctly marked as weakest leg; use as backup only. No concrete error but high variance.",
+                      "risk_flags":  [
+                                         "weak-edge",
+                                         "recent-dip"
+                                     ]
+                  }
+              ]
+}

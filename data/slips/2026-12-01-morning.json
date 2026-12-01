@@ -128,5 +128,107 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-01T18:01:39-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L6": {
+      "player": "Derrick Jones",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "under",
+      "ok": true,
+      "lock_prob": 0.645,
+      "close_prob": 0.650617,
+      "close_prob_shaded": 0.620617,
+      "clv_pp": 0.56,
+      "n_books": 4,
+      "price_books": [
+        "betmgm +165/-225",
+        "betonlineag +171/-227",
+        "bovada +170/-230",
+        "draftkings +167/-223"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-01T18:01:39-05:00",
+      "close_ts": "2026-12-01T18:01:39-05:00",
+      "event_id": "2dbdfa1ac3e7b7800f68b2f5467dfe76"
+    },
+    "L5": {
+      "player": "Kris Dunn",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.577,
+      "close_prob": 0.568709,
+      "close_prob_shaded": 0.568709,
+      "clv_pp": -0.83,
+      "n_books": 4,
+      "price_books": [
+        "betmgm -150/+110",
+        "betonlineag -152/+117",
+        "bovada -160/+120",
+        "draftkings -156/+118"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-01T18:01:39-05:00",
+      "close_ts": "2026-12-01T18:01:39-05:00",
+      "event_id": "2dbdfa1ac3e7b7800f68b2f5467dfe76"
+    },
+    "L2": {
+      "player": "Peyton Watson",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": false,
+      "error": "need at least 2 books with a two-way price at line 1.5; got 1",
+      "close_ts": "2026-12-01T18:01:39-05:00",
+      "lock_prob": 0.591
+    },
+    "L7": {
+      "player": "Jesper Bratt",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "ok": true,
+      "lock_prob": 0.617,
+      "close_prob": 0.614749,
+      "close_prob_shaded": 0.584749,
+      "clv_pp": -0.23,
+      "n_books": 3,
+      "price_books": [
+        "betonlineag +144/-189",
+        "bovada +140/-185",
+        "fanduel +150/-198"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-01T18:01:39-05:00",
+      "close_ts": "2026-12-01T18:01:39-05:00",
+      "event_id": "cc139bd079840111d83d62bc353b6f46"
+    },
+    "L4": {
+      "player": "Ayo Dosunmu",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.585,
+      "close_prob": 0.570409,
+      "close_prob_shaded": 0.570409,
+      "clv_pp": -1.46,
+      "n_books": 5,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -154/+119",
+        "bovada -150/+115",
+        "draftkings -152/+115",
+        "fanduel -168/+126"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-01T18:01:39-05:00",
+      "close_ts": "2026-12-01T18:01:39-05:00",
+      "event_id": "88fb69b40d4a7179985fb13ef4952d2e"
+    }
   }
 }

@@ -1,0 +1,132 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-01-morning",
+  "date": "2026-12-01",
+  "snapshot": "morning",
+  "created_at": "2026-12-01T10:50:04-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 1 (morning only, paper). 8 legs drafted (7 NBA, 1 NHL). Panel ran: Claude 8-0 keep, Cursor 8-0 keep; no cuts, no vetoes, nothing overruled. ~11:00 AM ET recheck (ESPN NBA/NHL injury feeds): no changes for any candidate player; Edwards (MIN) and Kawhi Leonard (LAC) remain Out as drafted. No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build: 8 solid legs, best-5 avg 59.1% -> PrizePicks 5-pick Flex, high tier, $0.75 (1/4 Kelly $0.77 < $2.00 cap). L5 and L6 share LAC @ PHX (both LAC; not a correlated stack per draft notes), 4 distinct games. Backups L3, L1. Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-01-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 0.75,
+      "flat_stake": 1,
+      "size_tier": "high",
+      "avg_leg_prob": 0.591,
+      "payout_multiplier": 10,
+      "legs": [
+        "L6",
+        "L2",
+        "L7",
+        "L4",
+        "L5"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). Derrick Jones U1.5 ast (61.5% shaded), Peyton Watson O1.5 ast (59.1%), Jesper Bratt U2.5 SOG (58.7% shaded), Ayo Dosunmu O3.5 reb (58.5%), Kris Dunn O2.5 reb (57.7%). Avg 59.1%. Panel 2-0 keep on all five."
+    }
+  ],
+  "backups": [
+    "L3",
+    "L1"
+  ],
+  "lock_ts": "2026-12-01T10:49:56-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-01-morning.json",
+  "lock_prices": {
+    "L6": {
+      "player": "Derrick Jones",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "under",
+      "est_prob": 0.615,
+      "est_prob_raw": 0.645,
+      "price_ts": "2026-12-01T09:44:19-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm +140/-190",
+        "betonlineag +155/-204",
+        "bovada +175/-240",
+        "draftkings +176/-236"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L2": {
+      "player": "Peyton Watson",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.591,
+      "est_prob_raw": 0.591,
+      "price_ts": "2026-12-01T09:44:13-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -200/+145",
+        "betonlineag -169/+129",
+        "betrivers -162/+120",
+        "bovada -170/+130",
+        "draftkings -173/+131",
+        "fanduel -158/+118"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L7": {
+      "player": "Jesper Bratt",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "est_prob": 0.587,
+      "est_prob_raw": 0.617,
+      "price_ts": "2026-12-01T09:44:42-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +146/-192",
+        "bovada +145/-190",
+        "draftkings +140/-195",
+        "fanduel +148/-196"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L4": {
+      "player": "Ayo Dosunmu",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "est_prob": 0.585,
+      "est_prob_raw": 0.585,
+      "price_ts": "2026-12-01T09:44:22-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -161/+123",
+        "bovada -170/+130",
+        "draftkings -168/+127",
+        "fanduel -166/+124"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L5": {
+      "player": "Kris Dunn",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "est_prob": 0.577,
+      "est_prob_raw": 0.577,
+      "price_ts": "2026-12-01T09:44:19-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -155/+115",
+        "betonlineag -154/+119",
+        "bovada -165/+125",
+        "draftkings -166/+125"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

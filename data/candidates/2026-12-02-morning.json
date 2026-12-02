@@ -1,0 +1,536 @@
+{
+  "schema": "candidates/v1",
+  "run": "2026-12-02-morning",
+  "date": "2026-12-02",
+  "snapshot": "morning",
+  "created_at": "2026-12-02T10:05:00-05:00",
+  "author": "parlay-locks",
+  "slate_notes": "Week 3 day 2 (morning only, paper). Slate: 11 NBA + 3 NHL games, no NFL (Wednesday), no college. Priced assists+rebounds for all 11 NBA games and SOG for all 3 NHL games (25 Odds API credits; per-book devig, median, 2+ books). 10 legs across 8 games, 2 unders (L4 D. Jones Jr. U1.5 ast, L10 Crosby U2.5 SOG), both beyond -180 with volume justification. Same-game groups: CHA @ BOS (L1, L2; opposite teams) and MEM @ DET (L5, L7; same team, not a P6e pair) \u2014 keep at most one per game on a 5-leg to hold 4+ distinct games. No soft-correlation pair proposed. Skipped on L10 checks despite market prices of 58-63%: Maxey O2.5 reb (3/10), Stirtz O1.5 reb (4/10), Perfetti O1.5 SOG (4/10, caution market), Grimes O1.5 ast (minutes falling), Anunoby O1.5 ast (5/10). Skipped for role expansion / injury: John Collins U1.5 ast (Edey out Nov 30), P.J. Washington U1.5 ast (DAL outs Dec 1), Herb Jones U2.5 ast (questionable). Cooldown: Davion Mitchell O2.5 reb missed Dec 1 (not drafted). Many teams on back-to-backs (TOR, LAC, MEM, NYK, PHI, PHX, MIN, IND, ATL) \u2014 recheck late scratches at finalize. Raw ESPN/odds JSON cached on the box at work/2026-12-02.",
+  "legs": [
+    {
+      "id": "L1",
+      "sport": "NBA",
+      "event": "CHA @ BOS",
+      "start_time": "2026-12-02T19:40:00-05:00",
+      "player": "Moussa Diabate",
+      "team": "CHA",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.598,
+      "est_prob_raw": 0.598,
+      "confidence": 63,
+      "price_ts": "2026-12-02T09:40:12-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -175/+134",
+        "betrivers -195/+140",
+        "bovada -170/+130",
+        "draftkings -168/+127",
+        "fanduel -198/+146"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Diabate is CHA's hub-screener big with steady 30+ minute run and has 2+ assists in all of his last 10 (2,2,2,2,2,2,3,2,3,6 newest last-reversed; 6 on Dec 1). Low bar at 1.5; the line only needs his floor. Schroder (out since Nov 24) and Knueppel (long-term) are not new absences. Same game as L2 (opposite teams, no correlation).",
+      "key_stats": [
+        "L10 assists 6,2,3,2,2,2,2,2,2,3 (2+ in 10/10)",
+        "L10 minutes 24-38",
+        "5-book median 59.8%"
+      ],
+      "injury_notes": "CHA: Schroder out (since 11-24), Knueppel out long-term; no new rotation changes.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4433249"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4433249/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "sport": "NBA",
+      "event": "CHA @ BOS",
+      "start_time": "2026-12-02T19:40:00-05:00",
+      "player": "Neemias Queta",
+      "team": "BOS",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.594,
+      "est_prob_raw": 0.594,
+      "confidence": 62,
+      "price_ts": "2026-12-02T09:40:12-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betonlineag -167/+128",
+        "bovada -200/+150",
+        "fanduel -174/+130"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Queta is BOS's starting center and has 2+ assists in 8 of his last 10 (only 0 at SA and 1 at SAC). He handles short-roll and DHO touches in 21-33 minutes. Only 3 books, so a slightly thinner price than L1. Same game as L1 (opposite teams).",
+      "key_stats": [
+        "L10 assists 2,0,3,2,4,1,3,2,3,3 (2+ in 8/10)",
+        "L10 minutes 15-33",
+        "3-book median 59.4%"
+      ],
+      "injury_notes": "BOS: no listed injuries on ESPN this morning.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4397424"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4397424/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "sport": "NBA",
+      "event": "TOR @ SA",
+      "start_time": "2026-12-02T20:10:00-05:00",
+      "player": "Ja'Kobe Walter",
+      "team": "TOR",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.616,
+      "est_prob_raw": 0.616,
+      "confidence": 65,
+      "price_ts": "2026-12-02T09:40:21-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -189/+144",
+        "betrivers -175/+125",
+        "bovada -190/+145",
+        "draftkings -194/+146",
+        "fanduel -200/+148"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Walter plays 32-38 minutes as a starter with Barrett and Leonard both out (long-running absences, not new). 2+ assists in 6 of his last 10; 5 books all price the over -175 to -190. Back-to-back after Dec 1 at HOU (34 min); Spurs without Castle (out) may play faster/looser. Lowest-variance line he has.",
+      "key_stats": [
+        "L10 assists 1,2,3,2,3,6,2,1,0,1 (2+ in 6/10)",
+        "L10 minutes 24-38 (mostly 32-38)",
+        "5-book median 61.6%"
+      ],
+      "injury_notes": "TOR: Leonard and Barrett out (not new). SA: Castle out, Champagnie questionable. TOR on a back-to-back.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4684272"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684272/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "sport": "NBA",
+      "event": "MIN @ LAC",
+      "start_time": "2026-12-02T22:40:00-05:00",
+      "player": "Derrick Jones",
+      "team": "LAC",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.61,
+      "est_prob_raw": 0.64,
+      "confidence": 64,
+      "price_ts": "2026-12-02T09:40:24-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +155/-204",
+        "bovada +160/-215",
+        "draftkings +161/-215",
+        "fanduel +164/-225"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Volume justification for a price beyond -180 (books -204 to -215): Jones is a low-usage off-ball wing with 0,2,0,1,3,1,1,1,1,0 assists in his last 10 (avg 1.0, 2+ only twice) on 23-29 minutes. Niederhauser (center, out since Dec 1) does not create playmaking for Jones; Beal and J. Miller are long-term outs, so his role is not expanding. Not a blowout under. Hit U1.5 on Nov 25 and Dec 1 (0). LAC on a back-to-back.",
+      "key_stats": [
+        "L10 assists 0,2,0,1,3,1,1,1,1,0 (avg 1.0; <=1 in 8/10)",
+        "L10 minutes 23-29",
+        "Books -204 to -215 on the under; raw 64.0%, shaded 61.0%"
+      ],
+      "injury_notes": "LAC: Niederhauser out (C), Beal and Miller long-term. MIN: Ball, Edwards, DiVincenzo, Clark out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3936099"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3936099/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "sport": "NBA",
+      "event": "MEM @ DET",
+      "start_time": "2026-12-02T19:10:00-05:00",
+      "player": "Cam Spencer",
+      "team": "MEM",
+      "market": "Assists",
+      "line": 4.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.563,
+      "est_prob_raw": 0.563,
+      "confidence": 59,
+      "price_ts": "2026-12-02T09:40:02-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -152/+116",
+        "betrivers -137/+102",
+        "bovada -150/+115",
+        "draftkings -152/+115",
+        "fanduel -144/+108"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Spencer runs MEM's offense with Pippen out (since Nov 24) and has 4.5+ assists in 8 of his last 10 (7,6,4,4,5,5,11,7,9,8), including 7 at PHI on Dec 1 (hit). Detroit without Duren (out) and Cade questionable. Back-to-back for MEM; minutes 21-34 are the risk. Same game as L7.",
+      "key_stats": [
+        "L10 assists 7,6,4,4,5,5,11,7,9,8 (5+ in 8/10)",
+        "L10 minutes 21-34",
+        "5-book median 56.3%"
+      ],
+      "injury_notes": "MEM: Edey, Pippen, Grant, Boozer, Jackson out (none new in last 3 days for a guard role). DET: Duren out, Cunningham/Reed/Huerter questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4433083"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4433083/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "sport": "NBA",
+      "event": "ORL @ DAL",
+      "start_time": "2026-12-02T20:10:00-05:00",
+      "player": "Wendell Carter Jr",
+      "team": "ORL",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.583,
+      "est_prob_raw": 0.583,
+      "confidence": 61,
+      "price_ts": "2026-12-02T09:40:17-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -154/+118",
+        "betrivers -175/+125",
+        "bovada -165/+125",
+        "draftkings -163/+124",
+        "fanduel -166/+124"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Carter is ORL's starting center at 27-38 minutes with Banchero out; 2+ assists in 7 of his last 10. Dallas is thin (Lively, Sasser, Lawal, Biberovic out; Martin doubtful), so ORL should control the paint. ORL is rested (last played Nov 29).",
+      "key_stats": [
+        "L10 assists 2,4,2,3,2,3,1,0,3,1 (2+ in 7/10)",
+        "L10 minutes 26-38",
+        "5-book median 58.3%"
+      ],
+      "injury_notes": "ORL: Banchero, Isaac, Penda, Nelson out (not new). DAL: several outs.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4277847"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4277847/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "sport": "NBA",
+      "event": "MEM @ DET",
+      "start_time": "2026-12-02T19:10:00-05:00",
+      "player": "Ty Jerome",
+      "team": "MEM",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.589,
+      "est_prob_raw": 0.589,
+      "confidence": 62,
+      "price_ts": "2026-12-02T09:40:02-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -164/+125",
+        "bovada -170/+130",
+        "draftkings -168/+127",
+        "fanduel -172/+128"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Jerome plays 25-32 minutes and has 3+ rebounds in 6 of his last 10 (4,3,1,5,4,4,2,2,6,2), 5 of the last 6. With Edey out and Detroit missing Duren, long misses are more available. MEM on a back-to-back. Same game as L5 (no correlation between Spencer assists and Jerome rebounds; keep at most one on a 5-leg).",
+      "key_stats": [
+        "L10 rebounds 4,3,1,5,4,4,2,2,6,2 (3+ in 6/10; 5 of last 6)",
+        "L10 minutes 25-32",
+        "4-book median 58.9%"
+      ],
+      "injury_notes": "MEM: Edey out. DET: Duren out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4065733"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4065733/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "sport": "NBA",
+      "event": "SAC @ PHX",
+      "start_time": "2026-12-02T21:10:00-05:00",
+      "player": "De'Andre Hunter",
+      "team": "SAC",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.575,
+      "est_prob_raw": 0.575,
+      "confidence": 61,
+      "price_ts": "2026-12-02T09:40:23-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -164/+126",
+        "betrivers -157/+115",
+        "bovada -160/+120",
+        "draftkings -161/+122",
+        "fanduel -154/+116"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Hunter is a 30-42 minute starter for SAC with 2+ assists in 8 of his last 10 (3,1,3,8,2,2,4,2,2,1). Hit O1.5 for us on Nov 25 (3). Phoenix is on a back-to-back after losing to LAC Dec 1.",
+      "key_stats": [
+        "L10 assists 3,1,3,8,2,2,4,2,2,1 (2+ in 8/10)",
+        "L10 minutes 30-42",
+        "5-book median 57.5%"
+      ],
+      "injury_notes": "SAC: LaVine newly listed out (Dec 2) \u2014 more on-ball work for Hunter, which helps the over; Simmons long-term. PHX: M. Williams long-term; PHX on a back-to-back.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4065732"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4065732/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "sport": "NBA",
+      "event": "NYK @ MIL",
+      "start_time": "2026-12-02T20:10:00-05:00",
+      "player": "Mikal Bridges",
+      "team": "NYK",
+      "market": "Assists",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.571,
+      "est_prob_raw": 0.571,
+      "confidence": 60,
+      "price_ts": "2026-12-02T09:40:20-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -152/+117",
+        "betrivers -175/+125",
+        "bovada -160/+120",
+        "draftkings -156/+118",
+        "fanduel -154/+116"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Hart and Clarkson both out on Dec 1 (and Drummond), Bridges took on more creation: 7 assists at CHI in 37 minutes. 3+ assists in 6 of his last 10. Bucks without Turner and Jakucionis. NYK on a back-to-back. Weakest NBA over here; backup material.",
+      "key_stats": [
+        "L10 assists 7,5,2,2,1,3,3,1,3,3 (3+ in 6/10)",
+        "L10 minutes 28-37",
+        "5-book median 57.1%"
+      ],
+      "injury_notes": "NYK: Hart, Clarkson, Drummond out Dec 1 (status for today unconfirmed; recheck). MIL: Turner, Jakucionis out; Jaquez questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3147657"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3147657/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "sport": "NHL",
+      "event": "PIT @ STL",
+      "start_time": "2026-12-02T20:10:00-05:00",
+      "player": "Sidney Crosby",
+      "team": "PIT",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.577,
+      "est_prob_raw": 0.607,
+      "confidence": 61,
+      "price_ts": "2026-12-02T09:40:27-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm +140/-190",
+        "betonlineag +139/-182",
+        "bovada +130/-170",
+        "draftkings +125/-165",
+        "fanduel +142/-188"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Crosby has 2 or fewer SOG in 7 of his last 10 (2,3,0,2,4,1,2,0,7,2), average 2.3. 5 books price the under -170 to -190; the -190 end needs volume: his shot volume is a distributor's (assists-first), with 3+ SOG only 3 times in 10. St. Louis at home; PIT played Nov 30 (not a back-to-back). NHL SOG Under is a hot market (14-8).",
+      "key_stats": [
+        "L10 SOG 2,3,0,2,4,1,2,0,7,2 (<=2 in 7/10, avg 2.3)",
+        "5 books -170 to -190 under; raw 60.7%, shaded 57.7%"
+      ],
+      "injury_notes": "PIT: Chinakhov, Soderblom, Graves on IR (not new for Crosby's line). STL: Snuggerud game-time decision.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3114"
+        },
+        {
+          "title": "ESPN gamelog JSON (fetched)",
+          "url": "https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/3114/gamelog"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    }
+  ]
+}

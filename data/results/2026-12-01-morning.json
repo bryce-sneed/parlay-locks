@@ -1,0 +1,81 @@
+{
+  "schema": "results/v1",
+  "run": "2026-12-01-morning",
+  "graded_at": "2026-12-02T09:50:00-05:00",
+  "author": "parlay-locks",
+  "notes": "FINAL: 7 hit / 1 miss of 8. Hits: L1 Spencer O4.5 ast (7), L2 Watson O1.5 ast (3), L3 J. Smith O1.5 ast (4, backup), L4 Dosunmu O3.5 reb (4), L5 Dunn O2.5 reb (7), L6 D. Jones Jr. U1.5 ast (0), L7 Bratt U2.5 SOG (0; left early after a high-stick, 8:58 TOI). Miss: L8 D. Mitchell O2.5 reb (2, unused). PrizePicks 5-pick Flex went 5/5 (10x): scaled $0.75 stake -> $7.50 payout, +$6.75; flat $1 track +$9.00. Panel: Claude keep 8/8 -> 7 hit, 0 cuts; Cursor keep 8/8 -> 7 hit, 0 cuts. NBA assists 4/4, NBA rebounds 2/3, NHL SOG under 1/1.",
+  "legs": [
+    {
+      "leg_id": "L1",
+      "actual": 7,
+      "outcome": "hit",
+      "note": "Cam Spencer 7 ast, 21 pts (8-13 FG) in 27 min; over 4.5 hit. Final, Philadelphia 76ers 103-97 Memphis Grizzlies.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910069"
+    },
+    {
+      "leg_id": "L2",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Peyton Watson 3 ast, 17 pts (7-10 FG) in 28 min; over 1.5 hit. Final, Indiana Pacers 124-107 Cleveland Cavaliers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910068"
+    },
+    {
+      "leg_id": "L3",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Jalen Smith 4 ast, 26 pts (10-15 FG, 6-10 3PT) in 31 min; over 1.5 hit (unused backup). Final, Chicago Bulls 123-117 New York Knicks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910071"
+    },
+    {
+      "leg_id": "L4",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Ayo Dosunmu 4 reb, 0 ast, 6 pts (3-14 FG) in 37 min; over 3.5 hit by one. Final, Minnesota Timberwolves 113-104 Portland Trail Blazers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910074"
+    },
+    {
+      "leg_id": "L5",
+      "actual": 7,
+      "outcome": "hit",
+      "note": "Kris Dunn 7 reb (2 OREB), 2 pts in 24 min; over 2.5 hit. Final, LA Clippers 104-94 Phoenix Suns.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910073"
+    },
+    {
+      "leg_id": "L6",
+      "actual": 0,
+      "outcome": "hit",
+      "note": "Derrick Jones Jr. 0 ast, 11 pts, 3 reb in 28 min; under 1.5 hit. Final, LA Clippers 104-94 Phoenix Suns.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910073"
+    },
+    {
+      "leg_id": "L7",
+      "actual": 0,
+      "outcome": "hit",
+      "note": "Jesper Bratt 0 SOG (1 missed shot, hit the post) in only 8:58 TOI; appears to have left after taking a high-sticking double minor from Darnell Nurse at 11:31 of the 2nd and did not return. NHL has no Reboot and LESS stays live, so the under counts as a hit, but it was helped by the early exit. Final, New Jersey Devils 5-2 San Jose Sharks.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892832"
+    },
+    {
+      "leg_id": "L8",
+      "actual": 2,
+      "outcome": "miss",
+      "note": "Davion Mitchell 2 reb, 9 ast, 16 pts in 37 min; over 2.5 missed by one (unused). Final, Miami Heat 105-100 Atlanta Hawks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910070"
+    }
+  ],
+  "slips": [
+    {
+      "id": "2026-12-01-morning-5",
+      "size": 5,
+      "stake": 0.75,
+      "flat_stake": 1.0,
+      "outcome": "win",
+      "payout": 7.5,
+      "pnl": 6.75,
+      "flat_payout": 10.0,
+      "flat_pnl": 9.0,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "note": "5/5: D. Jones Jr. 0 ast, Watson 3 ast, Bratt 0 SOG, Dosunmu 4 reb, Dunn 7 reb. PP 5-Flex pays 10x on 5/5."
+    }
+  ]
+}

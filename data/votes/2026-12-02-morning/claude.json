@@ -1,0 +1,114 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-02-morning",
+    "model":  "claude",
+    "model_name":  "haiku",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-02T10:30:04-05:00",
+    "finished_at":  "2026-12-02T10:32:15-05:00",
+    "duration_s":  128.5,
+    "usage":  {
+                  "cost_usd":  0.136565,
+                  "cache_read":  0,
+                  "output_tokens":  15400,
+                  "input_tokens":  9
+              },
+    "overall_notes":  "Well-structured 10-leg slate with solid 2–5 book devigging and per-book medians throughout. Two justified unders beyond –180 (D. Jones Jr U1.5, Crosby U2.5 SOG) backed by clear volume evidence. Same-game correlation rules respected (CHA@BOS opposite teams; MEM@DET restricted to one per game). Multiple back-to-backs flagged; verify late scratches at finalize.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  86,
+                      "reasoning":  "Diabate 10/10 on 2+ assists in last 10 games, establishing very strong floor at 1.5. Hub-screener role in 30+ minutes consistently provides short-roll opportunities. Five-book median 59.8% with tight consensus (−170 to −198) reflects the stability of this floor.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  80,
+                      "reasoning":  "Queta 8/10 on 2+ assists as starting center in 21–33 minutes. Only two misses in 10 (0 at SA, 1 at SAC on reduced minutes). Three-book coverage is minimal but shows clear consensus on 59.4% probability.",
+                      "risk_flags":  [
+                                         "n_books"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  75,
+                      "reasoning":  "Walter 6/10 on 2+ assists in expanded 32–38 minute starter role (Leonard and Barrett long-term outs). Five-book consensus −175 to −200 prices the opportunity well. Back-to-back after 34 minutes Dec 1 raises fatigue risk but is manageable.",
+                      "risk_flags":  [
+                                         "back_to_back"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  82,
+                      "reasoning":  "D. Jones Jr U1.5 strongly justified despite aggressive −204 to −215 pricing. Volume case is robust: 1.0 assists/game, 8/10 ≤1 assists, off-ball wing role with no expansion (Niederhauser, Beal, Miller absences don\u0027t create playmaking for him). Recent U1.5 hits Nov 25 and Dec 1 confirm floor.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Spencer 8/10 on 4.5+ assists as primary ball-handler with Pippen out since Nov 24. Dec 1 seven-assist game confirms expanded floor. Back-to-back and 21–34 minute range on this game create fatigue risk; edge depends on starter-level minutes despite B2B.",
+                      "risk_flags":  [
+                                         "back_to_back",
+                                         "minutes_risk"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  80,
+                      "reasoning":  "Carter Jr O1.5, 7/10 hit rate as starting center in 27–38 minutes with Banchero long-term out. ORL rested (last played Nov 29) vs thin DAL roster suggests paint control opportunity. Five-book consensus 58.3% reflects matchup advantage.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  75,
+                      "reasoning":  "Jerome O2.5 rebounds, 6/10 overall but 5 of last 6 shows positive trend. 25–32 minutes in MEM system; Edey out removes rebounding competition. Back-to-back and minute constraints are risks, but rebounding environment favorable with Duren out in Detroit.",
+                      "risk_flags":  [
+                                         "back_to_back",
+                                         "minutes_risk"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  83,
+                      "reasoning":  "Hunter O1.5, 8/10 hit rate in 30–42 minute starter role. LaVine\u0027s Dec 2 absence increases on-ball usage, supporting the over. Five-book median 57.5% reflects solid volume baseline. Nov 25 hit (3 assists) confirms capability.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L9",
+                      "decision":  "keep",
+                      "confidence":  68,
+                      "reasoning":  "Bridges O2.5, 6/10 baseline, expanded to 7 assists Dec 1 with Hart/Clarkson/Drummond confirmed out. Back-to-back after 37 minutes and unconfirmed return status of those outs for today create material uncertainty. Drafter appropriately flagged for recheck; keep pending confirmation of Hart/Clarkson/Drummond status.",
+                      "risk_flags":  [
+                                         "back_to_back",
+                                         "status_uncertain"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L10",
+                      "decision":  "keep",
+                      "confidence":  80,
+                      "reasoning":  "Crosby U2.5 SOG justified by clear volume pattern: 2.3 average, ≤2 in 7/10, 3+ only three times. Distributor first-pass profile confirms shot distribution. Five-book consensus −170 to −190 appropriately prices the role. PIT played Nov 30, not B2B, so fatigue not a factor.",
+                      "risk_flags":  [
+
+                                     ]
+                  }
+              ]
+}

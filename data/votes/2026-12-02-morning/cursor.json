@@ -1,0 +1,131 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-02-morning",
+    "model":  "cursor",
+    "model_name":  "auto",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-02T10:30:04-05:00",
+    "finished_at":  "2026-12-02T10:32:15-05:00",
+    "duration_s":  35.5,
+    "usage":  {
+                  "inputTokens":  18054,
+                  "outputTokens":  3162,
+                  "cacheReadTokens":  19968,
+                  "cacheWriteTokens":  0
+              },
+    "overall_notes":  "Morning-priced assist overs dominate the slate with consistent per-book median pricing (3–5 books) and no line-mismatch or cross-book pairing issues spotted. The two unders (L4, L10) include explicit volume checks for heavy juice. Default veto stance: no leg meets a named cut rule strongly enough to remove it; main live risks are B2Bs, questionable tags (Cade, Hart), and same-game pairing discipline at finalize.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  74,
+                      "reasoning":  "Diabate’s 2+ assists in 10/10 with stable 30+ minutes and a 1.5 pick’em line matches the cited assist market; five-book median devig is valid. Risk is CHA game script or foul trouble compressing touch volume. Would cut only on confirmed rotation shrink or a material line move above 2.5.",
+                      "risk_flags":  [
+                                         "minutes",
+                                         "blowout",
+                                         "back-to-back-opponent"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  68,
+                      "reasoning":  "Queta’s 8/10 at 2+ assists and starting-center minutes fit O1.5; pricing uses three books with per-book median, above the two-book floor. Thin book count and occasional 0–1 assist games are the main miss paths. A line bump to 2.5 or a surprise minute cap would change the view.",
+                      "risk_flags":  [
+                                         "small-sample",
+                                         "minutes",
+                                         "3-book-price"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  63,
+                      "reasoning":  "Walter’s starter minutes with long-term TOR outs support a low 1.5 bar; five-book pricing is clean and role absences are not framed as new. Assist rate is only 6/10 at 2+, so variance is the key risk on a TOR back-to-back. Fresh questionable news for key Spurs wings would be the main mind-changer.",
+                      "risk_flags":  [
+                                         "back-to-back",
+                                         "variance",
+                                         "injury"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  71,
+                      "reasoning":  "The under is justified beyond -180 with clear low playmaking volume (1.0 ast avg, 8/10 at ≤1) and no cited teammate-out usage expansion for Jones. Four-book median under prices align with the pick’em settlement. Edge fades if his on-ball reps spike due to unexpected MIN outs shifting scheme.",
+                      "risk_flags":  [
+                                         "minutes",
+                                         "back-to-back",
+                                         "injury-cascade"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  59,
+                      "reasoning":  "Spencer’s 8/10 at 4.5+ with Pippen’s absence baked in supports the over at a higher but still reachable line; five-book median is appropriate. MEM back-to-back and 21–34 minute band are the realistic failure modes, not a pricing methodology error. A late scratch or sharp drop below ~28 minutes would warrant dropping the leg.",
+                      "risk_flags":  [
+                                         "minutes",
+                                         "back-to-back",
+                                         "same-game"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  66,
+                      "reasoning":  "Carter at 7/10 on 2+ assists with Banchero out and ample center minutes fits O1.5; Dallas frontcourt injuries favor ORL paint touches without contradicting the assist thesis. Five-book median pricing matches the prop. A return to pass-through low-touch games like the 0–1 assist spots in L10 would be the worry.",
+                      "risk_flags":  [
+                                         "minutes",
+                                         "injury",
+                                         "variance"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  64,
+                      "reasoning":  "Jerome’s recent 3+ rebound frequency (5 of last 6) and role with Edey out align with O2.5; four-book median reb pricing is valid. MEM back-to-back is the headline risk; same-game overlap with L5 is a portfolio note, not a leg defect. Fewer rebound chances if Detroit goes small or Jerome’s minutes slip would change the call.",
+                      "risk_flags":  [
+                                         "back-to-back",
+                                         "minutes",
+                                         "same-game"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  67,
+                      "reasoning":  "Hunter’s 8/10 at 2+ assists on heavy starter minutes fits O1.5; LaVine ruled out Dec 2 is role expansion that supports the over rather than undermining it, and morning prices are contemporaneous with a morning draft. SAC road script or foul trouble are the usual risks. LaVine unexpectedly active would lower confidence but is not a named cut error in this snapshot.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "minutes",
+                                         "role-upside"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L9",
+                      "decision":  "keep",
+                      "confidence":  56,
+                      "reasoning":  "Bridges’ 3+ assists in 6/10 and the Dec 1 creation spike with NYK outs are coherent for O2.5 at five-book median pricing; the drafter flags Hart/Clarkson status for tonight rather than ignoring it. NYK back-to-back and possible Hart return are the key risks—this is the softest keep on skill, not a methodology veto. Confirmed Hart or Clarkson back would push toward cut territory.",
+                      "risk_flags":  [
+                                         "injury",
+                                         "back-to-back",
+                                         "variance"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L10",
+                      "decision":  "keep",
+                      "confidence":  62,
+                      "reasoning":  "Crosby’s 7/10 at ≤2 SOG with distributor shot profile supports U2.5; five-book under prices include the documented volume check for juice up to -190. Hot-market SOG unders and occasional spike games (7 SOG) are variance risks, not blowout-bench logic. A lineup or matchup shift that puts him in shoot-first mode would change the mind.",
+                      "risk_flags":  [
+                                         "variance",
+                                         "market-regime",
+                                         "injury"
+                                     ]
+                  }
+              ]
+}

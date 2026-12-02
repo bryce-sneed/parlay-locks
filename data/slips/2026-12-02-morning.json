@@ -1,0 +1,131 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-02-morning",
+  "date": "2026-12-02",
+  "snapshot": "morning",
+  "created_at": "2026-12-02T11:00:00-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 2 (morning only, paper). 10 legs drafted (9 NBA, 1 NHL). Panel ran: Claude 10-0 keep, Cursor 10-0 keep; no cuts, no vetoes, nothing overruled. ~11:00 AM ET recheck (ESPN NBA/NHL injury feeds): no status change for any candidate player; DET Duren out / Cunningham questionable, SA Castle out, TOR Leonard/Barrett out, LAC Niederhauser out all as drafted. No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build: 10 solid legs, best-5 avg 60.1% -> PrizePicks 5-pick Flex, high tier, $1.25 (1/4 Kelly $1.19 < $2.04 cap). L1 and L2 share CHA @ BOS (opposite teams, not a correlated pair), 4 distinct games. Backups L6, L10. Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-02-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.25,
+      "flat_stake": 1.0,
+      "size_tier": "high",
+      "avg_leg_prob": 0.601,
+      "payout_multiplier": 10.0,
+      "legs": [
+        "L3",
+        "L4",
+        "L1",
+        "L2",
+        "L7"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). Ja'Kobe Walter O1.5 assists (61.6%), Derrick Jones U1.5 assists (61.0%), Moussa Diabate O1.5 assists (59.8%), Neemias Queta O1.5 assists (59.4%), Ty Jerome O2.5 rebounds (58.9%). Avg 60.1%. Panel 2-0 keep on all five."
+    }
+  ],
+  "backups": [
+    "L6",
+    "L10"
+  ],
+  "lock_ts": "2026-12-02T10:54:37-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-02-morning.json",
+  "lock_prices": {
+    "L3": {
+      "player": "Ja'Kobe Walter",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.616,
+      "est_prob_raw": 0.616,
+      "price_ts": "2026-12-02T09:40:21-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -189/+144",
+        "betrivers -175/+125",
+        "bovada -190/+145",
+        "draftkings -194/+146",
+        "fanduel -200/+148"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L4": {
+      "player": "Derrick Jones",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "under",
+      "est_prob": 0.61,
+      "est_prob_raw": 0.64,
+      "price_ts": "2026-12-02T09:40:24-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +155/-204",
+        "bovada +160/-215",
+        "draftkings +161/-215",
+        "fanduel +164/-225"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L1": {
+      "player": "Moussa Diabate",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.598,
+      "est_prob_raw": 0.598,
+      "price_ts": "2026-12-02T09:40:12-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -175/+134",
+        "betrivers -195/+140",
+        "bovada -170/+130",
+        "draftkings -168/+127",
+        "fanduel -198/+146"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L2": {
+      "player": "Neemias Queta",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.594,
+      "est_prob_raw": 0.594,
+      "price_ts": "2026-12-02T09:40:12-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betonlineag -167/+128",
+        "bovada -200/+150",
+        "fanduel -174/+130"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L7": {
+      "player": "Ty Jerome",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "est_prob": 0.589,
+      "est_prob_raw": 0.589,
+      "price_ts": "2026-12-02T09:40:02-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -164/+125",
+        "bovada -170/+130",
+        "draftkings -168/+127",
+        "fanduel -172/+128"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

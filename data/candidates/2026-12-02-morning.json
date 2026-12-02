@@ -3,7 +3,7 @@
   "run": "2026-12-02-morning",
   "date": "2026-12-02",
   "snapshot": "morning",
-  "created_at": "2026-12-02T10:05:00-05:00",
+  "created_at": "2026-12-02T09:42:00-05:00",
   "author": "parlay-locks",
   "slate_notes": "Week 3 day 2 (morning only, paper). Slate: 11 NBA + 3 NHL games, no NFL (Wednesday), no college. Priced assists+rebounds for all 11 NBA games and SOG for all 3 NHL games (25 Odds API credits; per-book devig, median, 2+ books). 10 legs across 8 games, 2 unders (L4 D. Jones Jr. U1.5 ast, L10 Crosby U2.5 SOG), both beyond -180 with volume justification. Same-game groups: CHA @ BOS (L1, L2; opposite teams) and MEM @ DET (L5, L7; same team, not a P6e pair) \u2014 keep at most one per game on a 5-leg to hold 4+ distinct games. No soft-correlation pair proposed. Skipped on L10 checks despite market prices of 58-63%: Maxey O2.5 reb (3/10), Stirtz O1.5 reb (4/10), Perfetti O1.5 SOG (4/10, caution market), Grimes O1.5 ast (minutes falling), Anunoby O1.5 ast (5/10). Skipped for role expansion / injury: John Collins U1.5 ast (Edey out Nov 30), P.J. Washington U1.5 ast (DAL outs Dec 1), Herb Jones U2.5 ast (questionable). Cooldown: Davion Mitchell O2.5 reb missed Dec 1 (not drafted). Many teams on back-to-backs (TOR, LAC, MEM, NYK, PHI, PHX, MIN, IND, ATL) \u2014 recheck late scratches at finalize. Raw ESPN/odds JSON cached on the box at work/2026-12-02.",
   "legs": [

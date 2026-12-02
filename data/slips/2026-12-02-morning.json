@@ -127,5 +127,106 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-02T17:57:43-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L3": {
+      "player": "Ja'Kobe Walter",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": false,
+      "error": "need at least 2 books with a two-way price at line 1.5; got 1",
+      "close_ts": "2026-12-02T17:57:43-05:00",
+      "lock_prob": 0.616
+    },
+    "L4": {
+      "player": "Derrick Jones",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "under",
+      "ok": true,
+      "lock_prob": 0.64,
+      "close_prob": 0.612798,
+      "close_prob_shaded": 0.582798,
+      "clv_pp": -2.72,
+      "n_books": 3,
+      "price_books": [
+        "betonlineag +134/-175",
+        "bovada +145/-190",
+        "draftkings +142/-189"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-02T17:57:43-05:00",
+      "close_ts": "2026-12-02T17:57:43-05:00",
+      "event_id": "5766d2e354a9bec31d848846edcf899e"
+    },
+    "L1": {
+      "player": "Moussa Diabate",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.598,
+      "close_prob": 0.584911,
+      "close_prob_shaded": 0.584911,
+      "clv_pp": -1.31,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -172/+132",
+        "betrivers -182/+133",
+        "bovada -160/+120",
+        "draftkings -155/+117"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-02T17:57:43-05:00",
+      "close_ts": "2026-12-02T17:57:43-05:00",
+      "event_id": "5facc89070f97fbf6de9a946d1560265"
+    },
+    "L2": {
+      "player": "Neemias Queta",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.594,
+      "close_prob": 0.57656,
+      "close_prob_shaded": 0.57656,
+      "clv_pp": -1.74,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -149/+115",
+        "betrivers -165/+120",
+        "bovada -160/+120",
+        "draftkings -161/+122"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-02T17:57:43-05:00",
+      "close_ts": "2026-12-02T17:57:43-05:00",
+      "event_id": "5facc89070f97fbf6de9a946d1560265"
+    },
+    "L7": {
+      "player": "Ty Jerome",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.589,
+      "close_prob": 0.589136,
+      "close_prob_shaded": 0.589136,
+      "clv_pp": 0.01,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -167/+127",
+        "bovada -170/+130",
+        "draftkings -173/+131",
+        "fanduel -164/+128"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-02T17:57:43-05:00",
+      "close_ts": "2026-12-02T17:57:43-05:00",
+      "event_id": "3b94066b7b4f0aebb4edf86db90eedfe"
+    }
   }
 }

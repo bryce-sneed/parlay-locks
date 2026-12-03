@@ -129,5 +129,115 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-03T18:02:02-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L8": {
+      "player": "Drake Batherson",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.617,
+      "close_prob": 0.61126,
+      "close_prob_shaded": 0.61126,
+      "clv_pp": -0.57,
+      "n_books": 3,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -185/+142",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-03T18:02:02-05:00",
+      "close_ts": "2026-12-03T18:02:02-05:00",
+      "event_id": "0375b6f5d1e52ad15dad40ecb78c8fa1"
+    },
+    "L7": {
+      "player": "Brock Nelson",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.613,
+      "close_prob": 0.605683,
+      "close_prob_shaded": 0.605683,
+      "clv_pp": -0.73,
+      "n_books": 3,
+      "price_books": [
+        "betonlineag -179/+137",
+        "draftkings -185/+140",
+        "fanduel -182/+138"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-03T18:02:02-05:00",
+      "close_ts": "2026-12-03T18:02:02-05:00",
+      "event_id": "57b5563dd51547861c24c8e51ee66c8e"
+    },
+    "L1": {
+      "player": "Jalen Smith",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.609,
+      "close_prob": 0.610964,
+      "close_prob_shaded": 0.610964,
+      "clv_pp": 0.2,
+      "n_books": 4,
+      "price_books": [
+        "betmgm -175/+130",
+        "betonlineag -182/+138",
+        "bovada -230/+170",
+        "fanduel -188/+146"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-03T18:02:02-05:00",
+      "close_ts": "2026-12-03T18:02:02-05:00",
+      "event_id": "3501807d08043d51846c1b0560635af4"
+    },
+    "L3": {
+      "player": "Anthony Davis",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.598,
+      "close_prob": 0.622307,
+      "close_prob_shaded": 0.622307,
+      "clv_pp": 2.43,
+      "n_books": 2,
+      "price_books": [
+        "betmgm -190/+140",
+        "bovada -210/+155"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-03T18:02:02-05:00",
+      "close_ts": "2026-12-03T18:02:02-05:00",
+      "event_id": "8710b631f69438db26a552b01d05929e"
+    },
+    "L4": {
+      "player": "Klay Thompson",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "under",
+      "ok": true,
+      "lock_prob": 0.617,
+      "close_prob": 0.604704,
+      "close_prob_shaded": 0.574704,
+      "clv_pp": -1.23,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +139/-182",
+        "bovada +135/-180",
+        "draftkings +136/-180",
+        "fanduel +148/-192"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-03T18:02:02-05:00",
+      "close_ts": "2026-12-03T18:02:02-05:00",
+      "event_id": "8710b631f69438db26a552b01d05929e"
+    }
   }
 }

@@ -1,0 +1,133 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-03-morning",
+  "date": "2026-12-03",
+  "snapshot": "morning",
+  "created_at": "2026-12-03T11:00:00-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 3 (morning only, paper). 9 legs drafted (5 NBA, 4 NHL; NFL TNF skipped at draft). Panel ran: Claude 9-0 keep, Cursor 9-0 keep; no cuts, no vetoes, nothing overruled. ~10:55 AM ET recheck (ESPN NBA/NHL injury feeds): none of the 9 candidate players listed. No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build: 9 solid legs, best-5 avg 60.5% -> PrizePicks 5-pick Flex, high tier, $1.25 (1/4 Kelly $1.25 < $2.01 cap on $40.11 bankroll). L3/L4 share WSH @ MIA (opposite teams, not a correlated pair); 4 distinct games. Backups L6, L5. Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-03-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.25,
+      "flat_stake": 1.0,
+      "size_tier": "high",
+      "avg_leg_prob": 0.605,
+      "payout_multiplier": 10.0,
+      "legs": [
+        "L8",
+        "L7",
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). Drake Batherson O1.5 SOG (61.7%), Brock Nelson O1.5 SOG (61.3%), Jalen Smith O1.5 assists (60.9%), Anthony Davis O1.5 assists (59.8%), Klay Thompson U2.5 rebounds (58.7%). Avg 60.5%. Panel 2-0 keep on all five. Two NHL SOG Overs (week-2 caution market) included on price; noted."
+    }
+  ],
+  "backups": [
+    "L6",
+    "L5"
+  ],
+  "lock_ts": "2026-12-03T10:51:41-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-03-morning.json",
+  "lock_prices": {
+    "L8": {
+      "player": "Drake Batherson",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.617,
+      "est_prob_raw": 0.617,
+      "price_ts": "2026-12-03T09:46:47-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -189/+143",
+        "bovada -200/+150",
+        "draftkings -200/+145"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L7": {
+      "player": "Brock Nelson",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.613,
+      "est_prob_raw": 0.613,
+      "price_ts": "2026-12-03T09:46:45-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -189/+143",
+        "bovada -175/+135",
+        "draftkings -190/+140",
+        "fanduel -198/+150"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L1": {
+      "player": "Jalen Smith",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.609,
+      "est_prob_raw": 0.609,
+      "price_ts": "2026-12-03T09:46:18-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -185/+140",
+        "betrivers -180/+130",
+        "bovada -210/+155",
+        "fanduel -200/+148"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L3": {
+      "player": "Anthony Davis",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.598,
+      "est_prob_raw": 0.598,
+      "price_ts": "2026-12-03T09:46:17-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -175/+135",
+        "betrivers -177/+128",
+        "bovada -170/+130",
+        "draftkings -175/+132",
+        "fanduel -182/+136"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L4": {
+      "player": "Klay Thompson",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "under",
+      "est_prob": 0.587,
+      "est_prob_raw": 0.617,
+      "price_ts": "2026-12-03T09:46:17-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +146/-192",
+        "bovada +145/-190",
+        "draftkings +142/-188",
+        "fanduel +148/-200"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

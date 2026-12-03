@@ -1,0 +1,107 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-03-morning",
+    "model":  "claude",
+    "model_name":  "haiku",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-03T10:30:04-05:00",
+    "finished_at":  "2026-12-03T10:31:06-05:00",
+    "duration_s":  59.7,
+    "usage":  {
+                  "cost_usd":  0.089913,
+                  "cache_read":  0,
+                  "output_tokens":  5934,
+                  "input_tokens":  9
+              },
+    "overall_notes":  "This is a tightly vetted slate with solid fundamentals across the board. Drafter has already filtered out weak looks (Parkinson, Merrill, etc.) and transparently disclosed risks (back-to-back, small sample, thin margins, minutes variance). All 9 legs are priced via 4-6 books with per-book median devig, recent timestamps (all 09:46 AM Dec 3), and explicit volume justifications for all three unders. No line-mismatch, stale-price, or hidden role-expansion issues detected. Confidence in keeping all legs is high.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  85,
+                      "reasoning":  "Jalen Smith O1.5 AST is well-supported: 2+ in 9/9 games excluding a 7-minute outlier, 21-34 minute range as CHI\u0027s starting hub big, and Powell/Wilson out keep his touch volume stable. Five books, recent price (09:46 AM Dec 3), no role-expansion risk, no recent miss. Back-to-back (played NYK Dec 2) is noted for finalize but doesn\u0027t trigger a veto today.",
+                      "risk_flags":  [
+                                         "back-to-back"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  75,
+                      "reasoning":  "Tre Jones O4.5 AST is priced modestly for his per-36 rate; 5+ in 8/10 and L4: 7,8,8,9 supports the over despite high minute variance (12-36). Five books, recent price, primary table-setter role stable with Powell out. Minutes swing is disclosed as the main risk and not hidden; this is a known volatility trade, not a veto trigger.",
+                      "risk_flags":  [
+                                         "minutes-variance",
+                                         "back-to-back"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  85,
+                      "reasoning":  "Anthony Davis O1.5 AST has clear setup: hub big playing 31-44 min on 35+ min average, WSH missing multiple creators (Champagnie, Watkins, Vukcevic out), WSH rested vs. MIA on back-to-back. Six books, recent price, 2+ in 6/10 with heavy touch volume (doubles in post) supports the edge. Market at ~60% is legitimate.",
+                      "risk_flags":  [
+                                         "none"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  80,
+                      "reasoning":  "Klay Thompson U2.5 REB is priced beyond -180 with explicit volume justification: perimeter shooter (7-16 3PA), low rebound rate (avg 1.9 on 20-32 min), \u003c2 in 7/10 games. Four books, recent price, MIA role stable (no forward injuries causing expansion), not blowout-dependent. One 6-rebound outlier noted but leg is 58.7%, reasonable expectation.",
+                      "risk_flags":  [
+                                         "outlier"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  80,
+                      "reasoning":  "Jrue Holiday O3.5 REB is well-supported: strong rebounding guard with 4.3 avg on L10 (4+ in 6/10), 25-34 minute range, L10 includes 9 and 6-rebound games. POR depleted (Lillard, Sharpe, Krejci, Youngblood out) with UTA also depleted tilts glass control favorably. Five books, recent price, role expansion (if recent) favors the over. R. Williams III day-to-day absence would help.",
+                      "risk_flags":  [
+                                         "back-to-back"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  82,
+                      "reasoning":  "William Nylander U2.5 SOG priced beyond -180 with volume justification: shot volume dropped to 1.3 avg on L10 (\u003c2 in 9/10), TOR injuries are defense-men only (no forward role expansion), FLA strong possession team limits shots. Five books, recent price, role-expansion check passed. Same-game L9 noted as backup-only never-stack rule respected.",
+                      "risk_flags":  [
+                                         "none"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  78,
+                      "reasoning":  "Brock Nelson O1.5 SOG reflects recent role elevation (MacKinnon IR, Necas out → top-line/PP1): L10 shows 2+ in 7/10 with L5 all clearing 2+ (3,4,2,5,2). Four books, recent price, role expansion favors the over. Drafter acknowledges NHL SOG Over is a caution market (11-14 week 2 vs 28-22 overall) but this is a slate-building flag, not a veto trigger. Back-to-back noted.",
+                      "risk_flags":  [
+                                         "caution_market",
+                                         "back-to-back"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Drake Batherson O1.5 SOG has thin margin (2+ in 6/10, avg exactly 2.0, mostly clears exactly at 2) but setup is favorable: OTT rested (last played Nov 30), NJ on back-to-back, Bratt out for NJ tilts play to OTT. Four books, recent price, top-six/PP1 role stable. Thin margin is disclosed; overs at thresholds are volatile but not veto-level. Caution market acknowledged.",
+                      "risk_flags":  [
+                                         "thin-margin",
+                                         "caution_market"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L9",
+                      "decision":  "keep",
+                      "confidence":  70,
+                      "reasoning":  "Aleksander Barkov U2.5 SOG is priced beyond -180 on small sample (5 games post-return, all \u003c2: 0,0,2,2,1); drafter explicitly names small sample and TOI ramping as main risk (not hidden). Four books, recent price, role stable (Hathaway only out, no major volume driver), FLA on back-to-back may further limit TOI. All 5 games \u003c2 is consistent with thesis. 57.8% reflects disclosed risk; acceptable as backup-only leg to L6 (never stacked).",
+                      "risk_flags":  [
+                                         "small-sample",
+                                         "returning-from-injury",
+                                         "back-to-back"
+                                     ]
+                  }
+              ]
+}

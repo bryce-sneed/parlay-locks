@@ -1,0 +1,120 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-03-morning",
+    "model":  "cursor",
+    "model_name":  "auto",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-03T10:30:04-05:00",
+    "finished_at":  "2026-12-03T10:31:06-05:00",
+    "duration_s":  50.3,
+    "usage":  {
+                  "inputTokens":  17570,
+                  "outputTokens":  2882,
+                  "cacheReadTokens":  37632,
+                  "cacheWriteTokens":  0
+              },
+    "overall_notes":  "Morning snapshot pricing is consistent across legs (multi-book median devig, n_books≥4) with no line-mismatch or stale-price flags given 9:46 AM price_ts and same-day draft. Three SOG unders and Klay U2.5 reb carry explicit volume checks past -180; main slate risks are CHI/MIA/FLA back-to-backs and Barkov/Nylander FLA@TOR stacking discipline, not structural pricing errors. Default veto stance: keep all nine unless a tagged error is clear; none meet that bar.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Smith’s O1.5 ast is supported by stable starter minutes and creator usage with Powell/Wilson out, and the 5-book median matches the exact 1.5 line. Back-to-back minutes variance is the main risk but is flagged and does not break pricing or role rules. I would cut only if a late scratch removes a creator and materially changes his hub touches.",
+                      "risk_flags":  [
+                                         "back-to-back",
+                                         "minutes",
+                                         "injury"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  65,
+                      "reasoning":  "Jones is the clear primary facilitator with Powell out and the market is built from five books on O4.5 assists. Volatile minutes (12–36) make 4.5 the riskiest CHI leg but that is performance variance, not a line或pricing error. A cut would need evidence the morning lines no longer reflect his expected playmaking load.",
+                      "risk_flags":  [
+                                         "minutes",
+                                         "back-to-back",
+                                         "variance"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  68,
+                      "reasoning":  "Davis as WSH’s hub with multiple creators out fits O1.5 assists, and six-book median pricing is methodologically sound. The hit rate is only 6/10 at 2+ so execution risk is real, but reasoning ties touches and minutes to the line. Worse news on WSH availability without a line move would be the main reason to revisit.",
+                      "risk_flags":  [
+                                         "hit-rate",
+                                         "injury",
+                                         "rest-advantage"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  74,
+                      "reasoning":  "Klay U2.5 reb satisfies the beyond -180 volume rule with perimeter shot profile and 7/10 at ≤2 boards; no listed MIA absences imply role expansion. This is not blowout-bench dependent. Only a unexpected starter/bigs-out spike in rebound chances would challenge the under.",
+                      "risk_flags":  [
+                                         "back-to-back",
+                                         "low-rebound-role"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  71,
+                      "reasoning":  "Holiday O3.5 reb aligns with elevated guard minutes amid POR’s injuries and a 6/10 log at 4+ boards. Five-book pricing and UTA depletion supporting loose glass are coherent for an over. POR back-to-back or Williams sitting without line movement would increase miss risk but not invalidate the thesis.",
+                      "risk_flags":  [
+                                         "back-to-back",
+                                         "injury",
+                                         "role-expansion-over"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  73,
+                      "reasoning":  "Nylander U2.5 SOG has strong recent volume (≤2 in 9/10) and TOR’s listed injuries are defensive, avoiding UNDER-ROLE-EXPANSION on forwards. Multi-book -185ish pricing includes the required volume check. A tactical line change that puts him on PP1 bump would be the pivot point.",
+                      "risk_flags":  [
+                                         "same-game-L9",
+                                         "possession-matchup",
+                                         "back-to-back-opponent"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  70,
+                      "reasoning":  "Nelson O1.5 SOG is explicitly a role-expansion over with MacKinnon and Necas out, and recent five-game shot volume supports clearing 1.5. Four books meet the multi-book rule; SOG-over market caution is noted but not a veto tag. Regression to a secondary line role would change the view.",
+                      "risk_flags":  [
+                                         "caution-market",
+                                         "back-to-back",
+                                         "role-expansion"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  62,
+                      "reasoning":  "Batherson O1.5 SOG is thin at exactly 2 SOG many nights but Bratt’s absence and NJ on a back-to-back support OTT offense tilt. Pricing uses four books with no single-book or line mismatch issue. One cold shooting night or limited PP time is the core miss path.",
+                      "risk_flags":  [
+                                         "thin-margin",
+                                         "caution-market",
+                                         "pp-usage"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L9",
+                      "decision":  "keep",
+                      "confidence":  60,
+                      "reasoning":  "Barkov U2.5 SOG is backup-tier with a justified volume read on suppressed shots post-return and no forward injury inflating his shot role; Hathaway out is not a forward usage expander for Barkov. Small sample and rising TOI are real risks but are acknowledged and paired with book-justified pricing. Escalating minutes without a corresponding shot rate drop would be the clearest miss signal.",
+                      "risk_flags":  [
+                                         "small-sample",
+                                         "injury-ramp",
+                                         "same-game-L6",
+                                         "back-to-back"
+                                     ]
+                  }
+              ]
+}

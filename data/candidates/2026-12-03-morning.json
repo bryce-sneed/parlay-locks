@@ -1,0 +1,458 @@
+{
+  "schema": "candidates/v1",
+  "run": "2026-12-03-morning",
+  "date": "2026-12-03",
+  "snapshot": "morning",
+  "created_at": "2026-12-03T09:49:00-05:00",
+  "author": "parlay-locks",
+  "slate_notes": "Week 3 day 3 (morning only, paper). Slate: 3 NBA + 12 NHL games plus NFL TNF (KC @ LAR); no college. Priced NBA assists+rebounds for all 3 games, NHL SOG for 7 games, NFL receptions+receiving yards for KC @ LAR (15 Odds API credits; per-book devig, median, 2+ books; budget 30/45 left for CLV). 9 legs across 6 games, 3 unders (L4 Klay U2.5 reb, L6 Nylander U2.5 SOG, L9 Barkov U2.5 SOG backup), all beyond -180 with volume justification. Same-game groups: CLE @ CHI (L1, L2 both CHI assists), WSH @ MIA (L3, L4 opposite teams), FLA @ TOR (L6, L9 both unders \u2014 never stack). No soft-correlation pair proposed. NFL: no leg \u2014 Parkinson O2.5 rec (57%) has 3+ catches in only 4/9 games and 2 in each of his last two; KC/LAR 0.5-catch lines likely don't match app lines; receptions unders are a weak market. Skipped on L10 checks despite 56-59% market: Merrill O1.5 ast (6/10), Buzelis O1.5 ast (5/10), Ace Bailey O1.5 ast (5/10), Wiggins O2.5 reb (4/10), J. Allen U2.5 ast (5/10), Watson U2.5 ast, Clingan U2.5 ast, Montour/Byfield/Nikishin SOG unders. Skipped for role expansion: Lehkonen U2.5 SOG (MacKinnon/Necas out), NJ unders Hischier/Evangelista (Bratt out). Cooldown: Queta, Walter, Bridges assists (missed Dec 2) not on slate. Heavy back-to-back slate (CHI, CLE, MIA, POR, UTA, COL, FLA, NJ) \u2014 recheck late scratches at finalize. Raw ESPN/odds JSON cached on the box at work/2026-12-03.",
+  "legs": [
+    {
+      "id": "L1",
+      "sport": "NBA",
+      "event": "CLE @ CHI",
+      "start_time": "2026-12-03T20:10:00-05:00",
+      "player": "Jalen Smith",
+      "team": "CHI",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.609,
+      "est_prob_raw": 0.609,
+      "confidence": 64,
+      "price_ts": "2026-12-03T09:46:18-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -185/+140",
+        "betrivers -180/+130",
+        "bovada -210/+155",
+        "fanduel -200/+148"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Smith has 2+ assists in 9 of his last 10 (the lone miss was a 7-minute game Nov 5), with 3-4 assists in 7 of the last 8 on a steady 21-34 minutes as a starting big who handles hub touches at the elbow. CHI is short on creators with Norman Powell and Caleb Wilson out, so his touch volume is stable. Hit O1.5 ast Dec 1 (4). CHI on a back-to-back (played NYK Dec 2), so recheck minutes/lineup at finalize. Same game as L2 (teammates; not a P6e pair).",
+      "key_stats": [
+        "L10 assists 4,3,4,1,3,3,3,3,2,0 (2+ in 8/10; 9/9 excluding a 7-min game)",
+        "L10 minutes 21-34 (excl. 7-min Nov 5)",
+        "Hot market: NBA Assists Over 29-13 (69%) Nov 12-25",
+        "5 books, raw 60.9%, est 60.9%"
+      ],
+      "injury_notes": "CHI: Norman Powell out, Caleb Wilson out, Leonard Miller day-to-day. CLE: Evan Mobley out, James Harden day-to-day.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4397189"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "sport": "NBA",
+      "event": "CLE @ CHI",
+      "start_time": "2026-12-03T20:10:00-05:00",
+      "player": "Tre Jones",
+      "team": "CHI",
+      "market": "Assists",
+      "line": 4.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.561,
+      "est_prob_raw": 0.561,
+      "confidence": 59,
+      "price_ts": "2026-12-03T09:46:18-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -155/+115",
+        "betonlineag -147/+113",
+        "betrivers -152/+112",
+        "bovada -150/+115",
+        "draftkings -148/+112"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Jones is CHI's primary table-setter: 7,8,8,9 assists in his last four and 5+ in 8 of 10, producing 6-9 assists even on 16-20 minutes. Minutes swing (12-36), which is the main risk, especially on a back-to-back. With Powell out the ball-handling load stays on him. Same game as L1 (both CHI assists, mild competition, not a P6e pair) \u2014 use at most one of L1/L2 on a 5-leg unless distinct-game count holds.",
+      "key_stats": [
+        "L10 assists 7,8,8,9,4,7,6,6,4,3 (5+ in 7/10, avg 6.2)",
+        "L10 minutes 12-36",
+        "Per-36 assist rate very high; volume survives short minutes",
+        "5 books, raw 56.1%, est 56.1%"
+      ],
+      "injury_notes": "CHI: Norman Powell out, Caleb Wilson out. CLE: Mobley out, Harden day-to-day (a Harden absence would not change CHI creation).",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4395626"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "sport": "NBA",
+      "event": "WSH @ MIA",
+      "start_time": "2026-12-03T19:40:00-05:00",
+      "player": "Anthony Davis",
+      "team": "WSH",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.598,
+      "est_prob_raw": 0.598,
+      "confidence": 63,
+      "price_ts": "2026-12-03T09:46:17-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -175/+135",
+        "betrivers -177/+128",
+        "bovada -170/+130",
+        "draftkings -175/+132",
+        "fanduel -182/+136"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Davis plays 31-44 minutes as WSH's hub big and drew a 7-assist game Dec 1 at CHA. L10 he has 2+ in 6/10 (7,1,1,3,2,0,5,4,0,1), so the market's ~60% is carrying more of the edge than his log; volume (35+ min, heavy touches, doubles in the post) supports it. WSH missing Champagnie, Watkins, Vukcevic and Okpara (suspension) leaves few other creators. WSH rested (last played Dec 1); MIA on a back-to-back.",
+      "key_stats": [
+        "L10 assists 7,1,1,3,2,0,5,4,0,1 (2+ in 6/10)",
+        "L10 minutes 31-44 (avg ~35)",
+        "6 books priced, per-book median",
+        "6 books, raw 59.8%, est 59.8%"
+      ],
+      "injury_notes": "WSH: Vukcevic, Champagnie, Watkins out; Okpara suspended. MIA: no listed injuries.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/6583"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "sport": "NBA",
+      "event": "WSH @ MIA",
+      "start_time": "2026-12-03T19:40:00-05:00",
+      "player": "Klay Thompson",
+      "team": "MIA",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.587,
+      "est_prob_raw": 0.617,
+      "confidence": 62,
+      "price_ts": "2026-12-03T09:46:17-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +146/-192",
+        "bovada +145/-190",
+        "draftkings +142/-188",
+        "fanduel +148/-200"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Books -188 to -200 (beyond -180), so volume justification: Klay is a perimeter shooter (7-16 3PA a night) with 3,3,2,0,6,1,0,1,1,2 rebounds in his last 10 (<=2 in 7/10, avg 1.9) on 20-32 minutes. No MIA rotation player is listed out, so his role is not expanding. Not a blowout-dependent under: his rebound rate is low at any minute load. MIA on a back-to-back (played ATL Dec 2). Same game as L3 (opposite teams; not a correlated pair).",
+      "key_stats": [
+        "L10 rebounds 3,3,2,0,6,1,0,1,1,2 (<=2 in 7/10, avg 1.9)",
+        "L10 minutes 20-32; 3PA 7-16",
+        "Raw devig shaded -3 pts per P1",
+        "4 books, raw 61.7%, est 58.7%"
+      ],
+      "injury_notes": "MIA: no listed injuries (no role expansion). WSH: Vukcevic, Champagnie, Watkins out; Okpara suspended.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/6475"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "sport": "NBA",
+      "event": "UTA @ POR",
+      "start_time": "2026-12-03T22:10:00-05:00",
+      "player": "Jrue Holiday",
+      "team": "POR",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.579,
+      "est_prob_raw": 0.579,
+      "confidence": 61,
+      "price_ts": "2026-12-03T09:46:19-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betonlineag -156/+121",
+        "betrivers -148/+108",
+        "bovada -165/+125",
+        "draftkings -165/+125",
+        "fanduel -162/+122"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Holiday is playing 25-34 minutes as POR's lead guard with Lillard, Sharpe, Krejci, Youngblood and Yang Hansen all out, and he's a strong rebounding guard: 4+ in 6 of the last 10 (3,3,4,6,2,9,2,5,4,5). UTA is also depleted (Markkanen, Jaren Jackson Jr. out), which can loosen glass control. POR on a back-to-back; Robert Williams III day-to-day (his absence would help).",
+      "key_stats": [
+        "L10 rebounds 3,3,4,6,2,9,2,5,4,5 (4+ in 6/10, avg 4.3)",
+        "L10 minutes 25-34",
+        "Hot-ish market: NBA Rebounds Over 14-9 (61%)",
+        "5 books, raw 57.9%, est 57.9%"
+      ],
+      "injury_notes": "POR: Lillard, Sharpe, Krejci, Youngblood, Yang Hansen out; R. Williams III day-to-day. UTA: Markkanen, Jaren Jackson Jr., Josh Green, Mykhailiuk out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3995"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "sport": "NHL",
+      "event": "FLA @ TOR",
+      "start_time": "2026-12-03T19:10:00-05:00",
+      "player": "William Nylander",
+      "team": "TOR",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.581,
+      "est_prob_raw": 0.611,
+      "confidence": 61,
+      "price_ts": "2026-12-03T09:46:43-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm +140/-190",
+        "betonlineag +144/-189",
+        "bovada +140/-185",
+        "draftkings +140/-190",
+        "fanduel +144/-190"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Books -185 to -190 (beyond -180), so volume justification: Nylander has 2,2,3,0,1,1,2,1,1,0 shots in his last 10 (<=2 in 9/10, avg 1.3) \u2014 his shot volume has dropped well below his usual level, and TOR's injuries are on defense (Tanev, McWard, etc.), not forwards, so no role expansion. FLA is a strong possession team that limits shots; FLA on a back-to-back. Hot market: NHL SOG Under 14-8. Same game as L9 (Barkov U2.5) \u2014 do not stack both on a 5-leg.",
+      "key_stats": [
+        "L10 SOG 2,2,3,0,1,1,2,1,1,0 (<=2 in 9/10, avg 1.3)",
+        "Hot market: NHL SOG Under 14-8 (64%)",
+        "Raw devig shaded -3 pts per P1",
+        "5 books, raw 61.1%, est 58.1%"
+      ],
+      "injury_notes": "TOR: Tanev, McWard, Webber, Villeneuve, Rifai (all D/depth) on IR. FLA: Hathaway out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3114736"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "sport": "NHL",
+      "event": "COL @ DET",
+      "start_time": "2026-12-03T19:10:00-05:00",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.613,
+      "est_prob_raw": 0.613,
+      "confidence": 64,
+      "price_ts": "2026-12-03T09:46:45-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -189/+143",
+        "bovada -175/+135",
+        "draftkings -190/+140",
+        "fanduel -198/+150"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Nathan MacKinnon (IR) and Martin Necas out, Nelson is COL's top-line/PP1 center and his volume has jumped: 3,4,2,5,2 shots in his last five, 2+ in 7 of 10. Role expansion favors the over. NHL SOG Over is a caution market (11-14 in week 2), so treat as a mid-tier leg, not #4/#5 filler unless it survives the panel cleanly. COL on a back-to-back (played BOS Dec 2).",
+      "key_stats": [
+        "L10 SOG 3,4,2,5,2,1,3,1,1,2 (2+ in 7/10; 5/5 last five)",
+        "MacKinnon IR, Necas out -> top-line/PP1 role",
+        "Caution market: NHL SOG Over 28-22 overall, 11-14 week 2",
+        "4 books, raw 61.3%, est 61.3%"
+      ],
+      "injury_notes": "COL: MacKinnon IR, Necas out, L'Heureux IR. DET: Edvinsson IR, Appleton and Wallinder day-to-day.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5798"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "sport": "NHL",
+      "event": "NJ @ OTT",
+      "start_time": "2026-12-03T19:10:00-05:00",
+      "player": "Drake Batherson",
+      "team": "OTT",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.617,
+      "est_prob_raw": 0.617,
+      "confidence": 65,
+      "price_ts": "2026-12-03T09:46:47-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -189/+143",
+        "bovada -200/+150",
+        "draftkings -200/+145"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Batherson is a top-six/PP1 winger with 2+ shots in 6 of his last 10 (2,2,2,1,2,1,1,2,1,6), clearing exactly at 2 most nights \u2014 a thin margin. OTT rested (last played Nov 30); NJ is on a back-to-back (played SJ Dec 2) and without Jesper Bratt, which should tilt play toward OTT. Caution market (NHL SOG Over), so lower priority than the NBA assists/rebounds legs.",
+      "key_stats": [
+        "L10 SOG 2,2,2,1,2,1,1,2,1,6 (2+ in 6/10 strictly; avg 2.0)",
+        "OTT rested vs NJ back-to-back",
+        "Caution market: NHL SOG Over",
+        "4 books, raw 61.7%, est 61.7%"
+      ],
+      "injury_notes": "OTT: Eklund IR. NJ: Jesper Bratt out, Brenden Dillon suspended.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/4271734"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "sport": "NHL",
+      "event": "FLA @ TOR",
+      "start_time": "2026-12-03T19:10:00-05:00",
+      "player": "Aleksander Barkov",
+      "team": "FLA",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.578,
+      "est_prob_raw": 0.608,
+      "confidence": 61,
+      "price_ts": "2026-12-03T09:46:43-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm +145/-200",
+        "betonlineag +144/-189",
+        "bovada +135/-175",
+        "draftkings +135/-180"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Books -175 to -200 (median beyond -180), so volume justification: Barkov has only 0,0,2,2 shots in four games since returning from a long injury (plus 1 in the opener), so his shooting volume is suppressed as he ramps up; no FLA forward injury is expanding his role (only Hathaway out). FLA on a back-to-back (played NYI Dec 2). Small sample is the main risk (TOI may rise). Same game as L6 \u2014 backup only; never stack with Nylander.",
+      "key_stats": [
+        "Season SOG 0,0,2,2,1 in 5 games (<=2 in 5/5)",
+        "Back-to-back; returning from injury",
+        "Hot market: NHL SOG Under 14-8",
+        "4 books, raw 60.8%, est 57.8%"
+      ],
+      "injury_notes": "FLA: Hathaway out. TOR: several D on IR.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3041970"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    }
+  ]
+}

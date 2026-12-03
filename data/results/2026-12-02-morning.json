@@ -1,0 +1,95 @@
+{
+  "schema": "results/v1",
+  "run": "2026-12-02-morning",
+  "graded_at": "2026-12-03T09:55:00-05:00",
+  "author": "parlay-locks",
+  "notes": "FINAL: 7 hit / 3 miss of 10. Hits: L1 Diabate O1.5 ast (3), L4 D. Jones Jr. U1.5 ast (0), L5 Spencer O4.5 ast (5, unused), L6 W. Carter Jr. O1.5 ast (2, backup), L7 Ty Jerome O2.5 reb (4), L8 Hunter O1.5 ast (2, unused), L10 Crosby U2.5 SOG (1, backup). Misses: L2 Queta O1.5 ast (0), L3 Walter O1.5 ast (0 in 20 min), L9 Bridges O2.5 ast (2, unused). PrizePicks 5-pick Flex went 3/5 (0.4x): scaled $1.25 stake -> $0.50 payout, -$0.75; flat $1 track -$0.60. Panel: Claude keep 10/10 -> 7 hit, 0 cuts; Cursor keep 10/10 -> 7 hit, 0 cuts. NBA assists over 5/7, NBA assists under 1/1, NBA rebounds over 1/1, NHL SOG under 1/1.",
+  "legs": [
+    {
+      "leg_id": "L1",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Moussa Diabate 3 ast, 9 reb in 31 min; over 1.5 hit. Final, Boston Celtics 105-99 Charlotte Hornets.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910078"
+    },
+    {
+      "leg_id": "L2",
+      "actual": 0,
+      "outcome": "miss",
+      "note": "Neemias Queta 0 ast, 5 reb in 24 min; over 1.5 missed. Final, Boston Celtics 105-99 Charlotte Hornets.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910078"
+    },
+    {
+      "leg_id": "L3",
+      "actual": 0,
+      "outcome": "miss",
+      "note": "Ja'Kobe Walter 0 ast, 2 reb in 20 min (low minutes); over 1.5 missed. Final, San Antonio Spurs 120-109 Toronto Raptors.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910088"
+    },
+    {
+      "leg_id": "L4",
+      "actual": 0,
+      "outcome": "hit",
+      "note": "Derrick Jones Jr. 0 ast, 7 reb in 33 min; under 1.5 hit. Final, Minnesota Timberwolves 124-122 LA Clippers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910084"
+    },
+    {
+      "leg_id": "L5",
+      "actual": 5,
+      "outcome": "hit",
+      "note": "Cam Spencer 5 ast, 7 reb in 28 min; over 4.5 hit (unused). Final, Detroit Pistons 97-89 Memphis Grizzlies.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910076"
+    },
+    {
+      "leg_id": "L6",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Wendell Carter Jr. 2 ast, 9 reb in 35 min; over 1.5 hit (backup). Final, Orlando Magic 104-96 Dallas Mavericks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910079"
+    },
+    {
+      "leg_id": "L7",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Ty Jerome 4 reb, 4 ast in 28 min; over 2.5 reb hit. Final, Detroit Pistons 97-89 Memphis Grizzlies.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910076"
+    },
+    {
+      "leg_id": "L8",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "De'Andre Hunter 2 ast in 35 min; over 1.5 hit (unused). Final, Phoenix Suns 116-101 Sacramento Kings.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910083"
+    },
+    {
+      "leg_id": "L9",
+      "actual": 2,
+      "outcome": "miss",
+      "note": "Mikal Bridges 2 ast in 35 min; over 2.5 missed by one (unused). Final, Milwaukee Bucks 114-103 New York Knicks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910080"
+    },
+    {
+      "leg_id": "L10",
+      "actual": 1,
+      "outcome": "hit",
+      "note": "Sidney Crosby 1 SOG in 19:16 TOI; under 2.5 hit (backup). Final, Pittsburgh Penguins 3-2 St. Louis Blues.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892841"
+    }
+  ],
+  "slips": [
+    {
+      "id": "2026-12-02-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.25,
+      "flat_stake": 1,
+      "outcome": "partial",
+      "payout": 0.5,
+      "pnl": -0.75,
+      "flat_payout": 0.4,
+      "flat_pnl": -0.6,
+      "note": "3/5 hit (L1, L4, L7); L2 Queta and L3 Walter missed. Flex 3/5 pays 0.4x."
+    }
+  ]
+}

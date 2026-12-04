@@ -1,0 +1,85 @@
+{
+  "schema": "results/v1",
+  "run": "2026-12-03-morning",
+  "graded_at": "2026-12-04T09:50:00-05:00",
+  "author": "parlay-locks",
+  "notes": "FINAL: 6 hit / 3 miss of 9. Hits: L1 J. Smith O1.5 ast (4), L3 A. Davis O1.5 ast (4), L5 Holiday O3.5 reb (5, backup), L7 B. Nelson O1.5 SOG (5), L8 Batherson O1.5 SOG (3), L9 Barkov U2.5 SOG (0, unused). Misses: L2 Tre Jones O4.5 ast (1, unused), L4 Klay U2.5 reb (4), L6 Nylander U2.5 SOG (4, backup). PrizePicks 5-pick Flex went 4/5 (2x): scaled $1.25 stake -> $2.50 payout, +$1.25; flat $1 track +$1.00. Panel: Claude keep 9/9 -> 6 hit; Cursor keep 9/9 -> 6 hit; 0 cuts. NBA assists over 2/3, NBA rebounds over 1/1, NBA rebounds under 0/1, NHL SOG over 2/2, NHL SOG under 1/2.",
+  "legs": [
+    {
+      "leg_id": "L1",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Jalen Smith 4 ast, 10 reb in 26 min; over 1.5 hit (slip). Final, Cleveland Cavaliers 116-104 Chicago Bulls.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910087"
+    },
+    {
+      "leg_id": "L2",
+      "actual": 1,
+      "outcome": "miss",
+      "note": "Tre Jones 1 ast in 19 min; over 4.5 missed (unused). Final, Cleveland Cavaliers 116-104 Chicago Bulls.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910087"
+    },
+    {
+      "leg_id": "L3",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Anthony Davis 4 ast, 14 reb in 37 min; over 1.5 hit (slip). Final, Miami Heat 125-121 Washington Wizards.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910086"
+    },
+    {
+      "leg_id": "L4",
+      "actual": 4,
+      "outcome": "miss",
+      "note": "Klay Thompson 4 reb in 29 min; under 2.5 missed (slip). Final, Miami Heat 125-121 Washington Wizards.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910086"
+    },
+    {
+      "leg_id": "L5",
+      "actual": 5,
+      "outcome": "hit",
+      "note": "Jrue Holiday 5 reb, 3 ast in 27 min; over 3.5 hit (backup). Final, Portland Trail Blazers 118-109 Utah Jazz.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401910089"
+    },
+    {
+      "leg_id": "L6",
+      "actual": 4,
+      "outcome": "miss",
+      "note": "William Nylander 4 SOG in 15:36 TOI; under 2.5 missed (backup). Final, Florida Panthers 2-1 Toronto Maple Leafs.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892843"
+    },
+    {
+      "leg_id": "L7",
+      "actual": 5,
+      "outcome": "hit",
+      "note": "Brock Nelson 5 SOG in 19:38 TOI; over 1.5 hit (slip). Final, Colorado Avalanche 4-0 Detroit Red Wings.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892845"
+    },
+    {
+      "leg_id": "L8",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Drake Batherson 3 SOG in 15:31 TOI; over 1.5 hit (slip). Final, New Jersey Devils 5-1 Ottawa Senators.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892844"
+    },
+    {
+      "leg_id": "L9",
+      "actual": 0,
+      "outcome": "hit",
+      "note": "Aleksander Barkov 0 SOG in 19:06 TOI; under 2.5 hit (unused). Final, Florida Panthers 2-1 Toronto Maple Leafs.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892843"
+    }
+  ],
+  "slips": [
+    {
+      "id": "2026-12-03-morning-5",
+      "size": 5,
+      "stake": 1.25,
+      "flat_stake": 1.0,
+      "outcome": "partial",
+      "payout": 2.5,
+      "pnl": 1.25,
+      "flat_payout": 2.0,
+      "flat_pnl": 1.0
+    }
+  ]
+}

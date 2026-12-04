@@ -1,0 +1,505 @@
+{
+  "schema": "candidates/v1",
+  "run": "2026-12-04-morning",
+  "date": "2026-12-04",
+  "snapshot": "morning",
+  "created_at": "2026-12-04T09:48:00-05:00",
+  "author": "parlay-locks",
+  "slate_notes": "Week 3 day 4 (morning only, paper). Slate: 2 NBA (PHI @ ATL, SAS @ DAL) + 4 NHL games; no NFL (Friday), no college. Priced NBA assists+rebounds for both games and NHL SOG for all 4 games (8 Odds API credits; per-book devig, median, 2+ books; 37/45 left today for CLV). 10 legs across 5 games, 2 unders (L8 Kulich U2.5 SOG, L9 Montour U2.5 SOG), both about -190 with volume justification. Same-game groups: SAS @ DAL (L1, L2, L3 all SAS; L1/L3 share the rebound pool), PHI @ ATL (L4, L5 ATL), SEA @ ANA (L6 over, L9 under on teammates). No soft-correlation pair proposed. L10 Will Smith is a low-ranked option (5/10 L10). Skipped on L10 checks despite 55-61% market: Frondell O1.5 SOG (4/10), Horvat O2.5 SOG (4/10), Harper O4.5 reb (5/10), Barlow O5.5 reb (5-game sample, volatile minutes), Rinzel O1.5 SOG. Cooldown: Mitchell, Queta, Walter, Bridges, Tre Jones, Klay, Nylander not on slate. Back-to-backs: SJ, NYI, CHI, BUF, SEA \u2014 recheck late scratches at finalize. Raw ESPN/odds JSON cached on the box at work/2026-12-04.",
+  "legs": [
+    {
+      "id": "L1",
+      "sport": "NBA",
+      "event": "SAS @ DAL",
+      "start_time": "2026-12-04T21:40:00-05:00",
+      "player": "Devin Vassell",
+      "team": "SAS",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.573,
+      "est_prob_raw": 0.573,
+      "confidence": 62,
+      "price_ts": "2026-12-04T09:45:07-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -152/+117",
+        "betrivers -150/+110",
+        "bovada -160/+120",
+        "draftkings -156/+118",
+        "fanduel -166/+124"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Vassell has 4+ rebounds in 7 of his last 10 (3,4,2,5,3,6,4,4,5,6) on 23-38 minutes as a heavy-minute starter. San Antonio is without Tobias Harris and Jayden Quaintance tonight, which removes two frontcourt rebounders and should push more boards to the wings. Dallas is thin up front too with Lively out. Rebounds Over is a hot market.",
+      "key_stats": [
+        "L10 reb 3,4,2,5,3,6,4,4,5,6 (4+ in 7/10)",
+        "L6 min 32,36,23,35,38,34",
+        "Hot market: NBA Rebounds Over 60.9% Nov 12-25",
+        "6 books, raw 57.3%, est 57.3%"
+      ],
+      "injury_notes": "SAS: Tobias Harris (calf) out, Jayden Quaintance (knee) out. DAL: Dereck Lively II out, Caleb Martin and Marcus Sasser doubtful, Tobi Lawal questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4395630"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "sport": "NBA",
+      "event": "SAS @ DAL",
+      "start_time": "2026-12-04T21:40:00-05:00",
+      "player": "Victor Wembanyama",
+      "team": "SAS",
+      "market": "Assists",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.566,
+      "est_prob_raw": 0.566,
+      "confidence": 61,
+      "price_ts": "2026-12-04T09:45:07-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -152/+116",
+        "betrivers -177/+128",
+        "bovada -150/+115",
+        "draftkings -153/+116",
+        "fanduel -144/+108"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Wembanyama has 3+ assists in 7 of his last 10 (5,3,2,3,1,3,4,6,6,1) on 31-35 minutes. With Harris out, more of the half-court offense runs through him at the elbow and in short roll, and Dallas tends to send help at him. Assists Over is our best market (38-17).",
+      "key_stats": [
+        "L10 ast 5,3,2,3,1,3,4,6,6,1 (3+ in 7/10)",
+        "L6 min 31-35",
+        "Hot market: NBA Assists Over 38-17 (69%)",
+        "6 books, raw 56.6%, est 56.6%"
+      ],
+      "injury_notes": "SAS: Tobias Harris (calf) out, Jayden Quaintance (knee) out. DAL: Dereck Lively II out, Caleb Martin and Marcus Sasser doubtful, Tobi Lawal questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/5104157"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "sport": "NBA",
+      "event": "SAS @ DAL",
+      "start_time": "2026-12-04T21:40:00-05:00",
+      "player": "Keldon Johnson",
+      "team": "SAS",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.563,
+      "est_prob_raw": 0.563,
+      "confidence": 58,
+      "price_ts": "2026-12-04T09:45:07-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -152/+117",
+        "betrivers -141/+105",
+        "bovada -150/+115",
+        "draftkings -150/+114"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Keldon has 4+ rebounds in 7 of his last 10 (3,4,2,4,12,4,4,5,2,10), with the 10- and 12-board games coming in his bigger-minute nights. Harris and Quaintance being out opens frontcourt minutes, so his 18-21 minute floor should rise. Same team as L1/L2 (rebounds share a pool with Vassell, so do not pair L1 and L3 unless needed).",
+      "key_stats": [
+        "L10 reb 3,4,2,4,12,4,4,5,2,10 (4+ in 7/10)",
+        "L6 min 18,21,21,19,33,26",
+        "Hot market: NBA Rebounds Over",
+        "4 books, raw 56.3%, est 56.3%"
+      ],
+      "injury_notes": "SAS: Tobias Harris (calf) out, Jayden Quaintance (knee) out. DAL: Dereck Lively II out, Caleb Martin and Marcus Sasser doubtful, Tobi Lawal questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4395723"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "sport": "NBA",
+      "event": "PHI @ ATL",
+      "start_time": "2026-12-04T19:10:00-05:00",
+      "player": "Kingston Flemings",
+      "team": "ATL",
+      "market": "Assists",
+      "line": 3.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.568,
+      "est_prob_raw": 0.568,
+      "confidence": 57,
+      "price_ts": "2026-12-04T09:45:05-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betrivers -157/+115",
+        "bovada -180/+135",
+        "fanduel -154/+116"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Flemings has 4+ assists in 6 of his last 10 (4,3,7,2,6,1,4,1,6,4) on 17-30 minutes. CJ McCollum (calf) is out for weeks, so Flemings keeps secondary ball-handling duties. Only 3 books at 3.5, so the price is thinner than usual; minutes swing is the risk.",
+      "key_stats": [
+        "L10 ast 4,3,7,2,6,1,4,1,6,4 (4+ in 6/10)",
+        "L6 min 25,21,30,25,27,17",
+        "3 books only",
+        "3 books, raw 56.8%, est 56.8%"
+      ],
+      "injury_notes": "ATL: CJ McCollum (calf) out, Asa Newell out, Mouhamed Gueye out. PHI: Jaylen Brown (hamstring) out, Dean Wade (hamstring) out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/5149077"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "sport": "NBA",
+      "event": "PHI @ ATL",
+      "start_time": "2026-12-04T19:10:00-05:00",
+      "player": "Aaron Wiggins",
+      "team": "ATL",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.564,
+      "est_prob_raw": 0.564,
+      "confidence": 57,
+      "price_ts": "2026-12-04T09:45:05-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -155/+115",
+        "betonlineag -149/+115",
+        "bovada -150/+115",
+        "draftkings -151/+115",
+        "fanduel -158/+118"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Wiggins has 3+ rebounds in 7 of his last 10 (4,3,1,0,6,2,3,3,4,3) on 19-34 minutes. Philadelphia is without Jaylen Brown and Dean Wade, so ATL's wings should see more minutes and loose boards. Low line, but minutes have dipped below 22 in four of the last six.",
+      "key_stats": [
+        "L10 reb 4,3,1,0,6,2,3,3,4,3 (3+ in 7/10)",
+        "L6 min 26,21,22,21,19,34",
+        "5 books",
+        "5 books, raw 56.4%, est 56.4%"
+      ],
+      "injury_notes": "ATL: CJ McCollum (calf) out, Asa Newell out, Mouhamed Gueye out. PHI: Jaylen Brown (hamstring) out, Dean Wade (hamstring) out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4397183"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "sport": "NHL",
+      "event": "SEA @ ANA",
+      "start_time": "2026-12-04T22:10:00-05:00",
+      "player": "Matty Beniers",
+      "team": "SEA",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.598,
+      "est_prob_raw": 0.598,
+      "confidence": 62,
+      "price_ts": "2026-12-04T09:45:13-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -169/+130",
+        "draftkings -185/+135",
+        "fanduel -156/+120"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Beniers has 2+ shots on goal in 7 of his last 10 (1,5,2,5,6,1,3,7,2,1), with several 5+ games. Anaheim allows plenty of volume. Seattle is on a back-to-back (played DAL Dec 3) and has lost Catton and McMann, so Beniers' top-six minutes are secure. NHL SOG Over is a caution market, so this needs the 4-book price.",
+      "key_stats": [
+        "L10 SOG 1,5,2,5,6,1,3,7,2,1 (2+ in 7/10)",
+        "Back-to-back (at DAL Dec 3)",
+        "Caution market: NHL SOG Over",
+        "4 books, raw 59.8%, est 59.8%"
+      ],
+      "injury_notes": "SEA: Berkly Catton (patella), Bobby McMann, Jake O'Brien on IR. ANA: Leo Carlsson (IR, nearing return), A.J. Greer IR.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/4781552"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "sport": "NHL",
+      "event": "BUF @ VAN",
+      "start_time": "2026-12-04T21:10:00-05:00",
+      "player": "Brock Boeser",
+      "team": "VAN",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.59,
+      "est_prob_raw": 0.59,
+      "confidence": 61,
+      "price_ts": "2026-12-04T09:45:11-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -172/+133",
+        "bovada -165/+125",
+        "draftkings -160/+120",
+        "fanduel -196/+148"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Boeser has 2+ shots on goal in 6 of his last 10 (3,1,3,0,3,2,3,2,1,1) and gets a rested home spot. Vancouver is without Elias Pettersson and Filip Chytil, which concentrates top-six and power-play shooting on Boeser. Missed O1.5 on Nov 25 (outside the 3-day cooldown).",
+      "key_stats": [
+        "L10 SOG 3,1,3,0,3,2,3,2,1,1 (2+ in 6/10)",
+        "Rested; BUF on a back-to-back",
+        "Pettersson and Chytil out",
+        "4 books, raw 59.0%, est 59.0%"
+      ],
+      "injury_notes": "VAN: Elias Pettersson (upper body) out next two games, Filip Chytil out indefinitely, Zeev Buium out. BUF: Noah Ostlund, Tyson Kozak on IR.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3899979"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "sport": "NHL",
+      "event": "BUF @ VAN",
+      "start_time": "2026-12-04T21:10:00-05:00",
+      "player": "Jiri Kulich",
+      "team": "BUF",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.585,
+      "est_prob_raw": 0.615,
+      "confidence": 58,
+      "price_ts": "2026-12-04T09:45:11-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +144/-189",
+        "bovada +145/-190",
+        "draftkings +145/-195",
+        "fanduel +142/-188"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Kulich has 2 or fewer shots on goal in 7 of his last 10 (3,2,2,5,2,6,0,1,1,1), with a median of 2 and four of his last five at 0-2. Price is beyond -180 (about -190), justified by that volume: his 5- and 6-shot games are outliers. Buffalo is on a back-to-back (at CGY Dec 3). Shaded 3 pts for the under. Hot market: NHL SOG Under.",
+      "key_stats": [
+        "L10 SOG 3,2,2,5,2,6,0,1,1,1 (<=2 in 7/10)",
+        "~-190 under; median 2",
+        "Back-to-back; -3 pt under shade applied",
+        "4 books, raw 61.5%, est 58.5%"
+      ],
+      "injury_notes": "VAN: Elias Pettersson (upper body) out next two games, Filip Chytil out indefinitely, Zeev Buium out. BUF: Noah Ostlund, Tyson Kozak on IR.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5080176"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "sport": "NHL",
+      "event": "SEA @ ANA",
+      "start_time": "2026-12-04T22:10:00-05:00",
+      "player": "Brandon Montour",
+      "team": "SEA",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.579,
+      "est_prob_raw": 0.609,
+      "confidence": 57,
+      "price_ts": "2026-12-04T09:45:13-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm +138/-190",
+        "betonlineag +141/-185",
+        "draftkings +135/-180",
+        "fanduel +140/-184"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Montour has 2 or fewer shots on goal in 7 of his last 10 (1,2,1,3,3,1,2,2,3,2) and has not reached 4 in that span. Price is beyond -180 (about -190), justified by that volume: his ceiling has been 3. Seattle is on a back-to-back. Shaded 3 pts for the under. Same game as L6 (opposite direction on a teammate, not a correlation pair).",
+      "key_stats": [
+        "L10 SOG 1,2,1,3,3,1,2,2,3,2 (<=2 in 7/10, max 3)",
+        "~-190 under",
+        "Back-to-back; -3 pt under shade applied",
+        "4 books, raw 60.9%, est 57.9%"
+      ],
+      "injury_notes": "SEA: Berkly Catton (patella), Bobby McMann, Jake O'Brien on IR. ANA: Leo Carlsson (IR, nearing return), A.J. Greer IR.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3115032"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "sport": "NHL",
+      "event": "SJ @ NYI",
+      "start_time": "2026-12-04T19:10:00-05:00",
+      "player": "Will Smith",
+      "team": "SJ",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.607,
+      "est_prob_raw": 0.607,
+      "confidence": 55,
+      "price_ts": "2026-12-04T09:45:08-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -175/+135",
+        "bovada -185/+140",
+        "draftkings -190/+140"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Best market price on the board (60.7%, 4 books), but Smith has 2+ shots on goal in only 5 of his last 10 (3,2,3,1,0,1,1,2,3,0), and San Jose is on a back-to-back after a 10-3 loss at NYR. Listed as a lower-ranked option; NHL SOG Over is a caution market.",
+      "key_stats": [
+        "L10 SOG 3,2,3,1,0,1,1,2,3,0 (2+ in 5/10)",
+        "Back-to-back",
+        "Caution market: NHL SOG Over",
+        "4 books, raw 60.7%, est 60.7%"
+      ],
+      "injury_notes": "SJ: Chernyshov, Musty on IR; Sherwood near return. NYI: Palmieri, Duclair on IR; Pulock day-to-day.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5149155"
+        },
+        {
+          "title": "ESPN injuries JSON (fetched)",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+        },
+        {
+          "title": "The Odds API v4 event player props (via pl price)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    }
+  ]
+}

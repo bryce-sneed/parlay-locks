@@ -128,5 +128,120 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-04T18:02:35-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L10": {
+      "player": "Will Smith",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.607,
+      "close_prob": 0.605683,
+      "close_prob_shaded": 0.605683,
+      "clv_pp": -0.13,
+      "n_books": 3,
+      "price_books": [
+        "betmgm -175/+130",
+        "betonlineag -182/+138",
+        "draftkings -195/+140"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-04T18:02:35-05:00",
+      "close_ts": "2026-12-04T18:02:35-05:00",
+      "event_id": "218a62ec819ad6431dd5dc200d9159ff"
+    },
+    "L6": {
+      "player": "Matty Beniers",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.598,
+      "close_prob": 0.584574,
+      "close_prob_shaded": 0.584574,
+      "clv_pp": -1.34,
+      "n_books": 5,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -164/+125",
+        "bovada -175/+135",
+        "draftkings -175/+130",
+        "fanduel -165/+126"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-04T18:02:35-05:00",
+      "close_ts": "2026-12-04T18:02:35-05:00",
+      "event_id": "e3f669dd03b3990212177a5202480869"
+    },
+    "L7": {
+      "player": "Brock Boeser",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.59,
+      "close_prob": 0.58182,
+      "close_prob_shaded": 0.58182,
+      "clv_pp": -0.82,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -161/+124",
+        "bovada -165/+125",
+        "draftkings -155/+115",
+        "fanduel -170/+130"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-04T18:02:35-05:00",
+      "close_ts": "2026-12-04T18:02:35-05:00",
+      "event_id": "5752b61ba32837f68f50dbf83aee464f"
+    },
+    "L8": {
+      "player": "Jiri Kulich",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "ok": true,
+      "lock_prob": 0.615,
+      "close_prob": 0.611811,
+      "close_prob_shaded": 0.581811,
+      "clv_pp": -0.32,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +146/-192",
+        "bovada +140/-185",
+        "draftkings +140/-190",
+        "fanduel +142/-188"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-04T18:02:35-05:00",
+      "close_ts": "2026-12-04T18:02:35-05:00",
+      "event_id": "5752b61ba32837f68f50dbf83aee464f"
+    },
+    "L1": {
+      "player": "Devin Vassell",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.573,
+      "close_prob": 0.559015,
+      "close_prob_shaded": 0.559015,
+      "clv_pp": -1.4,
+      "n_books": 5,
+      "price_books": [
+        "betmgm -140/+105",
+        "betonlineag -147/+113",
+        "bovada -165/+125",
+        "draftkings -162/+123",
+        "fanduel -140/+110"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-04T18:02:35-05:00",
+      "close_ts": "2026-12-04T18:02:35-05:00",
+      "event_id": "efc7c7c4a8de1f77ebb8ecd5d7282038"
+    }
   }
 }

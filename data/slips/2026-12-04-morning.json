@@ -1,0 +1,132 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-04-morning",
+  "date": "2026-12-04",
+  "snapshot": "morning",
+  "created_at": "2026-12-04T10:52:00-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 4 (morning only, paper). 10 legs drafted (5 NBA, 5 NHL). Panel did NOT run (no data/votes/2026-12-04-morning by 10:51 AM ET; PC likely off/asleep); finalized from own research. ~10:50 AM ET ESPN NBA/NHL injury recheck: none of the 10 candidate players listed; Tobias Harris still out (SAS), Pulock out (NYI, not a candidate team-side issue for Will Smith SOG). No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build picked the five NHL SOG legs (L10, L6, L7, L8, L9) but flagged correlation_ok=false (only 3 distinct games; L6/L9 are SEA teammates). Overrode to keep 4+ distinct games: swapped L9 Montour U2.5 SOG for L1 Vassell O3.5 reb. Final avg 59.1% -> PrizePicks 5-pick Flex, high tier, $1.00 (1/4 Kelly $0.93 < $2.07 cap on $41.36 bankroll). L7 Boeser (VAN) / L8 Kulich (BUF) share BUF @ VAN on opposite teams, over vs under; not a positive-correlation pair. Backups L9 Montour U2.5 SOG (use for an NHL leg; swapping it for L1 would cut to 3 games) and L4 Flemings O3.5 ast (use for L1). Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-04-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1,
+      "flat_stake": 1,
+      "size_tier": "high",
+      "avg_leg_prob": 0.591,
+      "payout_multiplier": 10,
+      "legs": [
+        "L10",
+        "L6",
+        "L7",
+        "L8",
+        "L1"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). Will Smith O1.5 SOG (60.7%), Matty Beniers O1.5 SOG (59.8%), Brock Boeser O1.5 SOG (59.0%), Jiri Kulich U2.5 SOG (58.5%), Devin Vassell O3.5 reb (57.3%). Avg 59.1%. Panel did not run. Three NHL SOG Overs (soft-downweight market, 30-22 overall) included on price; L1 swapped in for L9 to keep 4 distinct games."
+    }
+  ],
+  "backups": [
+    "L9",
+    "L4"
+  ],
+  "lock_ts": "2026-12-04T10:51:41-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-04-morning.json",
+  "lock_prices": {
+    "L10": {
+      "player": "Will Smith",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.607,
+      "est_prob_raw": 0.607,
+      "price_ts": "2026-12-04T09:45:08-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -175/+135",
+        "bovada -185/+140",
+        "draftkings -190/+140"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L6": {
+      "player": "Matty Beniers",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.598,
+      "est_prob_raw": 0.598,
+      "price_ts": "2026-12-04T09:45:13-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -169/+130",
+        "draftkings -185/+135",
+        "fanduel -156/+120"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L7": {
+      "player": "Brock Boeser",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.59,
+      "est_prob_raw": 0.59,
+      "price_ts": "2026-12-04T09:45:11-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -172/+133",
+        "bovada -165/+125",
+        "draftkings -160/+120",
+        "fanduel -196/+148"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L8": {
+      "player": "Jiri Kulich",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "est_prob": 0.585,
+      "est_prob_raw": 0.615,
+      "price_ts": "2026-12-04T09:45:11-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag +144/-189",
+        "bovada +145/-190",
+        "draftkings +145/-195",
+        "fanduel +142/-188"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L1": {
+      "player": "Devin Vassell",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "est_prob": 0.573,
+      "est_prob_raw": 0.573,
+      "price_ts": "2026-12-04T09:45:07-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -152/+117",
+        "betrivers -150/+110",
+        "bovada -160/+120",
+        "draftkings -156/+118",
+        "fanduel -166/+124"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

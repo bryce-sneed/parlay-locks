@@ -127,5 +127,97 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-05T18:02:12-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L1": {
+      "player": "J.T. Miller",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.614,
+      "close_prob": 0.611811,
+      "close_prob_shaded": 0.611811,
+      "clv_pp": -0.22,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -185/+142",
+        "bovada -190/+145",
+        "draftkings -190/+140",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-05T18:02:12-05:00",
+      "close_ts": "2026-12-05T18:02:12-05:00",
+      "event_id": "6d3f9778321f30aca5cbf1682c7967f5"
+    },
+    "L3": {
+      "player": "William Karlsson",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.604,
+      "close_prob": 0.609053,
+      "close_prob_shaded": 0.609053,
+      "clv_pp": 0.51,
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -179/+137",
+        "bovada -185/+140",
+        "draftkings -190/+140",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-05T18:02:12-05:00",
+      "close_ts": "2026-12-05T18:02:12-05:00",
+      "event_id": "04739240b7624d53dc2a21983d7f536b"
+    },
+    "L4": {
+      "player": "Brock Boeser",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.594,
+      "close_prob": 0.599271,
+      "close_prob_shaded": 0.599271,
+      "clv_pp": 0.53,
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -172/+133",
+        "bovada -175/+135",
+        "draftkings -190/+140",
+        "fanduel -160/+122"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-05T18:02:12-05:00",
+      "close_ts": "2026-12-05T18:02:12-05:00",
+      "event_id": "1b08f39f06abe1bee984e48e7724214d"
+    },
+    "L5": {
+      "player": "Carter Verhaeghe",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": false,
+      "error": "event 'FLA @ MTL' is not in the upcoming NHL list (game may have started or already finished)",
+      "close_ts": "2026-12-05T18:02:12-05:00",
+      "lock_prob": 0.611
+    },
+    "L2": {
+      "player": "Nico Hischier",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": false,
+      "error": "event 'NJ @ PIT' is not in the upcoming NHL list (game may have started or already finished)",
+      "close_ts": "2026-12-05T18:02:12-05:00",
+      "lock_prob": 0.595
+    }
   }
 }

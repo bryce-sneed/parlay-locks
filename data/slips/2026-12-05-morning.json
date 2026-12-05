@@ -1,0 +1,131 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-05-morning",
+  "date": "2026-12-05",
+  "snapshot": "morning",
+  "created_at": "2026-12-05T10:58:00-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 5 (morning only, paper). 9 legs drafted (6 NHL SOG O1.5, 3 NBA). Panel did NOT run (no data/votes/2026-12-05-morning at ~10:57 AM ET; PC likely off/asleep); finalized from own research. ~10:57 AM ET late-news recheck (RotoWire lineups, Covers NHL injuries): no slip-leg player listed injured; Fox/Dorofeyev (NYR) still DTD, Bratt (NJ) IR, Stone (VGK) out, E. Pettersson/Chytil (VAN) out, Guhle (MTL) ruled out. RotoWire shows Verhaeghe on FLA PP2 (draft said PP1); priced leg kept, noted. No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build: PrizePicks 5-pick Flex L1/L5/L3/L2/L4, 5 distinct games, no correlated pair, avg 60.4%, high tier $1.25 (1/4 Kelly $1.24 < $2.04 cap on $40.76 bankroll). All five are NHL SOG Overs (soft-downweight caution market). Backups L9 Geekie O1.5 SOG, L7 White O2.5 reb. Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-05-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.25,
+      "flat_stake": 1,
+      "size_tier": "high",
+      "avg_leg_prob": 0.604,
+      "payout_multiplier": 10,
+      "legs": [
+        "L1",
+        "L5",
+        "L3",
+        "L2",
+        "L4"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). J.T. Miller O1.5 SOG (61.4%), Carter Verhaeghe O1.5 SOG (61.1%), William Karlsson O1.5 SOG (60.4%), Nico Hischier O1.5 SOG (59.5%), Brock Boeser O1.5 SOG (59.4%). Avg 60.4%, 5 distinct games. Panel did not run. All NHL SOG Overs (caution market) included on price."
+    }
+  ],
+  "backups": [
+    "L9",
+    "L7"
+  ],
+  "lock_ts": "2026-12-05T10:55:56-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-05-morning.json",
+  "lock_prices": {
+    "L1": {
+      "player": "J.T. Miller",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.614,
+      "est_prob_raw": 0.614,
+      "price_ts": "2026-12-05T09:41:29-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -185/+142",
+        "bovada -190/+145",
+        "draftkings -195/+145",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L5": {
+      "player": "Carter Verhaeghe",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.611,
+      "est_prob_raw": 0.611,
+      "price_ts": "2026-12-05T09:41:20-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betmgm -190/+140",
+        "bovada -185/+140",
+        "draftkings -190/+140"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L3": {
+      "player": "William Karlsson",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.604,
+      "est_prob_raw": 0.604,
+      "price_ts": "2026-12-05T09:41:30-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -175/+135",
+        "bovada -185/+140",
+        "draftkings -185/+135",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L2": {
+      "player": "Nico Hischier",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.595,
+      "est_prob_raw": 0.595,
+      "price_ts": "2026-12-05T09:41:23-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -172/+133",
+        "bovada -170/+130",
+        "draftkings -175/+130",
+        "fanduel -178/+136"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L4": {
+      "player": "Brock Boeser",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.594,
+      "est_prob_raw": 0.594,
+      "price_ts": "2026-12-05T09:41:33-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -175/+130",
+        "betonlineag -172/+132",
+        "bovada -155/+120",
+        "draftkings -185/+140",
+        "fanduel -165/+126"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

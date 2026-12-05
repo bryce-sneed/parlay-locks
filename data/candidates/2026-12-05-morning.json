@@ -1,0 +1,449 @@
+{
+  "schema": "candidates/v1",
+  "run": "2026-12-05-morning",
+  "date": "2026-12-05",
+  "snapshot": "morning",
+  "created_at": "2026-12-05T09:58:00-05:00",
+  "author": "parlay-locks",
+  "slate_notes": "Saturday: 2 NBA games (BOS @ DET 7:40, MEM @ POR 10:10) and 12 NHL games (three start 1:10–2:10 PM ET). No NFL today (no college props). Priced NBA assists+rebounds for both games and NHL SOG for all 12 games: 16 Odds API credits (29/45 left today, 394 this month), prices stamped 9:41 AM ET. Dropped: Queta O1.5 ast (3-day cooldown, missed Dec 2 at the same line), Duncan Robinson U2.5 reb (role expanding with Cunningham/Duren out), Jrue Holiday O3.5 ast (DTD), Anders Lee U2.5 SOG and Malkin U2.5 SOG (priced -185 to -196 with L10 SOG avg 2.8/2.5, so no volume justification beyond -180). All 9 legs are overs; NHL SOG Over is a caution market, so 3 NBA assist/rebound overs are included. Possible soft-correlation pair for finalize: none flagged (L7 White and L8 Robinson are on opposite teams). 8 distinct games.",
+  "legs": [
+    {
+      "id": "L1",
+      "sport": "NHL",
+      "event": "COL @ NYR",
+      "start_time": "2026-12-05T19:10:00-05:00",
+      "player": "J.T. Miller",
+      "team": "NYR",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.614,
+      "est_prob_raw": 0.614,
+      "confidence": 64,
+      "n_books": 4,
+      "price_ts": "2026-12-05T09:41:29-05:00",
+      "price_books": [
+        "betonlineag -185/+142",
+        "bovada -190/+145",
+        "draftkings -195/+145",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Rangers' top-six center with heavy PP usage; 2+ SOG in 8 of last 10. Colorado is without MacKinnon (IR) and Necas, so the Avs lean less on puck possession and the Rangers should see more of the puck than usual. Four-book median clears break-even comfortably.",
+      "key_stats": [
+        "L10 SOG: 2, 1, 5, 1, 4, 2, 2, 2, 2, 3 (over 1.5 hit 8/10)",
+        "L10 avg 2.4",
+        "4-book per-book devig median 61.4%"
+      ],
+      "injury_notes": "NYR: Fox and Dorofeyev day-to-day (Fox out would push more PP shots to forwards). COL: MacKinnon IR, Necas out.",
+      "sources": [
+        {
+          "title": "ESPN J.T. Miller game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/2590852"
+        },
+        {
+          "title": "ESPN NHL injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "sport": "NHL",
+      "event": "NJ @ PIT",
+      "start_time": "2026-12-05T15:10:00-05:00",
+      "player": "Nico Hischier",
+      "team": "NJ",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.595,
+      "est_prob_raw": 0.595,
+      "confidence": 61,
+      "n_books": 4,
+      "price_ts": "2026-12-05T09:41:23-05:00",
+      "price_books": [
+        "betonlineag -172/+133",
+        "bovada -170/+130",
+        "draftkings -175/+130",
+        "fanduel -178/+136"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Bratt on IR, Hischier carries more of the Devils' top-line and PP shot share; 2+ SOG in 7 of last 10, 4 SOG last game. Four-book median ~59.5%.",
+      "key_stats": [
+        "L10 SOG: 4, 2, 3, 2, 2, 2, 1, 1, 4, 0 (over 1.5 hit 7/10)",
+        "L10 avg 2.1",
+        "4-book per-book devig median 59.5%"
+      ],
+      "injury_notes": "NJ: Bratt IR, Kovacevic IR, Lombardi out. PIT: Soderblom IR, Chinakhov IR.",
+      "sources": [
+        {
+          "title": "ESPN Nico Hischier game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/4233555"
+        },
+        {
+          "title": "ESPN NHL injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "sport": "NHL",
+      "event": "WPG @ VGK",
+      "start_time": "2026-12-05T19:10:00-05:00",
+      "player": "William Karlsson",
+      "team": "VGK",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.604,
+      "est_prob_raw": 0.604,
+      "confidence": 62,
+      "n_books": 5,
+      "price_ts": "2026-12-05T09:41:30-05:00",
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -175/+135",
+        "bovada -185/+140",
+        "draftkings -185/+135",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Vegas without Mark Stone (out), which keeps Karlsson in a bigger offensive role; 2+ SOG in 7 of last 10 with three 4–5 shot games. Five books agree near 60%.",
+      "key_stats": [
+        "L10 SOG: 1, 4, 5, 1, 1, 2, 2, 4, 4, 5 (over 1.5 hit 7/10)",
+        "L10 avg 2.9",
+        "5-book per-book devig median 60.4%"
+      ],
+      "injury_notes": "VGK: Mark Stone out. WPG: Rosen IR (depth).",
+      "sources": [
+        {
+          "title": "ESPN William Karlsson game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/2563057"
+        },
+        {
+          "title": "ESPN NHL injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "sport": "NHL",
+      "event": "DAL @ VAN",
+      "start_time": "2026-12-05T22:10:00-05:00",
+      "player": "Brock Boeser",
+      "team": "VAN",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.594,
+      "est_prob_raw": 0.594,
+      "confidence": 61,
+      "n_books": 5,
+      "price_ts": "2026-12-05T09:41:33-05:00",
+      "price_books": [
+        "betmgm -175/+130",
+        "betonlineag -172/+132",
+        "bovada -155/+120",
+        "draftkings -185/+140",
+        "fanduel -165/+126"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Hit O1.5 last night (3 SOG). With E. Pettersson and Chytil on IR, Boeser stays a top-six/PP1 trigger; 2+ SOG in 7 of last 10. Second night of a back-to-back at home.",
+      "key_stats": [
+        "L10 SOG: 3, 3, 1, 3, 0, 3, 2, 3, 2, 1 (over 1.5 hit 7/10)",
+        "L10 avg 2.1",
+        "5-book per-book devig median 59.4%"
+      ],
+      "injury_notes": "VAN: E. Pettersson IR, Chytil IR, Buium out. DAL: Faksa IR.",
+      "sources": [
+        {
+          "title": "ESPN Brock Boeser game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3899979"
+        },
+        {
+          "title": "ESPN NHL injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "sport": "NHL",
+      "event": "FLA @ MTL",
+      "start_time": "2026-12-05T13:10:00-05:00",
+      "player": "Carter Verhaeghe",
+      "team": "FLA",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.611,
+      "est_prob_raw": 0.611,
+      "confidence": 61,
+      "n_books": 3,
+      "price_ts": "2026-12-05T09:41:20-05:00",
+      "price_books": [
+        "betmgm -190/+140",
+        "bovada -185/+140",
+        "draftkings -190/+140"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Top-six shooter with PP1 time; 3 books price the over near 61%. Volume is streaky (6 of last 10 at 2+, 0 last game), so this is a price-driven leg; 1:10 PM ET matinee in Montreal against a Habs D missing Guhle and Matheson.",
+      "key_stats": [
+        "L10 SOG: 0, 5, 1, 5, 1, 3, 2, 1, 2, 3 (over 1.5 hit 6/10)",
+        "L10 avg 2.3",
+        "3-book per-book devig median 61.1%"
+      ],
+      "injury_notes": "MTL: Guhle out, Matheson IR, Bolduc DTD. FLA: Hathaway out (depth).",
+      "sources": [
+        {
+          "title": "ESPN Carter Verhaeghe game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/3042088"
+        },
+        {
+          "title": "ESPN NHL injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "sport": "NBA",
+      "event": "MEM @ POR",
+      "start_time": "2026-12-05T22:10:00-05:00",
+      "player": "Cam Spencer",
+      "team": "MEM",
+      "market": "Assists",
+      "line": 4.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.576,
+      "est_prob_raw": 0.576,
+      "confidence": 61,
+      "n_books": 6,
+      "price_ts": "2026-12-05T09:41:17-05:00",
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -159/+122",
+        "betrivers -141/+105",
+        "bovada -160/+120",
+        "draftkings -154/+117",
+        "fanduel -166/+124"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Memphis' lead guard with Pippen Jr. out since Nov 24: 5+ assists in 8 of last 10 (11 vs Nov 20). Portland is missing Lillard, Holiday (DTD), R. Williams III and Yang Hansen, a soft perimeter defense in a 10:10 PM ET game. Six books ~57.6%.",
+      "key_stats": [
+        "L10 Assists: 5, 7, 6, 4, 4, 5, 5, 11, 7, 9 (over 4.5 hit 8/10)",
+        "L10 avg 6.3",
+        "6-book per-book devig median 57.6%"
+      ],
+      "injury_notes": "MEM: Pippen Jr., Boozer, J. Grant, GG Jackson out. POR: Lillard, R. Williams III, Yang Hansen out; Holiday DTD.",
+      "sources": [
+        {
+          "title": "ESPN Cam Spencer game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4433083"
+        },
+        {
+          "title": "ESPN NBA injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "sport": "NBA",
+      "event": "BOS @ DET",
+      "start_time": "2026-12-05T19:40:00-05:00",
+      "player": "Derrick White",
+      "team": "BOS",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.579,
+      "est_prob_raw": 0.579,
+      "confidence": 60,
+      "n_books": 4,
+      "price_ts": "2026-12-05T09:41:09-05:00",
+      "price_books": [
+        "betonlineag -164/+125",
+        "bovada -160/+120",
+        "draftkings -157/+119",
+        "fanduel -172/+128"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "White at 3+ boards in 7 of last 10 (7 on Nov 25). Detroit is without Jalen Duren and Cade Cunningham, which weakens the Pistons' glass and pushes pace/long rebounds. Four-book median ~58%.",
+      "key_stats": [
+        "L10 Rebounds: 2, 1, 5, 3, 7, 3, 3, 3, 4, 1 (over 2.5 hit 7/10)",
+        "L10 avg 3.2",
+        "4-book per-book devig median 57.9%"
+      ],
+      "injury_notes": "DET: Cunningham out, Duren out, Okorie out, Prince out. BOS: none listed.",
+      "sources": [
+        {
+          "title": "ESPN Derrick White game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3078576"
+        },
+        {
+          "title": "ESPN NBA injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "sport": "NBA",
+      "event": "BOS @ DET",
+      "start_time": "2026-12-05T19:40:00-05:00",
+      "player": "Duncan Robinson",
+      "team": "DET",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.575,
+      "est_prob_raw": 0.575,
+      "confidence": 60,
+      "n_books": 6,
+      "price_ts": "2026-12-05T09:41:09-05:00",
+      "price_books": [
+        "betmgm -155/+115",
+        "betonlineag -154/+119",
+        "betrivers -177/+128",
+        "bovada -165/+125",
+        "draftkings -162/+123",
+        "fanduel -152/+114"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Cunningham out (12-04) Detroit loses its primary creator, so ball-handling spreads to wings like Robinson; 2+ assists in 7 of last 10. Six books ~57.5%. Returned Dec 1 after a two-week absence (1 and 2 ast since), so minutes are the risk.",
+      "key_stats": [
+        "L10 Assists: 1, 2, 1, 1, 2, 3, 2, 3, 2, 2 (over 1.5 hit 7/10)",
+        "L10 avg 1.9",
+        "6-book per-book devig median 57.5%"
+      ],
+      "injury_notes": "DET: Cunningham, Duren, Okorie, Prince out.",
+      "sources": [
+        {
+          "title": "ESPN Duncan Robinson game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3157465"
+        },
+        {
+          "title": "ESPN NBA injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "sport": "NHL",
+      "event": "DET @ BOS",
+      "start_time": "2026-12-05T13:10:00-05:00",
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.592,
+      "est_prob_raw": 0.592,
+      "confidence": 61,
+      "n_books": 5,
+      "price_ts": "2026-12-05T09:41:18-05:00",
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -175/+134",
+        "bovada -170/+130",
+        "draftkings -170/+125",
+        "fanduel -196/+148"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With David Pastrnak placed on IR (12-04) and Lindholm also on IR, Geekie moves up as a top-six/PP shooter for Boston; 2+ SOG in 7 of last 10. Detroit's blue line is thin (Edvinsson IR, Wallinder DTD). Five books agree at ~59%. 1:10 PM ET matinee.",
+      "key_stats": [
+        "L10 SOG: 1, 4, 3, 2, 3, 2, 3, 0, 0, 5 (over 1.5 hit 7/10)",
+        "L10 avg 2.3",
+        "5-book per-book devig median 59.2%"
+      ],
+      "injury_notes": "BOS: Pastrnak IR (12-04), Lindholm IR, Mittelstadt DTD. DET: Edvinsson IR, Appleton IR, Rasmussen out, Wallinder DTD.",
+      "sources": [
+        {
+          "title": "ESPN Morgan Geekie game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/4268466"
+        },
+        {
+          "title": "ESPN NHL injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (via pl price), per-book two-way prices",
+          "url": "https://the-odds-api.com/"
+        }
+      ]
+    }
+  ]
+}

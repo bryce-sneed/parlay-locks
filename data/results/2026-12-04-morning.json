@@ -1,0 +1,95 @@
+{
+  "schema": "results/v1",
+  "run": "2026-12-04-morning",
+  "graded_at": "2026-12-05T09:50:00-05:00",
+  "author": "parlay-locks",
+  "notes": "FINAL: 7 hit / 3 miss of 10. Hits: L3 K. Johnson O3.5 reb (5), L4 Flemings O3.5 ast (9, backup), L5 Wiggins O2.5 reb (7), L6 Beniers O1.5 SOG (3), L7 Boeser O1.5 SOG (3), L8 Kulich U2.5 SOG (1), L9 Montour U2.5 SOG (2, backup). Misses: L1 Vassell O3.5 reb (2), L2 Wembanyama O2.5 ast (2, unused), L10 Will Smith O1.5 SOG (1). PrizePicks 5-pick Flex went 3/5 (0.4x): $1.00 stake -> $0.40 payout, -$0.60; flat $1 track -$0.60. Panel did not run (no per-model accuracy). NBA assists over 1/2, NBA rebounds over 2/3, NHL SOG over 2/3, NHL SOG under 2/2. Avg CLV on slip legs -0.8 pp.",
+  "legs": [
+    {
+      "leg_id": "L1",
+      "actual": 2,
+      "outcome": "miss",
+      "note": "Devin Vassell 2 reb in 32 min; over 3.5 missed (slip). Final, San Antonio Spurs 129-122 Dallas Mavericks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909451"
+    },
+    {
+      "leg_id": "L2",
+      "actual": 2,
+      "outcome": "miss",
+      "note": "Victor Wembanyama 2 ast (40 pts) in 36 min; over 2.5 missed (unused). Final, San Antonio Spurs 129-122 Dallas Mavericks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909451"
+    },
+    {
+      "leg_id": "L3",
+      "actual": 5,
+      "outcome": "hit",
+      "note": "Keldon Johnson 5 reb in 21 min; over 3.5 hit (unused). Final, San Antonio Spurs 129-122 Dallas Mavericks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909451"
+    },
+    {
+      "leg_id": "L4",
+      "actual": 9,
+      "outcome": "hit",
+      "note": "Kingston Flemings 9 ast in 31 min; over 3.5 hit (backup). Final, Atlanta Hawks 107-98 Philadelphia 76ers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909450"
+    },
+    {
+      "leg_id": "L5",
+      "actual": 7,
+      "outcome": "hit",
+      "note": "Aaron Wiggins 7 reb in 31 min; over 2.5 hit (unused). Final, Atlanta Hawks 107-98 Philadelphia 76ers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909450"
+    },
+    {
+      "leg_id": "L6",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Matty Beniers 3 SOG in 20:01 TOI; over 1.5 hit (slip). Final, Anaheim Ducks 7-4 Seattle Kraken.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892858"
+    },
+    {
+      "leg_id": "L7",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Brock Boeser 3 SOG in 19:18 TOI; over 1.5 hit (slip). Final, Buffalo Sabres 6-4 Vancouver Canucks.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892857"
+    },
+    {
+      "leg_id": "L8",
+      "actual": 1,
+      "outcome": "hit",
+      "note": "Jiri Kulich 1 SOG in 17:17 TOI; under 2.5 hit (slip). Final, Buffalo Sabres 6-4 Vancouver Canucks.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892857"
+    },
+    {
+      "leg_id": "L9",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Brandon Montour 2 SOG (1 G) in 24:15 TOI; under 2.5 hit (backup). Final, Anaheim Ducks 7-4 Seattle Kraken.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892858"
+    },
+    {
+      "leg_id": "L10",
+      "actual": 1,
+      "outcome": "miss",
+      "note": "Will Smith 1 SOG in 15:46 TOI; over 1.5 missed (slip). Final, San Jose Sharks 3-2 New York Islanders.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892855"
+    }
+  ],
+  "slips": [
+    {
+      "id": "2026-12-04-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1,
+      "flat_stake": 1,
+      "flat_payout": 0.4,
+      "flat_pnl": -0.6,
+      "outcome": "partial",
+      "payout": 0.4,
+      "pnl": -0.6,
+      "note": "3/5 hit (L6, L7, L8); L10 and L1 missed; 0.4x consolation."
+    }
+  ]
+}

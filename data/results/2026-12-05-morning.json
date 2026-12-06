@@ -1,0 +1,88 @@
+{
+  "schema": "results/v1",
+  "run": "2026-12-05-morning",
+  "graded_at": "2026-12-06T09:55:00-05:00",
+  "author": "parlay-locks",
+  "notes": "FINAL: 9 hit / 0 miss of 9. PrizePicks 5-pick Flex went 5/5 (10x): $1.25 stake -> $12.50 payout, +$11.25; flat $1 track $10.00 payout, +$9.00. Panel did not run (no per-model accuracy). NHL SOG over 6/6, NBA assists over 2/2, NBA rebounds over 1/1. COL @ NYR went to OT (Miller already over). Avg CLV on slip legs with closes +0.27 pp (L1 -0.22, L3 +0.51, L4 +0.53; L2/L5 no close).",
+  "legs": [
+    {
+      "leg_id": "L1",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "J.T. Miller 3 SOG (1 G) in 21:30 TOI; over 1.5 hit (slip). Final/OT, Colorado Avalanche 4-3 New York Rangers.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892865"
+    },
+    {
+      "leg_id": "L2",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Nico Hischier 2 SOG (2 A) in 19:57 TOI; over 1.5 hit (slip). Final, New Jersey Devils 7-4 Pittsburgh Penguins.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892862"
+    },
+    {
+      "leg_id": "L3",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "William Karlsson 3 SOG in 18:44 TOI; over 1.5 hit (slip). Final, Vegas Golden Knights 3-2 Winnipeg Jets.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892867"
+    },
+    {
+      "leg_id": "L4",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Brock Boeser 2 SOG in 17:15 TOI; over 1.5 hit (slip). Final, Dallas Stars 5-2 Vancouver Canucks.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892870"
+    },
+    {
+      "leg_id": "L5",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Carter Verhaeghe 3 SOG in 15:38 TOI; over 1.5 hit (slip). Final, Montreal Canadiens 4-2 Florida Panthers.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892860"
+    },
+    {
+      "leg_id": "L6",
+      "actual": 7,
+      "outcome": "hit",
+      "note": "Cam Spencer 7 ast (24 pts) in 32 min; over 4.5 hit (unused). Final, Memphis Grizzlies 102-88 Portland Trail Blazers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909453"
+    },
+    {
+      "leg_id": "L7",
+      "actual": 6,
+      "outcome": "hit",
+      "note": "Derrick White 6 reb in 34 min; over 2.5 hit (backup). Final, Boston Celtics 117-103 Detroit Pistons.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909452"
+    },
+    {
+      "leg_id": "L8",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Duncan Robinson 3 ast in 30 min; over 1.5 hit (unused). Final, Boston Celtics 117-103 Detroit Pistons.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401909452"
+    },
+    {
+      "leg_id": "L9",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Morgan Geekie 3 SOG (2 G, 1 A) in 14:11 TOI; over 1.5 hit (backup). Final, Boston Bruins 6-3 Detroit Red Wings.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892859"
+    }
+  ],
+  "slips": [
+    {
+      "id": "2026-12-05-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.25,
+      "flat_stake": 1,
+      "flat_payout": 10.0,
+      "flat_pnl": 9.0,
+      "outcome": "win",
+      "payout": 12.5,
+      "pnl": 11.25,
+      "note": "5/5 hit (L1, L5, L3, L2, L4); 10x full Flex payout."
+    }
+  ]
+}

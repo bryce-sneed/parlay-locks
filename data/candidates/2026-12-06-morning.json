@@ -1,0 +1,495 @@
+{
+  "schema": "candidates/v1",
+  "run": "2026-12-06-morning",
+  "date": "2026-12-06",
+  "snapshot": "morning",
+  "created_at": "2026-12-06T10:12:00-05:00",
+  "author": "parlay-locks",
+  "slate_notes": "Sunday: 12 NFL games, 7 NBA, 6 NHL. Priced NFL receptions for all 12 games, NBA assists and rebounds for all 7, and NHL SOG for all 6 (32 Odds API credits; 13 left today, 359 this month). Prices stamped about 9:46-9:48 AM ET. 10 legs from 10 distinct games, 8 overs and 2 unders (both NHL SOG U2.5, shaded 3 pts and backed by volume). Hot markets: NBA assists over x3, NBA rebounds over x1, NFL receptions over x3, NHL SOG under x2. One caution-market leg: Beniers SOG Over. Dropped: Evan Engram O1.5 rec (62% price but only 4/10 over and 1.9 rec/game, unexplained gap), Perfetti and Nugent-Hopkins O1.5 SOG (3-4/10 history, caution market), Owen Power U1.5 and Samoskevich U2.5 SOG (same game as Beniers), Jarrett Allen ast (questionable, oblique; Watson used for that game), Devaughn Vele O2.5 rec (same game as Etienne; good backup), Dylan Sampson O2.5 rec (same game as Jeudy; good backup in the Cleveland weather), juiced O0.5 and backup-RB U1.5 lines (unlikely on the apps, and NFL Rec Unders are a weak market). Cooldown check: no drafted player missed this prop in the last 3 days. No college props. Weather: Cleveland rain and 22-37 mph gusts (Jeudy flagged); Tampa clear; New Orleans dome. No same-game correlation pair proposed. Confirm every line in the app and skip Goblin/Demon lines.",
+  "legs": [
+    {
+      "id": "L1",
+      "sport": "NHL",
+      "event": "BUF @ SEA",
+      "start_time": "2026-12-06T20:10:00-05:00",
+      "player": "Matty Beniers",
+      "team": "SEA",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.614,
+      "est_prob_raw": 0.614,
+      "confidence": 61,
+      "price_ts": "2026-12-06T09:47:18-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -192/+145",
+        "bovada -200/+150",
+        "draftkings -190/+140"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Beniers is a volume-shooting top-six center for Seattle: 3.5 SOG per game over his last 10 with 8/10 over 1.5, on 16-23 minutes a night. He hit 3 SOG in our Dec 4 slip. Buffalo plays loose and gives up volume. Books price O1.5 at about -190 (4-book median 61.4%). NHL SOG Over is a caution market, but this one has the best price and the best history on the board. Seattle's injured (Catton, McMann) have been out for a while and are already in his recent role.",
+      "key_stats": [
+        "L10 SOG 3,1,5,2,5,6,1,3,7,2 (avg 3.5, 8/10 over 1.5)",
+        "TOI 15:49-22:42 L10",
+        "4-book median O1.5 61.4%"
+      ],
+      "injury_notes": "SEA IR: Catton, McMann, Grubauer (long-term). BUF IR: Samuelsson, Ostlund, Kozak.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/4781552"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "sport": "NFL",
+      "event": "CIN @ CLE",
+      "start_time": "2026-12-06T13:00:00-05:00",
+      "player": "Jerry Jeudy",
+      "team": "CLE",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.611,
+      "est_prob_raw": 0.611,
+      "confidence": 61,
+      "price_ts": "2026-12-06T09:46:46-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -189/+143",
+        "bovada -180/+135",
+        "draftkings -174/+136",
+        "fanduel -198/+146"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Jeudy is an every-down Browns WR and the low 1.5 line only needs 2 catches. He hit that in 7 of his last 10 games, with 5 catches on 8 targets last week. CIN's pass defense is soft. Weather risk: the Cleveland forecast at 1 PM is about 60F with a 57-80% chance of rain and 22-37 mph gusts. That favors short, quick passes over deep shots, which is fine for a 2-catch line, but it adds variance. The 5-book median is about -190 (61.1%), so books already have the forecast priced in.",
+      "key_stats": [
+        "L10 rec 5,2,2,0,4,4,3,3,0,0 (7/10 over 1.5)",
+        "L10 targets avg 3.6; 8 targets last game",
+        "5-book median O1.5 61.1%",
+        "CLE weather 1-4 PM: ~60F, rain 57-80%, gusts 22-37 mph"
+      ],
+      "injury_notes": "Jeudy active. Denzel Boston (CLE WR) questionable, Malachi Corley out, so targets concentrate. CIN: Burrow and Tee Higgins questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nfl/player/gamelog/_/id/4241463"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nfl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "sport": "NBA",
+      "event": "ORL @ CLE",
+      "start_time": "2026-12-06T18:10:00-05:00",
+      "player": "Peyton Watson",
+      "team": "CLE",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.611,
+      "est_prob_raw": 0.611,
+      "confidence": 61,
+      "price_ts": "2026-12-06T09:47:04-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betmgm -190/+140",
+        "betrivers -186/+135",
+        "bovada -230/+170"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Watson plays 27-30 minutes in Cleveland's rotation with 2.1 assists per game and 7 of his last 10 over 1.5. Evan Mobley is out (toe), and Jarrett Allen is questionable (oblique), so frontcourt minutes and ball-handling are thinner, which supports more touches. Assists Over is our hottest market. 3-book median about -190 (61.1%).",
+      "key_stats": [
+        "L10 ast 2,3,1,2,3,3,0,2,4,1 (7/10 over 1.5)",
+        "Minutes 21-30 L10",
+        "3-book median O1.5 61.1%"
+      ],
+      "injury_notes": "CLE: Mobley OUT, Allen DTD (oblique), Omier/Tomlin out. ORL: Banchero, Isaac out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4576087"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "sport": "NBA",
+      "event": "SAC @ DEN",
+      "start_time": "2026-12-06T21:10:00-05:00",
+      "player": "Aaron Gordon",
+      "team": "DEN",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.609,
+      "est_prob_raw": 0.609,
+      "confidence": 61,
+      "price_ts": "2026-12-06T09:47:10-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betonlineag -185/+140",
+        "bovada -185/+140",
+        "draftkings -187/+141"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Gordon is a connector in Denver's motion offense with 2.2 assists per game and 7 of his last 10 over 1.5, on 24-33 minutes (he played 21 last game). Sacramento is thin on the perimeter with LaVine and Simmons out, which favors Denver getting into half-court sets. 3-book median about -185 (60.9%).",
+      "key_stats": [
+        "L10 ast 2,0,4,3,5,2,2,1,1,2 (7/10 over 1.5)",
+        "Minutes 21-33 L10",
+        "3-book median O1.5 60.9%"
+      ],
+      "injury_notes": "DEN: Spencer Jones out. SAC: LaVine, Simmons out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3064290"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "sport": "NFL",
+      "event": "GB @ NO",
+      "start_time": "2026-12-06T13:00:00-05:00",
+      "player": "Travis Etienne Jr.",
+      "team": "NO",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.606,
+      "est_prob_raw": 0.606,
+      "confidence": 61,
+      "price_ts": "2026-12-06T09:46:47-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -182/+138",
+        "bovada -190/+145",
+        "draftkings -186/+145",
+        "fanduel -180/+134"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Etienne is New Orleans' lead back and a regular in the passing game, with 3.2 catches per game and 5 of 6 over 1.5 (5 catches last week). With Tyler Shough out, Spencer Rattler starts at QB, and backup QBs tend to throw short to their backs. The game is in a dome. 5-book median about -185 (60.6%).",
+      "key_stats": [
+        "L6 rec 5,0,3,2,2,7 (5/6 over 1.5)",
+        "Targets avg 4.0",
+        "5-book median O1.5 60.6%",
+        "Dome (Caesars Superdome)"
+      ],
+      "injury_notes": "NO: Shough (QB) OUT, so Rattler starts. Kamara active (target share risk). GB: Jacobs and Jonnu Smith questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nfl/player/gamelog/_/id/4239996"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nfl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "sport": "NBA",
+      "event": "WAS @ NYK",
+      "start_time": "2026-12-06T18:10:00-05:00",
+      "player": "Jalen Brunson",
+      "team": "NYK",
+      "market": "Rebounds",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.589,
+      "est_prob_raw": 0.589,
+      "confidence": 59,
+      "price_ts": "2026-12-06T09:47:05-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -167/+127",
+        "bovada -170/+130",
+        "draftkings -175/+132"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Brunson plays heavy minutes (31-41) and has 3.3 rebounds per game with 7 of his last 10 over 2.5. OG Anunoby is questionable (hamstring), which would leave more long rebounds for the guards. Washington is short on bigs: Ayton is questionable, Vukcevic is out, and Okpara is suspended. The risk is a blowout cutting Brunson's minutes, but over 2.5 only needs a modest stint. 4-book median about -165 (58.9%).",
+      "key_stats": [
+        "L10 reb 3,4,2,3,3,3,7,2,5,1 (7/10 over 2.5)",
+        "Minutes 31-41 L10",
+        "4-book median O2.5 58.9%"
+      ],
+      "injury_notes": "NYK: Clarkson out; Anunoby, Akins DTD. WAS: Ayton DTD (illness), Vukcevic/Champagnie/Watkins out, Okpara suspended.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3934672"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "sport": "NHL",
+      "event": "WPG @ ANA",
+      "start_time": "2026-12-06T20:10:00-05:00",
+      "player": "Leo Carlsson",
+      "team": "ANA",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.581,
+      "est_prob_raw": 0.611,
+      "confidence": 58,
+      "price_ts": "2026-12-06T09:47:17-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betmgm +135/-185",
+        "betonlineag +144/-189",
+        "draftkings +140/-190"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Carlsson averages 1.7 SOG over his last 10 and went over 2.5 in only 3 of them (max 3). The 3-book under is about -185, beyond -180, and the volume backs it: his shot rate stays low even on 20+ minute nights (0-3 SOG on 18-26 min). Winnipeg is on the second night of a back-to-back (played at VGK Dec 5), but that is a pace bump, not a role change. Anaheim has no new forward injuries (only Greer on IR), so his role is not expanding. Shaded 3 pts to 58.1%.",
+      "key_stats": [
+        "L10 SOG 0,1,1,2,3,1,2,3,1,3 (avg 1.7, 3/10 over 2.5, max 3)",
+        "TOI 16:59-26:16 (excluding a 6:04 game)",
+        "3-book median U2.5 61.1% raw, 58.1% shaded"
+      ],
+      "injury_notes": "ANA: Greer IR only. WPG on B2B (at VGK Dec 5).",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5149153"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "sport": "NHL",
+      "event": "EDM @ CHI",
+      "start_time": "2026-12-06T19:10:00-05:00",
+      "player": "Frank Nazar",
+      "team": "CHI",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.58,
+      "est_prob_raw": 0.61,
+      "confidence": 58,
+      "price_ts": "2026-12-06T09:47:14-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm +135/-185",
+        "betonlineag +144/-189",
+        "bovada +140/-185",
+        "draftkings +140/-190"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Nazar has 1, 1, 1, 1, 0 SOG over his last 5 games (1.9 average over 10, 3/10 over 2.5) on 15-19 minutes. Bedard (IR Nov 24) and Kane (IR Nov 27) have both been out for this whole stretch, so the extra role is already in those numbers. The only new absence is defenseman Korchinski (Dec 5). The 4-book under is about -185, beyond -180, and the volume backs it: 0.8 SOG per game over his last 5.",
+      "key_stats": [
+        "L10 SOG 1,1,1,1,0,2,2,4,4,3 (L5 avg 0.8; 3/10 over 2.5)",
+        "TOI 14:52-22:39",
+        "4-book median U2.5 61.0% raw, 58.0% shaded"
+      ],
+      "injury_notes": "CHI: Bedard IR (Nov 24), Kane IR (Nov 27), Byram IR, Korchinski out (D, Dec 5). EDM: Hyman IR.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5080157"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "sport": "NFL",
+      "event": "LAC @ TB",
+      "start_time": "2026-12-06T13:00:00-05:00",
+      "player": "Cade Otton",
+      "team": "TB",
+      "market": "Receptions",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.577,
+      "est_prob_raw": 0.577,
+      "confidence": 58,
+      "price_ts": "2026-12-06T09:46:49-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -159/+122",
+        "bovada -160/+120",
+        "draftkings -158/+123",
+        "fanduel -172/+128"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Otton is Tampa's every-down TE with 4.4 targets per game and 6 of his last 10 over 2.5, including 5 catches on 8 targets on Monday night. Jalen McMillan is questionable, which tightens the WR rotation. The weather is clear and 80F with light wind. 5-book median about -160 (57.7%). It's a short week after Monday night.",
+      "key_stats": [
+        "L10 rec 5,1,4,0,0,1,3,4,3,5 (6/10 over 2.5)",
+        "L10 targets avg 4.4; 8 last game",
+        "5-book median O2.5 57.7%",
+        "TB 1 PM: 80F, 0% rain, wind 9 mph"
+      ],
+      "injury_notes": "TB: McMillan questionable; Winfield out (defense). LAC: Herbert, Njoku, Tre Harris questionable.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nfl/player/gamelog/_/id/4243331"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nfl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "sport": "NBA",
+      "event": "LAC @ MIN",
+      "start_time": "2026-12-06T19:10:00-05:00",
+      "player": "Rudy Gobert",
+      "team": "MIN",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.574,
+      "est_prob_raw": 0.574,
+      "confidence": 57,
+      "price_ts": "2026-12-06T09:47:06-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -156/+121",
+        "betrivers -159/+117",
+        "bovada -160/+120",
+        "draftkings -158/+120"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Gobert has 2.5 assists per game with 8 of his last 10 over 1.5, on 22-35 minutes. Minnesota is short on guards: Edwards and DiVincenzo are out, and LaMelo Ball was ruled out Dec 5. That leaves more handoffs and short-roll passing through Gobert. 5-book median about -160 (57.4%).",
+      "key_stats": [
+        "L10 ast 3,2,6,0,3,2,0,2,3,4 (8/10 over 1.5)",
+        "Minutes 22-35 L10",
+        "5-book median O1.5 57.4%"
+      ],
+      "injury_notes": "MIN: Edwards, LaMelo Ball, DiVincenzo, J. Clark out. LAC: Beal, J. Miller, Konan Niederhauser out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3032976"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    }
+  ]
+}

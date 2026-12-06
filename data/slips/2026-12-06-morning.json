@@ -126,5 +126,91 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-06T17:56:12-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L1": {
+      "player": "Matty Beniers",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.614,
+      "close_prob": 0.61813,
+      "close_prob_shaded": 0.61813,
+      "clv_pp": 0.41,
+      "n_books": 2,
+      "price_books": [
+        "betmgm -190/+140",
+        "bovada -200/+150"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-06T17:56:12-05:00",
+      "close_ts": "2026-12-06T17:56:12-05:00",
+      "event_id": "cf6055f70698c0f9d6223f6a4dc1302e"
+    },
+    "L3": {
+      "player": "Peyton Watson",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.611,
+      "close_prob": 0.620253,
+      "close_prob_shaded": 0.620253,
+      "clv_pp": 0.93,
+      "n_books": 3,
+      "price_books": [
+        "betmgm -200/+145",
+        "betrivers -182/+133",
+        "bovada -220/+165"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-06T17:56:12-05:00",
+      "close_ts": "2026-12-06T17:56:12-05:00",
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519"
+    },
+    "L4": {
+      "player": "Aaron Gordon",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.609,
+      "close_prob": 0.616148,
+      "close_prob_shaded": 0.616148,
+      "clv_pp": 0.71,
+      "n_books": 3,
+      "price_books": [
+        "betonlineag -185/+140",
+        "bovada -190/+145",
+        "draftkings -194/+146"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-06T17:56:12-05:00",
+      "close_ts": "2026-12-06T17:56:12-05:00",
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77"
+    },
+    "L2": {
+      "player": "Jerry Jeudy",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "ok": false,
+      "error": "event 'CIN @ CLE' is not in the upcoming NFL list (game may have started or already finished)",
+      "close_ts": "2026-12-06T17:56:12-05:00",
+      "lock_prob": 0.611
+    },
+    "L5": {
+      "player": "Travis Etienne Jr.",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "ok": false,
+      "error": "event 'GB @ NO' is not in the upcoming NFL list (game may have started or already finished)",
+      "close_ts": "2026-12-06T17:56:12-05:00",
+      "lock_prob": 0.606
+    }
   }
 }

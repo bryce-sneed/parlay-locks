@@ -1,0 +1,130 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-06-morning",
+  "date": "2026-12-06",
+  "snapshot": "morning",
+  "created_at": "2026-12-06T10:58:00-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 6 (morning only, paper). 10 legs drafted from 10 games. Panel did NOT run (no data/votes/2026-12-06-morning at ~10:57 AM ET; PC likely off/asleep); finalized from own research. ~10:57 AM ET late-news recheck: Jeudy off final injury report (hip, cleared), Etienne off report (returned to full practice Fri), Gordon and Watson not on 8:30 AM NBA injury report; Beniers no change. No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build: PP 5-pick Flex L1-L5, 5 distinct games, no correlated pair, avg 61.0%, high tier $1.75 (1/4 Kelly $1.81, cap $2.60 on $52.01 bankroll). Cleveland weather (rain/wind) flagged on Jeudy at draft. Backups L6 Brunson O2.5 reb, L7 Carlsson U2.5 SOG. Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-06-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.75,
+      "flat_stake": 1.0,
+      "size_tier": "high",
+      "avg_leg_prob": 0.6102,
+      "payout_multiplier": 10.0,
+      "legs": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). Matty Beniers O1.5 SOG (61.4%), Jerry Jeudy O1.5 Receptions (61.1%), Peyton Watson O1.5 Assists (61.1%), Aaron Gordon O1.5 Assists (60.9%), Travis Etienne Jr. O1.5 Receptions (60.6%). Avg 61.0%, 5 distinct games, no correlated pair. Panel did not run."
+    }
+  ],
+  "backups": [
+    "L6",
+    "L7"
+  ],
+  "lock_ts": "2026-12-06T10:54:21-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-06-morning.json",
+  "lock_prices": {
+    "L1": {
+      "player": "Matty Beniers",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.614,
+      "est_prob_raw": 0.614,
+      "price_ts": "2026-12-06T09:47:18-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -192/+145",
+        "bovada -200/+150",
+        "draftkings -190/+140"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L2": {
+      "player": "Jerry Jeudy",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.611,
+      "est_prob_raw": 0.611,
+      "price_ts": "2026-12-06T09:46:46-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -190/+140",
+        "betonlineag -189/+143",
+        "bovada -180/+135",
+        "draftkings -174/+136",
+        "fanduel -198/+146"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L3": {
+      "player": "Peyton Watson",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.611,
+      "est_prob_raw": 0.611,
+      "price_ts": "2026-12-06T09:47:04-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betmgm -190/+140",
+        "betrivers -186/+135",
+        "bovada -230/+170"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L4": {
+      "player": "Aaron Gordon",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.609,
+      "est_prob_raw": 0.609,
+      "price_ts": "2026-12-06T09:47:10-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betonlineag -185/+140",
+        "bovada -185/+140",
+        "draftkings -187/+141"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L5": {
+      "player": "Travis Etienne Jr.",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.606,
+      "est_prob_raw": 0.606,
+      "price_ts": "2026-12-06T09:46:47-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -185/+135",
+        "betonlineag -182/+138",
+        "bovada -190/+145",
+        "draftkings -186/+145",
+        "fanduel -180/+134"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

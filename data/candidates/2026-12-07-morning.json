@@ -1,0 +1,491 @@
+{
+  "schema": "candidates/v1",
+  "run": "2026-12-07-morning",
+  "date": "2026-12-07",
+  "snapshot": "morning",
+  "created_at": "2026-12-07T09:49:22-05:00",
+  "author": "parlay-locks",
+  "slate_notes": "Monday (week 3 final day): 1 NFL (MNF DAL @ SEA), 4 NBA, 4 NHL. Priced NFL receptions, rec yds, rush att, pass att, and completions for MNF (5), NBA assists and rebounds for all 4 games (8), and NHL SOG for all 4 (4): 17 Odds API credits, 28 left today, 339 this month. Prices stamped about 9:46 AM ET. 10 legs from 8 games, 8 overs and 2 unders (NHL SOG U2.5, shaded 3 pts, volume-justified). Two pairs share a game (Barner and Spann-Ford in DAL @ SEA; Diabate and Barnes in CHA @ TOR, opposite teams in both), so a 5-leg can still cover 5+ distinct games. Hot markets: NFL receptions over x2, NBA assists over x3, NBA rebounds over x1, NHL SOG under x2. Caution: J.T. Miller and Ohgren SOG Over. Dropped: Luke Hughes, Hischier, and Cuylle SOG unders (teammates newly out: Bratt and Kovacevic Dec 4, Dorofeyev Dec 5, so role expansion), Stephen Curry reb (OUT), Pelle Larsson ast/reb (DTD ankle), Charbonnet O1.5 rec (2/4 history), Klay O1.5 ast and Zubac O1.5 ast (2 books, 5-6/10), Boeser O1.5 SOG (2 books; Ohgren used for that game), Brandon Miller O2.5 ast (third CHA @ TOR leg), Buzelis O1.5 ast (2 books, thin BKN @ CHI read). No MNF rush/pass markets cleared 55.5%. Cooldown check: no drafted player missed this prop in the last 3 days (Dec 4-6 misses were Vassell, Wembanyama, Will Smith, Watson, Etienne, Carlsson, Nazar). No college props. Weather: Seattle ~48F, 20-35% rain, gusts near 30 mph (flagged on both TE legs). No same-game correlation pair proposed. Confirm every line in the app and skip Goblin/Demon lines.",
+  "legs": [
+    {
+      "id": "L1",
+      "sport": "NFL",
+      "event": "DAL @ SEA",
+      "start_time": "2026-12-07T20:15:00-05:00",
+      "player": "AJ Barner",
+      "team": "SEA",
+      "market": "Receptions",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.601,
+      "est_prob_raw": 0.601,
+      "confidence": 60,
+      "price_ts": "2026-12-07T09:46:07-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -179/+136",
+        "bovada -180/+135",
+        "draftkings -173/+135",
+        "fanduel -180/+134"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Barner is Seattle's every-down tight end with 2.8 catches per game and 6 of his last 10 over 2.5 (4 catches last week). Monday night in Seattle looks playable: about 48F, 20-35% rain, 12-13 mph wind with gusts near 30 mph. That favors short throws to the tight end over deep shots. Dallas has been soft over the middle, and Seattle's whole receiving group is active. NFL Receptions Over is a hot market (6-2 in weeks 1-2). 4-book median about -178 (60.1%).",
+      "key_stats": [
+        "L10 rec 4,3,2,2,4,3,3,1,5,1 (6/10 over 2.5, avg 2.8)",
+        "4-book median O2.5 60.1% (all four books -173 to -180)",
+        "SEA forecast 5-8 PM PT: ~48F, rain 21-36%, wind 12-13 mph, gusts 30-32 mph"
+      ],
+      "injury_notes": "SEA: Kupp, Shaheed, Barner, Charbonnet active; OL Lucas and Bradford out. DAL: TE Jake Ferguson OUT (knee), Turpin and Mingo out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nfl/player/gamelog/_/id/4576297"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nfl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "sport": "NFL",
+      "event": "DAL @ SEA",
+      "start_time": "2026-12-07T20:15:00-05:00",
+      "player": "Brevyn Spann-Ford",
+      "team": "DAL",
+      "market": "Receptions",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.599,
+      "est_prob_raw": 0.599,
+      "confidence": 60,
+      "price_ts": "2026-12-07T09:46:07-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -182/+138",
+        "bovada -170/+130",
+        "draftkings -169/+132",
+        "fanduel -188/+140"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Jake Ferguson out (knee, ruled out Dec 5), Spann-Ford moves up to Dallas' lead tight end on Monday night. He already had 1.7 catches per game in a part-time role (5 of his last 10 over 1.5, with 4-catch games when he got more snaps). Turpin and Mingo are also out, so the targets narrow to Lamb, Pickens, and the tight end. The line only needs 2 catches. 4-book median about -176 (59.9%). Same game as Barner, so take at most one of the two in a slip unless it's needed to fill.",
+      "key_stats": [
+        "L10 rec 1,2,1,2,4,2,4,0,0,1 (5/10 over 1.5) as a backup TE",
+        "Ferguson OUT means a bigger snap share",
+        "4-book median O1.5 59.9%"
+      ],
+      "injury_notes": "DAL: Ferguson OUT (knee), Turpin OUT (toe), Mingo OUT (ankle); Lamb, Pickens, Javonte Williams active.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nfl/player/gamelog/_/id/4360967"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nfl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "sport": "NBA",
+      "event": "CHA @ TOR",
+      "start_time": "2026-12-07T19:40:00-05:00",
+      "player": "Moussa Diabate",
+      "team": "CHA",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.594,
+      "est_prob_raw": 0.594,
+      "confidence": 59,
+      "price_ts": "2026-12-07T09:46:11-05:00",
+      "n_books": 2,
+      "price_books": [
+        "betonlineag -175/+135",
+        "betrivers -175/+125"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Diabate is Charlotte's starting big on 24-38 minutes a night and has gone over 1.5 assists in 10 of his last 10 games (2.6 per game). Most of those were exactly 2, so this is a floor-volume play, not an upside play. Toronto is short-handed in the frontcourt (Jackson-Davis out, Kawhi and Barrett out), so Diabate should play his full minutes. Assists Over is our hottest market. Only 2 books post this line (median about -175, 59.4%), so treat it as a slightly thinner price.",
+      "key_stats": [
+        "L10 ast 3,6,2,3,2,2,2,2,2,2 (10/10 over 1.5)",
+        "Minutes 24-38 L10",
+        "2-book median O1.5 59.4% (betonline -175/+135, betrivers -175/+125)"
+      ],
+      "injury_notes": "CHA: Knueppel OUT (hamstring), Coby White DTD (back). TOR: Kawhi Leonard, RJ Barrett, Trayce Jackson-Davis OUT.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4433249"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "sport": "NHL",
+      "event": "NJ @ NYR",
+      "start_time": "2026-12-07T19:10:00-05:00",
+      "player": "J.T. Miller",
+      "team": "NYR",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.592,
+      "est_prob_raw": 0.592,
+      "confidence": 59,
+      "price_ts": "2026-12-07T09:46:19-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -172/+133",
+        "bovada -170/+130",
+        "draftkings -175/+125",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Miller is the Rangers' top-line center on 19-25 minutes a night and has gone over 1.5 SOG in 8 of his last 10 (2.4 per game). He hit 3 SOG in our Dec 5 slip. Dorofeyev (lower body, Dec 5) and Perreault are out, so the top-six shots go through fewer forwards. NHL SOG Over is a caution market, so don't use this as leg 4 or 5 if a hot-market leg is close. 5-book median about -172 (59.2%).",
+      "key_stats": [
+        "L10 SOG 3,2,1,5,1,4,2,2,2,2 (8/10 over 1.5)",
+        "TOI 18:49-24:33 (one 14:45)",
+        "5-book median O1.5 59.2%"
+      ],
+      "injury_notes": "NYR: Dorofeyev (Dec 5), Perreault, Smits out; Fox DTD. NJ: Bratt (face) and Lombardi out, Pesce DTD.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/2590852"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "sport": "NHL",
+      "event": "WSH @ VAN",
+      "start_time": "2026-12-07T21:10:00-05:00",
+      "player": "Liam Ohgren",
+      "team": "VAN",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.591,
+      "est_prob_raw": 0.591,
+      "confidence": 59,
+      "price_ts": "2026-12-07T09:46:21-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -135/+105",
+        "bovada -175/+135",
+        "draftkings -185/+135"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Ohgren has gone over 1.5 SOG in 8 of his last 10 (2.7 per game). With Pettersson and Chytil both out since Dec 3, his ice time went up to 17-19 minutes in his last 4 games (2, 4, 0, 5 SOG). Washington is missing Chychrun and Sandin on defense. NHL SOG Over is a caution market. 4-book median about -170 (59.1%).",
+      "key_stats": [
+        "L10 SOG 2,4,0,5,2,3,3,5,3,0 (8/10 over 1.5)",
+        "TOI last 4: 17:25, 17:55, 17:27, 19:27 (up from 11-14)",
+        "4-book median O1.5 59.1%"
+      ],
+      "injury_notes": "VAN: E. Pettersson, Chytil, Buium out (Dec 3); DeBrusk DTD. WSH: Chychrun, Sandin, Kyrou out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5080163"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "sport": "NBA",
+      "event": "GSW @ NO",
+      "start_time": "2026-12-07T20:10:00-05:00",
+      "player": "De'Anthony Melton",
+      "team": "GSW",
+      "market": "Assists",
+      "line": 2.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.586,
+      "est_prob_raw": 0.586,
+      "confidence": 59,
+      "price_ts": "2026-12-07T09:46:14-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -164/+125",
+        "betrivers -134/+100",
+        "bovada -170/+130",
+        "draftkings -169/+128",
+        "fanduel -178/+132"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Curry out (abdomen) and Butler, Porzingis, and Moody all out, Melton is a primary ball handler on 24-30 minutes. He averages 4.4 assists with 8 of his last 10 over 2.5. New Orleans plays fast and is thin on the wing (Mathurin DTD). 6-book median about -168 (58.6%). Assists Over is our hottest market.",
+      "key_stats": [
+        "L10 ast 3,9,3,7,7,5,2,1,3,4 (8/10 over 2.5, avg 4.4)",
+        "Minutes 18-30 L10, 24-30 in 5 of the last 6",
+        "6-book median O2.5 58.6%"
+      ],
+      "injury_notes": "GSW: Curry, Porzingis, Butler, Moody OUT. NO: Mathurin, Matkovic, Reese DTD.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4066436"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "sport": "NBA",
+      "event": "MIA @ IND",
+      "start_time": "2026-12-07T19:10:00-05:00",
+      "player": "Kelly Oubre Jr.",
+      "team": "IND",
+      "market": "Rebounds",
+      "line": 3.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.582,
+      "est_prob_raw": 0.582,
+      "confidence": 58,
+      "price_ts": "2026-12-07T09:46:09-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -154/+119",
+        "bovada -165/+125",
+        "draftkings -162/+123",
+        "fanduel -172/+128"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Oubre has gone over 3.5 rebounds in 8 of his last 10 (4.2 per game, never below 3), and Indiana just lost wing Johnny Furphy (knee, Dec 6), which should push his minutes into the high 20s or 30s. Miami's Giannis is day-to-day (toe); if he sits there are more defensive rebounds for the wings. Rebounds Over is a hot market. 4-book median about -162 (58.2%).",
+      "key_stats": [
+        "L10 reb 3,4,4,3,4,5,6,4,4,5 (8/10 over 3.5)",
+        "Minutes 17-37, mostly 23-31",
+        "4-book median O3.5 58.2%"
+      ],
+      "injury_notes": "IND: Furphy OUT (Dec 6), Q. Jackson and Sheppard OUT. MIA: Giannis DTD (toe), Pelle Larsson DTD (ankle).",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/3133603"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "sport": "NHL",
+      "event": "COL @ NYI",
+      "start_time": "2026-12-07T13:10:00-05:00",
+      "player": "Gabriel Landeskog",
+      "team": "COL",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.579,
+      "est_prob_raw": 0.609,
+      "confidence": 58,
+      "price_ts": "2026-12-07T09:46:16-05:00",
+      "n_books": 3,
+      "price_books": [
+        "betonlineag +141/-185",
+        "bovada +135/-175",
+        "draftkings +140/-185"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Landeskog averages 1.7 SOG over his last 10 and has gone over 2.5 in only 2 of them, on 15-19 minutes. MacKinnon has been out since Nov 28, so the 4 games since (newest first: 4, 2, 1, 1) already include his bigger role. Two of the three books are -185, beyond -180, but the volume backs it: 1.7 SOG per game on top-six minutes. The Islanders are missing Pulock and Duclair, which is a small pace bump. The game starts at 1:10 PM ET. Shaded 3 pts to 57.9%. Watch for the 'role expansion' flag: MacKinnon's absence is already 4 games old, so it's in the sample, not new.",
+      "key_stats": [
+        "L10 SOG 4,2,1,1,2,2,0,1,0,4 (avg 1.7, 2/10 over 2.5)",
+        "TOI 14:34-19:08",
+        "3-book median U2.5 60.9% raw, 57.9% shaded"
+      ],
+      "injury_notes": "COL: MacKinnon out since Nov 28 (4 games), Blackwood OUT, Svechkov DTD (Dec 6). NYI: Pulock OUT, Duclair and Palmieri out.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/2562609"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "sport": "NHL",
+      "event": "CBJ @ TB",
+      "start_time": "2026-12-07T19:10:00-05:00",
+      "player": "Adam Fantilli",
+      "team": "CBJ",
+      "market": "SOG",
+      "line": 2.5,
+      "pick": "under",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.573,
+      "est_prob_raw": 0.603,
+      "confidence": 57,
+      "price_ts": "2026-12-07T09:46:18-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm +140/-190",
+        "betonlineag +139/-182",
+        "bovada +135/-175",
+        "draftkings +130/-175"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "Fantilli's ice time dropped to 14:44-16:31 over his last 3 games (2, 3, 0 SOG), down from 20-26 minutes earlier. He averages 2.6 SOG over his last 10 but went over 2.5 in only 4, and 8 SOG in one game inflates the average. The under is about -180 (4-book median), so the volume note: 1.7 SOG per game on the reduced minutes. Columbus has no new injuries, so there's no role expansion. Tampa is banged up (Hedman, Hagel out; Kucherov, Cirelli DTD), which lowers the pace. Shaded 3 pts to 57.3%.",
+      "key_stats": [
+        "L10 SOG 2,3,0,2,2,1,8,5,0,3 (4/10 over 2.5)",
+        "TOI last 3: 14:44, 15:02, 16:31",
+        "4-book median U2.5 60.3% raw, 57.3% shaded"
+      ],
+      "injury_notes": "CBJ: no listed injuries. TB: Hedman, Hagel, Cernak out; Kucherov, Cirelli, O'Reilly DTD.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nhl/player/gamelog/_/id/5136617"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nhl/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "sport": "NBA",
+      "event": "CHA @ TOR",
+      "start_time": "2026-12-07T19:40:00-05:00",
+      "player": "Scottie Barnes",
+      "team": "TOR",
+      "market": "Assists",
+      "line": 4.5,
+      "pick": "over",
+      "platforms": [
+        "prizepicks",
+        "underdog"
+      ],
+      "est_prob": 0.573,
+      "est_prob_raw": 0.573,
+      "confidence": 57,
+      "price_ts": "2026-12-07T09:46:11-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -160/+120",
+        "betrivers -148/+108",
+        "bovada -165/+125",
+        "fanduel -158/+118"
+      ],
+      "price_method": "per_book_median",
+      "reasoning": "With Kawhi (Dec 4) and Barrett (Dec 6) out, Barnes is Toronto's main creator on 32-38 minutes. He averages 5.6 assists with 7 of his last 10 over 4.5. Charlotte's defense gives up good ball movement. 4-book median about -158 (57.3%). Same game as Diabate (opposite teams), so not a correlated pair, but use only one from this game if possible.",
+      "key_stats": [
+        "L10 ast 9,4,5,8,5,2,4,6,8,5 (7/10 over 4.5, avg 5.6)",
+        "Minutes 32-38 L10",
+        "4-book median O4.5 57.3%"
+      ],
+      "injury_notes": "TOR: Kawhi Leonard, RJ Barrett, Jackson-Davis OUT. CHA: Knueppel OUT, Coby White DTD.",
+      "sources": [
+        {
+          "title": "ESPN game log",
+          "url": "https://www.espn.com/nba/player/gamelog/_/id/4433134"
+        },
+        {
+          "title": "ESPN injuries",
+          "url": "https://www.espn.com/nba/injuries"
+        },
+        {
+          "title": "The Odds API (per-book devig, median)",
+          "url": "https://the-odds-api.com/liveapi/guides/v4/"
+        }
+      ]
+    }
+  ]
+}

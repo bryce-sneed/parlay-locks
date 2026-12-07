@@ -1,0 +1,95 @@
+{
+  "schema": "results/v1",
+  "run": "2026-12-06-morning",
+  "graded_at": "2026-12-07T09:58:00-05:00",
+  "author": "parlay-locks",
+  "notes": "FINAL: 6 hit / 4 miss of 10. PrizePicks 5-pick Flex went 3/5 (0.4x): $1.75 stake -> $0.70 payout, -$1.05; flat $1 track $0.40 payout, -$0.60. Misses on the slip: Watson O1.5 ast (0) and Etienne O1.5 rec (1 on 1 target). Panel did not run (no per-model accuracy). NBA assists over 2/3, NBA rebounds over 1/1, NFL receptions over 2/3, NHL SOG over 1/1, NHL SOG under 0/2. Avg CLV on slip legs with closes +0.68 pp (L1 +0.41, L3 +0.93, L4 +0.71; L2/L5 no close).",
+  "legs": [
+    {
+      "leg_id": "L1",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Matty Beniers 2 SOG in 18:18 TOI; over 1.5 hit (slip). Final, Seattle Kraken 5-3 Buffalo Sabres.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892876"
+    },
+    {
+      "leg_id": "L2",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Jerry Jeudy 2 rec (2 tgt, 12 yds); over 1.5 hit (slip). Final, Cleveland Browns 27-10 Cincinnati Bengals (rain/wind game).",
+      "source": "https://www.espn.com/nfl/boxscore/_/gameId/401873097"
+    },
+    {
+      "leg_id": "L3",
+      "actual": 0,
+      "outcome": "miss",
+      "note": "Peyton Watson 0 ast (4 reb) in 31 min; over 1.5 missed (slip). Final, Orlando Magic 118-105 Cleveland Cavaliers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401937098"
+    },
+    {
+      "leg_id": "L4",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Aaron Gordon 4 ast (7 reb) in 31 min; over 1.5 hit (slip). Final, Denver Nuggets 115-102 Sacramento Kings.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401937102"
+    },
+    {
+      "leg_id": "L5",
+      "actual": 1,
+      "outcome": "miss",
+      "note": "Travis Etienne Jr. 1 rec on 1 target (6 yds); over 1.5 missed (slip). Final, Green Bay Packers 33-20 New Orleans Saints.",
+      "source": "https://www.espn.com/nfl/boxscore/_/gameId/401873099"
+    },
+    {
+      "leg_id": "L6",
+      "actual": 3,
+      "outcome": "hit",
+      "note": "Jalen Brunson 3 reb (7 ast) in 38 min; over 2.5 hit (backup). Final, Washington Wizards 115-112 New York Knicks.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401937099"
+    },
+    {
+      "leg_id": "L7",
+      "actual": 4,
+      "outcome": "miss",
+      "note": "Leo Carlsson 4 SOG in 19:23 TOI; under 2.5 missed (backup). Final, Anaheim Ducks 4-3 Winnipeg Jets.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892875"
+    },
+    {
+      "leg_id": "L8",
+      "actual": 3,
+      "outcome": "miss",
+      "note": "Frank Nazar 3 SOG in 20:30 TOI; under 2.5 missed (unused). Final, Edmonton Oilers 4-2 Chicago Blackhawks.",
+      "source": "https://www.espn.com/nhl/boxscore/_/gameId/401892874"
+    },
+    {
+      "leg_id": "L9",
+      "actual": 4,
+      "outcome": "hit",
+      "note": "Cade Otton 4 rec (4 tgt, 58 yds); over 2.5 hit (unused). Final, Tampa Bay Buccaneers 20-12 Los Angeles Chargers.",
+      "source": "https://www.espn.com/nfl/boxscore/_/gameId/401873101"
+    },
+    {
+      "leg_id": "L10",
+      "actual": 2,
+      "outcome": "hit",
+      "note": "Rudy Gobert 2 ast (7 reb) in 32 min; over 1.5 hit (unused). Final, Minnesota Timberwolves 105-104 LA Clippers.",
+      "source": "https://www.espn.com/nba/boxscore/_/gameId/401937100"
+    }
+  ],
+  "slips": [
+    {
+      "id": "2026-12-06-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.75,
+      "flat_stake": 1,
+      "flat_payout": 0.4,
+      "flat_pnl": -0.6,
+      "outcome": "partial",
+      "payout": 0.7,
+      "pnl": -1.05,
+      "note": "3/5 hit (L1, L2, L4); L3 and L5 missed; 0.4x Flex consolation."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "slips/v1",
+  "run": "2026-12-07-morning",
+  "date": "2026-12-07",
+  "snapshot": "morning",
+  "created_at": "2026-12-07T11:02:00-05:00",
+  "author": "parlay-locks",
+  "paper": true,
+  "notes": "Week 3 day 7 (final day, morning only, paper). 10 legs drafted from 8 games. Panel did NOT run (no data/votes/2026-12-07-morning at ~11:00 AM ET); finalized from own research. ~11:00 AM ET late-news recheck: Barner not on SEA Week 13 injury report; Melton and Diabate not on NBA injury reports; Miller on NYR top line, Ohgren on VAN 2nd line/PP1. No line mismatch, single-book, cross-book pairing, 3PM U1.5, NFL Rec Under, or blowout-only under issues. pl size --build picked L1-L5 (Barner + Spann-Ford both DAL @ SEA, 4 games); overrode per the draft note (take at most one of the two unless needed to fill): swapped L2 Spann-Ford for L6 Melton (hot market, 6 books), so 5 distinct games, no correlated pair. Avg 59.3%, high tier $1.25 (1/4 Kelly $1.21, cap $2.55 on $50.96 bankroll). Two caution-market NHL SOG Overs (Miller, Ohgren) kept: next hot-market leg (Oubre 58.2%) is lower. Seattle wind/rain flagged on Barner. Backups L7 Oubre O3.5 reb, L8 Landeskog U2.5 SOG (1:10 PM ET start). Odds API: 0 credits at finalize.",
+  "slips": [
+    {
+      "id": "2026-12-07-morning-5",
+      "size": 5,
+      "platform": "PrizePicks",
+      "play_type": "flex",
+      "stake": 1.25,
+      "flat_stake": 1,
+      "size_tier": "high",
+      "avg_leg_prob": 0.5928,
+      "payout_multiplier": 10,
+      "legs": [
+        "L1",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "rationale": "PP 5-pick Flex (no Power in week 3). AJ Barner O2.5 Receptions (60.1%), Moussa Diabate O1.5 Assists (59.4%), J.T. Miller O1.5 SOG (59.2%), Liam Ohgren O1.5 SOG (59.1%), De'Anthony Melton O2.5 Assists (58.6%). Avg 59.3%, 5 distinct games, no correlated pair. Panel did not run."
+    }
+  ],
+  "backups": [
+    "L7",
+    "L8"
+  ],
+  "lock_ts": "2026-12-07T10:56:58-05:00",
+  "lock_source": "candidates",
+  "lock_candidates": "data/candidates/2026-12-07-morning.json",
+  "lock_prices": {
+    "L1": {
+      "player": "AJ Barner",
+      "market": "Receptions",
+      "line": 2.5,
+      "pick": "over",
+      "est_prob": 0.601,
+      "est_prob_raw": 0.601,
+      "price_ts": "2026-12-07T09:46:07-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -179/+136",
+        "bovada -180/+135",
+        "draftkings -173/+135",
+        "fanduel -180/+134"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L3": {
+      "player": "Moussa Diabate",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.594,
+      "est_prob_raw": 0.594,
+      "price_ts": "2026-12-07T09:46:11-05:00",
+      "n_books": 2,
+      "price_books": [
+        "betonlineag -175/+135",
+        "betrivers -175/+125"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L4": {
+      "player": "J.T. Miller",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.592,
+      "est_prob_raw": 0.592,
+      "price_ts": "2026-12-07T09:46:19-05:00",
+      "n_books": 5,
+      "price_books": [
+        "betmgm -160/+120",
+        "betonlineag -172/+133",
+        "bovada -170/+130",
+        "draftkings -175/+125",
+        "fanduel -188/+142"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L5": {
+      "player": "Liam Ohgren",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "est_prob": 0.591,
+      "est_prob_raw": 0.591,
+      "price_ts": "2026-12-07T09:46:21-05:00",
+      "n_books": 4,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -135/+105",
+        "bovada -175/+135",
+        "draftkings -185/+135"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    },
+    "L6": {
+      "player": "De'Anthony Melton",
+      "market": "Assists",
+      "line": 2.5,
+      "pick": "over",
+      "est_prob": 0.586,
+      "est_prob_raw": 0.586,
+      "price_ts": "2026-12-07T09:46:14-05:00",
+      "n_books": 6,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -164/+125",
+        "betrivers -134/+100",
+        "bovada -170/+130",
+        "draftkings -169/+128",
+        "fanduel -178/+132"
+      ],
+      "price_method": "per_book_median",
+      "source": "candidates"
+    }
+  }
+}

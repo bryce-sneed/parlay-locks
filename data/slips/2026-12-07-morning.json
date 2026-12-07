@@ -127,5 +127,118 @@
       "price_method": "per_book_median",
       "source": "candidates"
     }
+  },
+  "close_ts": "2026-12-07T18:00:49-05:00",
+  "close_source": "odds_api",
+  "close_prices": {
+    "L1": {
+      "player": "AJ Barner",
+      "market": "Receptions",
+      "line": 2.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.601,
+      "close_prob": 0.5954,
+      "close_prob_shaded": 0.5954,
+      "clv_pp": -0.56,
+      "n_books": 4,
+      "price_books": [
+        "betonlineag -175/+135",
+        "bovada -170/+130",
+        "draftkings -166/+130",
+        "fanduel -180/+134"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-07T18:00:49-05:00",
+      "close_ts": "2026-12-07T18:00:49-05:00",
+      "event_id": "0db4646c964ecdff19957373fe707546"
+    },
+    "L3": {
+      "player": "Moussa Diabate",
+      "market": "Assists",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.594,
+      "close_prob": 0.596182,
+      "close_prob_shaded": 0.596182,
+      "clv_pp": 0.22,
+      "n_books": 3,
+      "price_books": [
+        "betrivers -195/+140",
+        "bovada -170/+130",
+        "draftkings -175/+132"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-07T18:00:49-05:00",
+      "close_ts": "2026-12-07T18:00:49-05:00",
+      "event_id": "59ebce97464775b69a51777d9647b2e8"
+    },
+    "L4": {
+      "player": "J.T. Miller",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.592,
+      "close_prob": 0.59873,
+      "close_prob_shaded": 0.59873,
+      "clv_pp": 0.67,
+      "n_books": 4,
+      "price_books": [
+        "betmgm -155/+115",
+        "betonlineag -172/+133",
+        "draftkings -190/+140",
+        "fanduel -178/+136"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-07T18:00:49-05:00",
+      "close_ts": "2026-12-07T18:00:49-05:00",
+      "event_id": "9d93c623423eec36efdac5ce24a6d018"
+    },
+    "L5": {
+      "player": "Liam Ohgren",
+      "market": "SOG",
+      "line": 1.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.591,
+      "close_prob": 0.587248,
+      "close_prob_shaded": 0.587248,
+      "clv_pp": -0.38,
+      "n_books": 2,
+      "price_books": [
+        "betmgm -165/+125",
+        "betonlineag -169/+130"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-07T18:00:49-05:00",
+      "close_ts": "2026-12-07T18:00:49-05:00",
+      "event_id": "573d9b8ae3e2f618032243b97266ea81"
+    },
+    "L6": {
+      "player": "De'Anthony Melton",
+      "market": "Assists",
+      "line": 2.5,
+      "pick": "over",
+      "ok": true,
+      "lock_prob": 0.586,
+      "close_prob": 0.572225,
+      "close_prob_shaded": 0.572225,
+      "clv_pp": -1.38,
+      "n_books": 6,
+      "price_books": [
+        "betmgm -155/+115",
+        "betonlineag -154/+118",
+        "betrivers -157/+115",
+        "bovada -160/+120",
+        "draftkings -160/+121",
+        "fanduel -164/+128"
+      ],
+      "price_method": "per_book_median",
+      "price_ts": "2026-12-07T18:00:49-05:00",
+      "close_ts": "2026-12-07T18:00:49-05:00",
+      "event_id": "a7a7abf6dcc5b365e26e34e4205f08db"
+    }
   }
 }

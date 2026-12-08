@@ -1,0 +1,132 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-07-morning",
+    "model":  "cursor",
+    "model_name":  "auto",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-08T15:08:27-05:00",
+    "finished_at":  "2026-12-08T15:10:05-05:00",
+    "duration_s":  80.4,
+    "usage":  {
+                  "inputTokens":  17995,
+                  "outputTokens":  3255,
+                  "cacheReadTokens":  20992,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  2011
+              },
+    "overall_notes":  "Default-keep slate: pricing is generally multi-book with correct lines and no cooldown misses. The two NHL SOG overs (Miller, Ohgren) and the 2-book Diabate assist are the softest reads but none meet a named veto bar. Weather and same-game TE pairing (Barner/Spann-Ford) are portfolio risks, not leg-killers.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Barner O2.5 is priced on four books at the exact reception line with per-book median near 60%; volume (2.8 avg, 6/10 over) and matchup/weather logic match a short-area TE role. Gusty rain is a variance risk but supports the stated game script rather than contradicting the pick. Would cut only on a late scratch of Barner or a major shift to Seattle’s passing plan.",
+                      "risk_flags":  [
+                                         "weather",
+                                         "wind",
+                                         "same-game-pair"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  68,
+                      "reasoning":  "Ferguson’s absence is priced in with four books on O1.5 and the thesis is role lift, not a mis-cited line. Backup TE catch history is volatile (zeros in L10) but injury narrowing of targets is specific and Ferguson was out before the morning price stamp. Would reconsider if Ferguson were unexpectedly active or snap share data showed no bump.",
+                      "risk_flags":  [
+                                         "te-backup-volatility",
+                                         "same-game-pair",
+                                         "injury-dependent"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  65,
+                      "reasoning":  "Two-book median still satisfies n_books ≥ 2 with correct O1.5 assists settlement; 10/10 over on a low line is a clear floor-volume case, not a line mismatch. Thinner market breadth is the main weakness, not a rules violation. A line move to 2.5 or lost minutes would change the view.",
+                      "risk_flags":  [
+                                         "two-books",
+                                         "low-line-floor",
+                                         "minutes"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  62,
+                      "reasoning":  "Five-book median on O1.5 SOG fits the pick’em line; shot volume (8/10, 2.4 avg) and top-line role are documented, and Dorofeyev’s absence predates the price snapshot. NHL SOG overs are structurally noisy but that is not a listed veto error. Fox or lineup churn that caps TOI would be the flip signal.",
+                      "risk_flags":  [
+                                         "nhl-sog-over-caution",
+                                         "injury-context",
+                                         "toi"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  61,
+                      "reasoning":  "Four-book median on O1.5 with elevated TOI since Dec 3 absences is already reflected in recent games; no stale post-news gap between price_ts and listed outs. Book dispersion on the over side is wide but methodology is per-book median, not cross-book pairing. Regression to prior 11–14 minute nights would threaten the over.",
+                      "risk_flags":  [
+                                         "nhl-sog-over-caution",
+                                         "book-dispersion",
+                                         "role-lift-priced-in"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  74,
+                      "reasoning":  "Six-book pricing on O2.5 assists with Curry/Butler outs aligns ball-handling usage with 8/10 over and 4.4 average. No recent miss and no under-role-expansion issue on an over. Heavy blowout either way could trim assists but that is generic game risk, not blowout-under logic.",
+                      "risk_flags":  [
+                                         "injury-stack",
+                                         "blowout-variance",
+                                         "assists-hot-market"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  70,
+                      "reasoning":  "Four books on O3.5 rebounds; Furphy out Dec 6 is before the 9:46 AM prices, so not a stale-price failure, and added wing minutes support an over. Rebound floor (never below 3 in L10) is concrete volume support. Giannis/MIA note is odd but the leg stands on Oubre/Furphy without needing that conditional.",
+                      "risk_flags":  [
+                                         "minutes",
+                                         "injury",
+                                         "reb-hot-market"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  69,
+                      "reasoning":  "Under U2.5 SOG uses three devigged books on the exact under line; reasoning includes explicit volume (1.7 SOG, 2/10 over) for a -180-ish price. MacKinnon’s long absence is baked into the cited four-game sample, so it is not fresh under-role-expansion. Early start adds less time risk to an under than an over.",
+                      "risk_flags":  [
+                                         "heavy-juice",
+                                         "early-start",
+                                         "macKinnon-absence-in-sample"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L9",
+                      "decision":  "keep",
+                      "confidence":  71,
+                      "reasoning":  "U2.5 SOG on four books with shaded probability still maps to the pick’em under; reduced TOI last three and 1.7 SOG on current minutes answer the volume check beyond -180. No Columbus role expansion contradicting the under. One 8-SOG game inflates the L10 average but 4/10 over is stated.",
+                      "risk_flags":  [
+                                         "minutes-down",
+                                         "outlier-game",
+                                         "heavy-juice"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L10",
+                      "decision":  "keep",
+                      "confidence":  73,
+                      "reasoning":  "Four-book O4.5 assists with Kawhi/Barrett out supports Barnes as primary creator on heavy minutes (7/10 over, 5.6 avg). Same game as Diabate on the other side is a portfolio note, not a correlation veto. Would cut only on unexpected returns that shrink on-ball reps below recent baselines.",
+                      "risk_flags":  [
+                                         "same-game-other-leg",
+                                         "injury-stack",
+                                         "assists"
+                                     ]
+                  }
+              ]
+}

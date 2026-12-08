@@ -1,0 +1,113 @@
+{
+    "schema":  "votes/v1",
+    "run":  "2026-12-07-morning",
+    "model":  "claude",
+    "model_name":  "haiku",
+    "round":  1,
+    "status":  "ok",
+    "error":  null,
+    "started_at":  "2026-12-08T15:08:27-05:00",
+    "finished_at":  "2026-12-08T15:10:05-05:00",
+    "duration_s":  95.4,
+    "usage":  {
+                  "cost_usd":  0.11024400000000001,
+                  "cache_read":  0,
+                  "output_tokens":  9849,
+                  "input_tokens":  9
+              },
+    "overall_notes":  "Solid slate with appropriate vetting: no recent misses, multi-book pricing on all legs, and clear injury/role reasoning. Two unders (L8, L9) are volume-justified without new role-expansion triggers. NFL receptions pair is sound despite same-game correlation, and the NBA/NHL legs benefit from acknowledged hot markets.",
+    "votes":  [
+                  {
+                      "leg_id":  "L1",
+                      "decision":  "keep",
+                      "confidence":  85,
+                      "reasoning":  "Four-book median at 60.1% with solid floor (2.8 catches/game, 6/10 over 2.5). Wind conditions favor short passes to tight end, and Ferguson\u0027s absence opens targets. No recent miss or stale data.",
+                      "risk_flags":  [
+                                         "weather"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L2",
+                      "decision":  "keep",
+                      "confidence":  80,
+                      "reasoning":  "Ferguson\u0027s Dec 5 ruling creates a clear role bump for Spann-Ford, and four books at median 59.9% support the line. The play needs only 2 catches on a 1.5 line, which is achievable in a volume game.",
+                      "risk_flags":  [
+                                         "same-game",
+                                         "weather"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L3",
+                      "decision":  "keep",
+                      "confidence":  75,
+                      "reasoning":  "Two books both at -175 (59.4%), meeting devigging standards and not triggering the n_books\u003c2 rule. The 10/10 over 1.5 floor is very strong (2.6 per game), and Toronto\u0027s frontcourt injuries support Diabate\u0027s playing time.",
+                      "risk_flags":  [
+                                         "thin-books"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L4",
+                      "decision":  "keep",
+                      "confidence":  78,
+                      "reasoning":  "Five-book median at 59.2% with strong volume (8/10 over 1.5, 2.4 per game). Dorofeyev injury already priced into Dec 7 morning lines, and Miller\u0027s 19–25 TOI is reliable. Caution market, but no concrete error.",
+                      "risk_flags":  [
+                                         "caution-market"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L5",
+                      "decision":  "keep",
+                      "confidence":  77,
+                      "reasoning":  "Four-book median at 59.1% with 8/10 over 1.5. Pettersson/Chytil absences since Dec 3 are old news by Dec 7 pricing (already in sample), and elevated 17–19 TOI helps an OVER, not hurts. No stale data.",
+                      "risk_flags":  [
+                                         "caution-market"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L6",
+                      "decision":  "keep",
+                      "confidence":  82,
+                      "reasoning":  "Six-book median at 58.6% with very strong volume (8/10 over 2.5, 4.4 per game). Curry\u0027s absence reflects in morning lines, Melton\u0027s ball-handling role in fast-paced matchup is solid. Assists Over is a hot market.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L7",
+                      "decision":  "keep",
+                      "confidence":  76,
+                      "reasoning":  "Four-book median at 58.2% with strong floor (8/10 over 3.5, 4.2 per game). Furphy\u0027s Dec 6 ruling priced into Dec 7 morning lines and expands Oubre\u0027s minutes; Giannis DTD is secondary. Volume and books are solid.",
+                      "risk_flags":  [
+
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L8",
+                      "decision":  "keep",
+                      "confidence":  72,
+                      "reasoning":  "Three-book median at 57.9% shaded, volume justified (1.7 SOG per game, 2/10 over 2.5). MacKinnon out since Nov 28 is four games old (already in L10 average), not new role expansion. Pricing at -185 is aggressive but backed by volume.",
+                      "risk_flags":  [
+                                         "shaded-price"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L9",
+                      "decision":  "keep",
+                      "confidence":  73,
+                      "reasoning":  "Four-book median at 57.3% shaded, volume support solid (1.7 SOG on reduced TOI, excluding 8 SOG outlier). Ice-time drop is usage shift, not new injury; no role-expansion flag applies. Tampa\u0027s injuries lower pace.",
+                      "risk_flags":  [
+                                         "shaded-price",
+                                         "minutes"
+                                     ]
+                  },
+                  {
+                      "leg_id":  "L10",
+                      "decision":  "keep",
+                      "confidence":  74,
+                      "reasoning":  "Four-book median at 57.3% with solid volume (7/10 over 4.5, 5.6 per game). Kawhi (Dec 4) and Barrett (Dec 6) already priced into morning lines. 32–38 minutes gives reliability, though \u003c58% implied probability lowers confidence.",
+                      "risk_flags":  [
+                                         "low-prob"
+                                     ]
+                  }
+              ]
+}
